@@ -4,7 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Joey’s Cobblemon League</title>
-<meta name="description" content="Joey’s Cobblemon League: a free-to-play Cobblemon server, open 24/7. Update 1.5.0: Frontiers &amp; Fashion is live. Join at joeyscobblemonleague.com">
+<meta name="claude:search" content="The website for a free-to-play Cobblemon Minecraft server, styled like a dark code editor with tabs, a file tree, line numbers and a hidden terminal. Visitors read the newest update highlights and full patch notes, copy the server address, download the modpack, follow install guides and browse an FAQ. Purple, yellow and black pixel-art look with an animated night harbour scene.">
+<meta name="description" content="Joey’s Cobblemon League: a free-to-play Cobblemon server, open 24/7. Update 1.5.5: Trinkets, Treasures, &amp; Conquest is live. Join at joeyscobblemonleague.com">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Silkscreen:wght@400;700&display=swap" rel="stylesheet">
@@ -14,7 +15,7 @@
   --line:#d9d0f0; --line-2:#bfb1e8;
   --ink:#16121f; --muted:#5b5276; --faint:#8f86a8;
   --purple:#6a43e3; --yellow:#f0b400; --on-yellow:#16121f; --on-purple:#ffffff;
-  --accent-text:#5a34d6; --warn-text:#7d5800; --warn-bg:rgba(240,180,0,.13);
+  --accent-text:#5a34d6; --warn-text:#7d5800; --warn-bg:rgba(240,180,0,.13); --add:#7d5800;
   --k:#5a34d6; --s:#7d5800; --n:#a32a84; --c:#8f86a8;
   --rain:rgba(106,67,227,.07); --select:rgba(106,67,227,.14);
   --px-p:#6a43e3; --px-y:#f0b400; --px-w:#c9bdf0; --px-d:#2a1f47;
@@ -33,7 +34,7 @@
     --line:#221b35; --line-2:#3b2e60;
     --ink:#ece8ff; --muted:#a49cc0; --faint:#5f5879;
     --purple:#8b5cf6; --yellow:#ffc928; --on-yellow:#0a0812; --on-purple:#ffffff;
-    --accent-text:#a78bfa; --warn-text:#ffc928; --warn-bg:rgba(255,201,40,.08);
+    --accent-text:#a78bfa; --warn-text:#ffc928; --warn-bg:rgba(255,201,40,.08); --add:#ffc928;
     --k:#a78bfa; --s:#ffd25e; --n:#f29ad9; --c:#5f5879;
     --rain:rgba(139,92,246,.055); --select:rgba(139,92,246,.2);
     --px-p:#8b5cf6; --px-y:#ffc928; --px-w:#ece8ff; --px-d:#0c0a13;
@@ -45,7 +46,7 @@
   --line:#221b35; --line-2:#3b2e60;
   --ink:#ece8ff; --muted:#a49cc0; --faint:#5f5879;
   --purple:#8b5cf6; --yellow:#ffc928; --on-yellow:#0a0812; --on-purple:#ffffff;
-  --accent-text:#a78bfa; --warn-text:#ffc928; --warn-bg:rgba(255,201,40,.08);
+  --accent-text:#a78bfa; --warn-text:#ffc928; --warn-bg:rgba(255,201,40,.08); --add:#ffc928;
   --k:#a78bfa; --s:#ffd25e; --n:#f29ad9; --c:#5f5879;
   --rain:rgba(139,92,246,.055); --select:rgba(139,92,246,.2);
   --px-p:#8b5cf6; --px-y:#ffc928; --px-w:#ece8ff; --px-d:#0c0a13;
@@ -204,8 +205,10 @@ code{font-family:var(--mono);font-size:.92em;background:var(--bg-2);border:1px s
 .d-top{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:12px;color:var(--muted)}
 .stamp{font:400 11px/1.6 var(--pixel);color:var(--on-yellow);background:var(--yellow);padding:0 6px;white-space:nowrap}
 .stamp.later{background:transparent;color:var(--warn-text);border:1px solid var(--yellow)}
-.d-art{position:relative;height:104px;display:grid;place-items:center;background:var(--bg-2);border:1px solid var(--line);overflow:hidden}
+.d-art{position:relative;height:112px;display:grid;place-items:center;background:#0b0816;border:1px solid var(--line);overflow:hidden}
 .d-art svg{width:60px;height:60px}
+.d-art canvas{position:absolute;inset:0;width:100%;height:100%;image-rendering:pixelated;image-rendering:crisp-edges}
+.d-art::after{z-index:1}
 .d-title{font:400 18px/1.25 var(--pixel)}
 .d-body{font-size:14px;line-height:1.7;color:var(--ink);flex:1;margin:0}
 
@@ -219,6 +222,18 @@ code{font-family:var(--mono);font-size:.92em;background:var(--bg-2);border:1px s
 .hl article:nth-child(3n) .d-art::after{animation-delay:-2.2s}
 @keyframes scan{to{transform:translateY(144px)}}
 .more{display:flex;justify-content:center;margin-top:36px}
+.t-add{color:var(--add)} .t-del{color:var(--n);text-decoration:line-through}
+.diffstat{margin:0 0 32px}
+.also{margin-top:36px;padding:18px 22px;background:var(--panel);border:1px solid var(--line)}
+.also ul{list-style:none;margin:10px 0 0;padding:0;display:grid;gap:6px 32px;grid-template-columns:minmax(0,1fr)}
+@container (min-width:760px){.also ul{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.also li{display:grid;grid-template-columns:20px minmax(0,1fr);font-size:14px;color:var(--muted)}
+.also li::before{content:"+";color:var(--add);font-weight:700}
+.notes h4{margin:10px 20px 4px;font:700 13px/1.5 var(--mono);color:var(--ink)}
+.notes h4:first-of-type{margin-top:2px}
+.notes h4 + ul{padding-bottom:8px}
+.notes.prev{margin-top:16px}
+.notes.prev .notes-h h3{color:var(--muted)}
 
 /* ---------- features ---------- */
 .ls-cmd{margin:0 0 6px;font-size:14px;color:var(--muted)}
@@ -410,7 +425,7 @@ code{font-family:var(--mono);font-size:.92em;background:var(--bg-2);border:1px s
   </div>
   <nav class="tabs" id="tabs" aria-label="Sections">
     <a href="#readme" data-t="readme"><span class="fi"></span>README.md</a>
-    <a href="#update" data-t="update"><span class="fi new"></span>v1.5.0.md</a>
+    <a href="#update" data-t="update"><span class="fi new"></span>v1.5.5.md</a>
     <a href="#manifest" data-t="manifest"><span class="fi json"></span>manifest.json</a>
     <a href="#features" data-t="features"><span class="fi dir"></span>features/</a>
     <a href="#classified" data-t="classified"><span class="fi lock"></span>classified/</a>
@@ -431,7 +446,7 @@ code{font-family:var(--mono);font-size:.92em;background:var(--bg-2);border:1px s
           <li><span class="dir-name">▾ src</span>
             <ul>
               <li><a href="#readme" data-t="readme"><span class="fi"></span>README.md</a></li>
-              <li><a href="#update" data-t="update"><span class="fi new"></span>v1.5.0.md</a></li>
+              <li><a href="#update" data-t="update"><span class="fi new"></span>v1.5.5.md</a></li>
               <li><a href="#manifest" data-t="manifest"><span class="fi json"></span>manifest.json</a></li>
               <li><a href="#features" data-t="features"><span class="fi dir"></span>features/</a></li>
               <li><a href="#classified" data-t="classified"><span class="fi lock"></span>classified/</a></li>
@@ -449,7 +464,7 @@ code{font-family:var(--mono);font-size:.92em;background:var(--bg-2);border:1px s
       <p class="ex-h" style="padding:0;margin-bottom:10px">server</p>
       <button class="ex-ip" type="button" data-copy="joeyscobblemonleague.com">joeyscobblemonleague.com<small>click to copy</small></button>
       <p><span class="ldot"></span>open 24/7</p>
-      <p>v1.5.0, Minecraft 1.21.1, NeoForge</p>
+      <p>v1.5.5, Minecraft 1.21.1, NeoForge</p>
     </div>
   </aside>
 
@@ -461,7 +476,7 @@ code{font-family:var(--mono);font-size:.92em;background:var(--bg-2);border:1px s
 
         <!-- README -->
         <section class="sec hero" id="readme" data-file="README.md">
-          <a class="release" href="#update"><span class="stamp">new</span><span>Update 1.5.0: <b>Frontiers &amp; Fashion</b> is live</span></a>
+          <a class="release" href="#update"><span class="stamp">new</span><span>Update 1.5.5: <b>Trinkets, Treasures, &amp; Conquest</b> is live</span></a>
           <p class="cmt">/* you found it. */</p>
           <h1 class="display" id="title">joey’s cobblemon league</h1>
           <div class="segbar" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
@@ -476,79 +491,99 @@ code{font-family:var(--mono);font-size:.92em;background:var(--bg-2);border:1px s
           </div>
           <p class="cta-note"><span class="bang" aria-hidden="true">!</span><span>When CurseForge asks, press <span class="key">All Files</span> or the pack won’t work.</span></p>
           <ul class="readouts">
-            <li><b>v1.5.0</b> live now</li>
-            <li><b>Frontiers &amp; Fashion</b></li>
+            <li><b>v1.5.5</b> live now</li>
+            <li><b>Trinkets, Treasures, &amp; Conquest</b></li>
             <li><span class="ldot"></span><b>open 24/7</b></li>
           </ul>
           <figure class="frame art">
-            <canvas id="scene" width="240" height="100" role="img" aria-label="Pixel art of Port Azure at night: a harbour town on an island with a lighthouse, and a ship sailing toward the Battle Frontier island on the horizon"></canvas>
-            <figcaption><b>port_azure.png</b><span>the S.S. Seabreeze, on its way to the Frontier</span></figcaption>
+            <canvas id="scene" width="240" height="100" role="img" aria-label="Pixel art of Port Azure at night: a harbour town on an island with a lighthouse, the floating academy of Aetheria in the sky, and a ship sailing toward the Battle Frontier island on the horizon"></canvas>
+            <figcaption><b>port_azure.png</b><span>Aetheria, floating high above the sea</span></figcaption>
           </figure>
         </section>
 
-        <!-- 1.5.0 -->
-        <section class="sec" id="update" data-file="v1.5.0.md">
-          <p class="path">src/v1.5.0.md</p>
-          <h2 data-scramble>update 1.5.0</h2>
-          <span class="codename">frontiers &amp; fashion</span>
-          <p class="intro">The biggest update the League has had. Here’s what’s waiting for you. Every change is listed in the patch notes.</p>
+        <!-- 1.5.5 -->
+        <section class="sec" id="update" data-file="v1.5.5.md">
+          <p class="path">src/v1.5.5.md <span class="branch">latest</span></p>
+          <h2 data-scramble>update 1.5.5</h2>
+          <span class="codename">trinkets, treasures, &amp; conquest</span>
+          <p class="intro">190 trinkets to wear, 50 heirlooms to use, a floating academy far out at sea, 18 new Gym Towns and a whole new look for the game. Everything is earned in game, and as always, nothing here is pay-to-win.</p>
+<pre class="codeblock diffstat" aria-label="What 1.5.5 adds: 190 trinkets, 50 heirlooms, 18 gym towns, 20 side jobs, 12 museum collections, and the League Level cap raised from 500 to 600"><code><span class="t-c">$ git diff --stat v1.5.0..v1.5.5</span>
+ <span class="t-k">trinkets/</span>         | <span class="t-n">190</span> <span class="t-add">++++++++++++++++++++++++</span>
+ <span class="t-k">heirlooms/</span>        |  <span class="t-n">50</span> <span class="t-add">+++++++</span>
+ <span class="t-k">side_jobs/</span>        |  <span class="t-n">20</span> <span class="t-add">+++</span>
+ <span class="t-k">gym_towns/</span>        |  <span class="t-n">18</span> <span class="t-add">+++</span>
+ <span class="t-k">museum/</span>           |  <span class="t-n">12</span> collections
+ <span class="t-k">league_level.cap</span>  | <span class="t-del">500</span> -&gt; <span class="t-add">600</span></code></pre>
           <div class="hl">
             <article class="frame">
-              <span class="d-top"><span>port_azure.map</span><span class="stamp">new</span></span>
-              <span class="d-art px" data-icon="lighthouse"></span>
-              <span class="d-title">Port Azure</span>
-              <p class="d-body" data-decode>Spawn now sits on a brand new island. Walk the streets, parks, piers and beaches, visit the Pokémon Lab, Contest Hall and Oceanic Museum, shop two market squares, and find your name in the Hall of Champions.</p>
+              <span class="d-top"><span>trinkets.json</span><span class="stamp">new</span></span>
+              <span class="d-art" data-scene="trinkets"></span>
+              <span class="d-title">Trinkets</span>
+              <p class="d-body" data-decode>190 trinkets across 13 slots, each with its own effect plus stats like health, speed and luck. Star them up at the Resonance Table, then Ascend your Legendaries to Mythic and Divine.</p>
             </article>
             <article class="frame">
-              <span class="d-top"><span>battle_frontier.dat</span><span class="stamp">new</span></span>
-              <span class="d-art px" data-icon="tower"></span>
-              <span class="d-title">Battle Frontier</span>
-              <p class="d-body" data-decode>A whole island of 34 battle rooms, reached on the S.S. Seabreeze once you earn your Ticket to the Frontier. Singles and Doubles from Rookie to Master, seven Frontier Brains, and BP to spend at the BP Exchange.</p>
+              <span class="d-top"><span>heirlooms.dat</span><span class="stamp">new</span></span>
+              <span class="d-art" data-scene="heirlooms"></span>
+              <span class="d-title">Heirlooms</span>
+              <p class="d-body" data-decode>50 heirlooms to use, from travel and catching tools to healing, battle tricks, legendary weapons and mini-games. /trinkets opens your Trinket Box and /glossary shows what the server has found.</p>
             </article>
             <article class="frame">
-              <span class="d-top"><span>style.zip</span><span class="stamp">new</span></span>
-              <span class="d-art px" data-icon="shirt"></span>
-              <span class="d-title">Style and Wardrobe</span>
-              <p class="d-body" data-decode>Trails, auras and outfits from the Style Crate, a Wardrobe to change your look, and 142 Style Ticket looks for your Pokémon. Over 200 cosmetics are free, and every one can be earned in game.</p>
+              <span class="d-top"><span>aetheria.map</span><span class="stamp">new</span></span>
+              <span class="d-art" data-scene="aetheria"></span>
+              <span class="d-title">Aetheria</span>
+              <p class="d-body" data-decode>A floating academy town high above the sea, with the Resonance Hall, the Glossary library and the Trinket Bazaar. It stays sealed until you earn your wings: ask Librarian Paige in Port Azure.</p>
             </article>
             <article class="frame">
-              <span class="d-top"><span>quest_book.json</span><span class="stamp">new</span></span>
-              <span class="d-art px" data-icon="book"></span>
-              <span class="d-title">JCL Quest Book</span>
-              <p class="d-body" data-decode>Our own quest book, opened with L or /quests. Your progress came with you, plus Claim All, a Requires list on every quest, and new Jobs and Stats tabs.</p>
+              <span class="d-top"><span>gym_towns/</span><span class="stamp">new</span></span>
+              <span class="d-art" data-scene="gymtowns"></span>
+              <span class="d-title">18 Gym Towns</span>
+              <p class="d-body" data-decode>A new town out at sea for every type, each with its own Pokémon Center, wild Pokémon and houses to explore. Find one and it joins /warp, and /house sells you a home there.</p>
             </article>
             <article class="frame">
-              <span class="d-top"><span>badge_box.dat</span><span class="stamp">new</span></span>
-              <span class="d-art px" data-icon="badge"></span>
-              <span class="d-title">Badges and Badge Box</span>
-              <p class="d-body" data-decode>A badge for every gym challenge, each with its own art. The new Badge Box keeps a record of your battles. Wear it, open it with Shift+B, and dye it any colour.</p>
+              <span class="d-top"><span>player_gyms.dat</span><span class="stamp">new</span></span>
+              <span class="d-art" data-scene="playergyms"></span>
+              <span class="d-title">Player Gyms</span>
+              <p class="d-body" data-decode>Every town has a gym, and any player can lead it. Beat the Gym Trial to claim an empty gym or challenge the leader for theirs. /gym shows every gym and who holds it.</p>
             </article>
             <article class="frame">
-              <span class="d-top"><span>challenge.sh</span><span class="stamp">new</span></span>
-              <span class="d-art px" data-icon="sword"></span>
-              <span class="d-title">/challenge</span>
-              <p class="d-body" data-decode>Battle any player in Singles, Doubles or Triples at any level, with an optional wager and rules like Smogon Singles and VGC. Your real Pokémon never gain or lose anything.</p>
+              <span class="d-top"><span>sky_arena.sh</span><span class="stamp">new</span></span>
+              <span class="d-art" data-scene="skyarena"></span>
+              <span class="d-title">The Sky Arena</span>
+              <p class="d-body" data-decode>PvP with nothing to lose: no item loss and no gear damage. Kills pay League XP and CobbleDollars, and the monthly PvP leaderboard pays the top 3.</p>
             </article>
             <article class="frame">
-              <span class="d-top"><span>pokerus.bin</span><span class="stamp">new</span></span>
-              <span class="d-art px" data-icon="virus"></span>
-              <span class="d-title">Pokérus</span>
-              <p class="d-body" data-decode>Rare, contagious, and it doubles EV gains. Look for PKRS on the summary screen, or check /pokerus to see if your team caught it.</p>
+              <span class="d-top"><span>expeditions.log</span><span class="stamp">new</span></span>
+              <span class="d-art" data-scene="expeditions"></span>
+              <span class="d-title">Jobs and Expeditions</span>
+              <p class="d-body" data-decode>20 new side jobs, every one rated Easy to Legendary. Expeditions are long, hard journeys that end in a legendary encounter, and nobody will point you to them.</p>
             </article>
             <article class="frame">
-              <span class="d-top"><span>calendar.cfg</span><span class="stamp">new</span></span>
-              <span class="d-art px" data-icon="calendar"></span>
-              <span class="d-title">League calendar</span>
-              <p class="d-body" data-decode>Four seasons, twelve months, holidays and full moons. Weather follows the season, and trees and grass turn from spring blossom to autumn colours to winter snow. See /calendar.</p>
+              <span class="d-top"><span>league_level.cfg</span><span class="stamp">new</span></span>
+              <span class="d-art" data-scene="leaguelevel"></span>
+              <span class="d-title">League Level 600</span>
+              <p class="d-body" data-decode>The cap rises to 600 with two new milestones, and every 50 levels now gives a permanent boost. Your level and XP sit above your hearts, and /level shows them all.</p>
             </article>
             <article class="frame">
-              <span class="d-top"><span>crates.cfg</span><span class="stamp">new</span></span>
-              <span class="d-art px" data-icon="crate"></span>
-              <span class="d-title">Crates reworked</span>
-              <p class="d-body" data-decode>New rewards in every crate, from shiny Pokémon and perfect Dittos to Paradox Pokémon, Legendaries and a shiny Mythical in the Master Crate. Click any Random reward to see what it can be.</p>
+              <span class="d-top"><span>new_look.png</span><span class="stamp">new</span></span>
+              <span class="d-art" data-scene="newlook"></span>
+              <span class="d-title">A New Look</span>
+              <p class="d-body" data-decode>A new GUI throughout, a dark-mode summary and PC, 24 PC wallpapers, 8 new trails, 6 new auras, and an ability wheel beside your hotbar.</p>
             </article>
           </div>
-          <div class="more"><a class="btn btn-o" href="#notes">Read the full patch notes</a></div>
+          <div class="also">
+            <p class="ls-cmd"><span>$</span> cat also_new.txt</p>
+            <ul>
+              <li>Port Azure has moved out into the open sea, with a rebuilt lighthouse and a grander fountain</li>
+              <li>Crouch behind a wild Pokémon to sneak up on it for a catch bonus or a free first turn</li>
+              <li>Register finds with Curator Hale across 12 museum collections, and check them with /museum</li>
+              <li>The warp station is now the Explorer's Hub, with rumours, maps and exploring jobs</li>
+              <li>Seasons last about four real days, with seasonal jobs and seasonal shop stock</li>
+              <li>Catching a Pokémon now gives your team EXP</li>
+              <li>Professor Cedar keeps your Pokédex goals, plus a Shiny Dex and an Alpha Dex</li>
+              <li>Raid Dens go up to 6★ with Paradox Pokémon bosses</li>
+            </ul>
+          </div>
+          <div class="more"><a class="btn btn-y" href="#notes">Read the full patch notes</a></div>
         </section>
 
         <!-- manifest -->
@@ -559,13 +594,15 @@ code{font-family:var(--mono);font-size:.92em;background:var(--bg-2);border:1px s
 <pre class="codeblock"><code>{
   <span class="t-k">"name"</span>: <span class="t-s">"Joey's Cobblemon League"</span>,
   <span class="t-k">"ip"</span>: <span class="t-s">"joeyscobblemonleague.com"</span>,
-  <span class="t-k">"version"</span>: <span class="t-s">"1.5.0"</span>,  <span class="t-c">// frontiers &amp; fashion</span>
+  <span class="t-k">"version"</span>: <span class="t-s">"1.5.5"</span>,  <span class="t-c">// trinkets, treasures &amp; conquest</span>
   <span class="t-k">"minecraft"</span>: <span class="t-s">"1.21.1"</span>,
-  <span class="t-k">"loader"</span>: <span class="t-s">"NeoForge 21.1.266"</span>,
+  <span class="t-k">"loader"</span>: <span class="t-s">"NeoForge"</span>,
   <span class="t-k">"open"</span>: <span class="t-s">"24/7"</span>,  <span class="t-c">// restarts every 12 hours</span>
   <span class="t-k">"pay_to_win"</span>: <span class="t-b">false</span>,  <span class="t-c">// forever</span>
-  <span class="t-k">"free_cosmetics"</span>: <span class="t-s">"200+"</span>,  <span class="t-c">// every one earnable in game</span>
-  <span class="t-k">"titles"</span>: <span class="t-n">132</span>,
+  <span class="t-k">"trinkets"</span>: <span class="t-n">190</span>,
+  <span class="t-k">"heirlooms"</span>: <span class="t-n">50</span>,
+  <span class="t-k">"gym_towns"</span>: <span class="t-n">18</span>,  <span class="t-c">// every gym led by a player</span>
+  <span class="t-k">"league_level_cap"</span>: <span class="t-n">600</span>,
   <span class="t-k">"trainer_series"</span>: <span class="t-n">20</span>,
   <span class="t-k">"frontier_rooms"</span>: <span class="t-n">34</span>,
   <span class="t-k">"install_from"</span>: <span class="t-s">"<a href="https://www.curseforge.com/minecraft/modpacks/joeys-cobblemon-league" target="_blank" rel="noopener">CurseForge</a>"</span>,  <span class="t-c">// modrinth coming soon</span>
@@ -580,16 +617,19 @@ code{font-family:var(--mono);font-size:.92em;background:var(--bg-2);border:1px s
         <section class="sec" id="features" data-file="features/">
           <p class="path">src/features/</p>
           <h2 data-scramble>what’s on the server</h2>
-          <p class="intro">The everyday side of the League, on top of everything new in 1.5.0.</p>
+          <p class="intro">The everyday side of the League, on top of everything new in 1.5.5.</p>
           <p class="ls-cmd"><span>$</span> ls features/</p>
           <div class="rows">
-            <div class="row"><span class="ic px" data-icon="sword"></span><span class="fname">trainers/</span><div><h3>20 trainer series</h3><p>Brilliant Diamond, Radical Red, Unbound and 17 Scarlet &amp; Violet journeys. Beat each gym challenge for its badge.</p></div></div>
+            <div class="row"><span class="ic px" data-icon="tower"></span><span class="fname">battle-frontier/</span><div><h3>The Battle Frontier</h3><p>An island of 34 battle rooms, reached on the S.S. Seabreeze once you earn your Ticket to the Frontier. Earn BP and spend it in the BP shop, now with Frontier ranks.</p></div></div>
+            <div class="row"><span class="ic px" data-icon="badge"></span><span class="fname">trainers/</span><div><h3>20 trainer series</h3><p>Brilliant Diamond, Radical Red, Unbound and 17 Scarlet &amp; Violet journeys, each with its own gym challenge and badges for your Badge Box (Shift+B).</p></div></div>
             <div class="row"><span class="ic px" data-icon="gem"></span><span class="fname">battle-gimmicks/</span><div><h3>Mega, Z-Moves, Dynamax and Tera</h3><p>Unlock all four through their own questlines. Every Mega Stone, and colored Mega Bracelets and Z-Rings, can also be bought in the shop.</p></div></div>
-            <div class="row"><span class="ic px" data-icon="star"></span><span class="fname">legendaries/</span><div><h3>Legendary Monuments</h3><p>Hunt legendaries at monuments hidden across the world. Catch one yourself and its quest completes.</p></div></div>
-            <div class="row"><span class="ic px" data-icon="swap"></span><span class="fname">trading/</span><div><h3>GTS and Wonder Trade</h3><p>Sell Pokémon and items for CobbleDollars with Buy It Now or timed auctions, or drop one into Wonder Trade and see what comes back. The machines are in the Pokémon Center.</p></div></div>
-            <div class="row"><span class="ic px" data-icon="case"></span><span class="fname">jobs/</span><div><h3>Jobs</h3><p>Pick up work from the people of Port Azure. The Jobs tab in your quest book tells you who to talk to and where.</p></div></div>
-            <div class="row"><span class="ic px" data-icon="house"></span><span class="fname">homes/</span><div><h3>Homes, warps and /back</h3><p>Three free homes with <code>/sethome</code>, more for CobbleDollars up to 30. Ask staff to list your build in Community Warps.</p></div></div>
-            <div class="row"><span class="ic px" data-icon="gear"></span><span class="fname">tech/</span><div><h3>Create and Applied Energistics 2</h3><p>Automate your farms and storage, with quest chapters that teach both mods from zero.</p></div></div>
+            <div class="row"><span class="ic px" data-icon="compass"></span><span class="fname">expeditions/</span><div><h3>Legendary Expeditions</h3><p>Long, hard journeys that end in a legendary encounter, with guardians to beat and puzzles to solve. Nobody will point you to them, so keep your eyes open.</p></div></div>
+            <div class="row"><span class="ic px" data-icon="book"></span><span class="fname">quest-book/</span><div><h3>The JCL Quest Book</h3><p>Press L or type /quests for guides to every part of the pack, and the Jobs tab for who to talk to and where.</p></div></div>
+            <div class="row"><span class="ic px" data-icon="swap"></span><span class="fname">trading/</span><div><h3>GTS and Wonder Trade</h3><p>Sell Pokémon and items for CobbleDollars with Buy It Now or timed auctions, or drop one into Wonder Trade and see what comes back.</p></div></div>
+            <div class="row"><span class="ic px" data-icon="sword"></span><span class="fname">pvp/</span><div><h3>/challenge and tournaments</h3><p>Battle any player at any level with rules like Smogon Singles and VGC. Tournaments are easy to enter, and Rhea's rental desk is always open.</p></div></div>
+            <div class="row"><span class="ic px" data-icon="shirt"></span><span class="fname">style/</span><div><h3>Style Crate and Wardrobe</h3><p>Trails, auras, outfits and Rotom Phone skins. Over 200 cosmetics are free, and every one can be earned in game.</p></div></div>
+            <div class="row"><span class="ic px" data-icon="calendar"></span><span class="fname">calendar/</span><div><h3>The League calendar</h3><p>Seasons, holidays and full moons that change the weather, the trees and what the shops stock. See /calendar.</p></div></div>
+            <div class="row"><span class="ic px" data-icon="house"></span><span class="fname">homes/</span><div><h3>Homes, warps and /back</h3><p>Three free homes with <code>/sethome</code>, more for CobbleDollars up to 30. Warps unlock once you've visited a place.</p></div></div>
             <div class="row"><span class="ic px" data-icon="chat"></span><span class="fname">discord-bridge/</span><div><h3>Chat that reaches Discord</h3><p>Talk to players on Discord from in game and back again. Hide it any time with <code>/discord toggle</code>.</p></div></div>
             <div class="row"><span class="ic px" data-icon="shield"></span><span class="fname">free-to-play/</span><div><h3>Never pay-to-win</h3><p>Ranks and cosmetics are earned in game. Nothing that gives you an edge is for sale.</p></div></div>
           </div>
@@ -599,48 +639,48 @@ code{font-family:var(--mono);font-size:.92em;background:var(--bg-2);border:1px s
         <section class="sec" id="classified" data-file="classified/">
           <p class="path">src/classified/ <span class="branch">branch: next</span></p>
           <h2 data-scramble>classified</h2>
-          <p class="intro">Files pulled from the next branch. Tap one to declassify it. Some of them are still locked.</p>
+          <p class="intro">Files pulled from the next branch. Tap one to declassify it. Most of them are still locked.</p>
           <div class="dossiers">
             <button class="dossier frame" type="button" aria-expanded="false">
-              <span class="d-top"><span>player_gyms.dat</span><span class="stamp">soon</span></span>
-              <span class="d-art px" data-icon="badge"></span>
-              <span class="d-title">Player gyms</span>
-              <span class="d-body"><span class="red">Eighteen gyms, one for every type, each held by a player. Take one, defend it, and hand your badge to anyone who beats you.</span></span>
-              <span class="d-hint">tap to declassify</span>
-            </button>
-            <button class="dossier frame" type="button" aria-expanded="false">
               <span class="d-top"><span>ultra_space.dat</span><span class="stamp">soon</span></span>
-              <span class="d-art px" data-icon="star"></span>
+              <span class="d-art" data-scene="ultraspace"></span>
               <span class="d-title">Ultra-Space</span>
               <span class="d-body"><span class="red">Our own ride into Ultra-Space is being built. Celesteela and the Ultra Beast quests return with it. Until then, Ultra Beasts drop from Ultra and Master Crates.</span></span>
               <span class="d-hint">tap to declassify</span>
             </button>
             <button class="dossier frame" type="button" aria-expanded="false">
               <span class="d-top"><span>new_series.dat</span><span class="stamp">soon</span></span>
-              <span class="d-art px" data-icon="sword"></span>
+              <span class="d-art" data-scene="newseries"></span>
               <span class="d-title">New trainer series</span>
               <span class="d-body"><span class="red">A Galar series and a Path of Legends series are on their way to the trainer chapters, with new badges to match.</span></span>
               <span class="d-hint">tap to declassify</span>
             </button>
             <button class="dossier frame locked" type="button">
-              <span class="d-top"><span>0x4c1e.enc</span><span class="stamp later">later</span></span>
-              <span class="d-art px" data-icon="lock"></span>
-              <span class="d-title">████████</span>
-              <span class="d-body">something to wear.</span>
+              <span class="d-top"><span>0x7e10.enc</span><span class="stamp later">later</span></span>
+              <span class="d-art" data-scene="locked"></span>
+              <span class="d-title">█████</span>
+              <span class="d-body">something to climb.</span>
               <span class="d-hint">encrypted</span>
             </button>
             <button class="dossier frame locked" type="button">
               <span class="d-top"><span>0x9a7f.enc</span><span class="stamp later">later</span></span>
-              <span class="d-art px" data-icon="lock"></span>
-              <span class="d-title">██████</span>
-              <span class="d-body">something to call your friends with.</span>
+              <span class="d-art" data-scene="locked"></span>
+              <span class="d-title">███████</span>
+              <span class="d-body">something for every holiday.</span>
               <span class="d-hint">encrypted</span>
             </button>
             <button class="dossier frame locked" type="button">
               <span class="d-top"><span>0x2b33.enc</span><span class="stamp later">later</span></span>
-              <span class="d-art px" data-icon="lock"></span>
+              <span class="d-art" data-scene="locked"></span>
               <span class="d-title">█████</span>
               <span class="d-body">something too big to fight alone.</span>
+              <span class="d-hint">encrypted</span>
+            </button>
+            <button class="dossier frame locked" type="button">
+              <span class="d-top"><span>0x51c4.enc</span><span class="stamp later">later</span></span>
+              <span class="d-art" data-scene="locked"></span>
+              <span class="d-title">███████</span>
+              <span class="d-body">something worth a gamble.</span>
               <span class="d-hint">encrypted</span>
             </button>
           </div>
@@ -726,19 +766,21 @@ code{font-family:var(--mono);font-size:.92em;background:var(--bg-2);border:1px s
           <p class="intro">Quick answers. For anything else, ask in the Discord.</p>
           <div>
             <details><summary><span class="k">q:</span><span>Is the server free?</span></summary><div class="a"><span class="k">a:</span><p>Yes. Install the modpack, log in with your Minecraft: Java Edition account and join.</p></div></details>
-            <details><summary><span class="k">q:</span><span>Is it pay-to-win?</span></summary><div class="a"><span class="k">a:</span><p>No, and it never will be. Over 200 cosmetics are free, and every one can be earned in game. Nothing that gives you an edge is for sale.</p></div></details>
+            <details><summary><span class="k">q:</span><span>Is it pay-to-win?</span></summary><div class="a"><span class="k">a:</span><p>No, and it never will be. Trinkets, heirlooms, ranks and cosmetics are all earned in game. Nothing that gives you an edge is for sale.</p></div></details>
             <details><summary><span class="k">q:</span><span>When is the server open?</span></summary><div class="a"><span class="k">a:</span><p>24/7. It restarts every 12 hours, with warnings in chat and on Discord first.</p></div></details>
             <details><summary><span class="k">q:</span><span>CurseForge asked which files to install. Which one?</span></summary><div class="a"><span class="k">a:</span><p><strong>All Files, every time.</strong> CurseForge Files Only skips files the pack needs, and it won’t work. When the Modrinth version is out, its warning has an Install anyway button: press that.</p></div></details>
+            <details><summary><span class="k">q:</span><span>How do I update to 1.5.5?</span></summary><div class="a"><span class="k">a:</span><p>1.5.5 needs the new modpack. In the CurseForge app, open My Modpacks and press Update on Joey’s Cobblemon League, then press <strong>All Files</strong> again if it asks. Your settings and keybinds are kept.</p></div></details>
             <details><summary><span class="k">q:</span><span>Which version do I need?</span></summary><div class="a"><span class="k">a:</span><p>Minecraft 1.21.1 on NeoForge, through the modpack. Install it from CurseForge rather than building your own mod list, so everything matches the server.</p></div></details>
-            <details><summary><span class="k">q:</span><span>How do I update to 1.5.0?</span></summary><div class="a"><span class="k">a:</span><p>In the CurseForge app, open My Modpacks and press Update on Joey’s Cobblemon League. Press <strong>All Files</strong> again if it asks. From now on, pack updates won’t overwrite your settings and keybinds.</p></div></details>
             <details><summary><span class="k">q:</span><span>How much memory should I give the game?</span></summary><div class="a"><span class="k">a:</span><p>8 GB is the sweet spot and 6 GB is the minimum. Going far past 8 GB rarely helps.</p></div></details>
+            <details><summary><span class="k">q:</span><span>How do I get trinkets?</span></summary><div class="a"><span class="k">a:</span><p>Most unlock by playing: catching, battling, exploring, fishing and more. The League Shop shows how close you are to each one. Upgrade materials drop from battles, raids, the Battle Frontier, quests and crates.</p></div></details>
+            <details><summary><span class="k">q:</span><span>How do I get to Aetheria?</span></summary><div class="a"><span class="k">a:</span><p>It stays sealed until you’ve earned your wings. Ask Librarian Paige in Port Azure’s Library about the letter waiting for you.</p></div></details>
+            <details><summary><span class="k">q:</span><span>How do I become a Gym Leader?</span></summary><div class="a"><span class="k">a:</span><p>Beat the Gym Trial in an empty gym to claim it, or challenge the current leader for theirs. Type <code>/gym</code> to see every gym and who leads it.</p></div></details>
+            <details><summary><span class="k">q:</span><span>Do trinkets work in PvP?</span></summary><div class="a"><span class="k">a:</span><p>Yes. To battle without them, turn on Trinkets Clause in the <code>/challenge</code> menu.</p></div></details>
+            <details><summary><span class="k">q:</span><span>Where did my Relics, Artifacts and Apotheosis gear go?</span></summary><div class="a"><span class="k">a:</span><p>Trinkets and heirlooms replaced them, and their items were swapped for upgrade materials. Utility Vest contents and Easy Villagers payouts went to your <code>/mailbox</code>. Leftover Poké Snacks can be sold with <code>/sell</code>.</p></div></details>
             <details><summary><span class="k">q:</span><span>How do I get to the Battle Frontier?</span></summary><div class="a"><span class="k">a:</span><p>Ride the S.S. Seabreeze from Port Azure. You’ll need a Ticket to the Frontier first: open your quest book with L, go to the Jobs tab, and it tells you who to talk to.</p></div></details>
-            <details><summary><span class="k">q:</span><span>Some of my items disappeared after 1.5.0.</span></summary><div class="a"><span class="k">a:</span><p>Legendary Monuments items, Simply Swords’ runic and unique weapons, and every item from a removed mod were deleted from all inventories and containers. The removed mods are listed in the patch notes.</p></div></details>
-            <details><summary><span class="k">q:</span><span>Where did hostile mobs go?</span></summary><div class="a"><span class="k">a:</span><p>They no longer spawn, apart from Endermen for XP. Winning battles now gives more XP to make up for it.</p></div></details>
-            <details><summary><span class="k">q:</span><span>My keybinds changed.</span></summary><div class="a"><span class="k">a:</span><p>Keybinds were remapped in 1.5.0 so every key does one thing. Type <code>/keys reset</code> to get them back.</p></div></details>
             <details><summary><span class="k">q:</span><span>Why can’t my Pokémon level up past a certain point?</span></summary><div class="a"><span class="k">a:</span><p>There’s a level cap tied to your trainer progress. Beat more trainers in the trainer series to raise it. The starter chapter of the quest book explains how it works.</p></div></details>
-            <details><summary><span class="k">q:</span><span>How do gyms and badges work?</span></summary><div class="a"><span class="k">a:</span><p>Every trainer series has its own gym challenge. Beat a gym leader to earn its badge, and keep them all in your Badge Box (Shift+B). Player-run gyms are coming soon.</p></div></details>
-            <details><summary><span class="k">q:</span><span>Where did Waystones go?</span></summary><div class="a"><span class="k">a:</span><p>Homes replaced them. Use <code>/sethome</code> and <code>/home</code>. Everyone gets 3 for free and can buy more with CobbleDollars, up to 30. Want your build on the Community Warps menu? Ask a staff member.</p></div></details>
+            <details><summary><span class="k">q:</span><span>Where did hostile mobs go?</span></summary><div class="a"><span class="k">a:</span><p>They don’t spawn, apart from Endermen for XP. Winning battles gives extra XP to make up for it.</p></div></details>
+            <details><summary><span class="k">q:</span><span>My keybinds changed.</span></summary><div class="a"><span class="k">a:</span><p>Type <code>/keys reset</code> to get the League’s defaults back. Fight or Flight’s Auto Battle key is now Alt+X.</p></div></details>
             <details><summary><span class="k">q:</span><span>Can I add my own mods or shaders?</span></summary><div class="a"><span class="k">a:</span><p>The pack is built to match the server. If you want to add a client-side extra like shaders, ask in the Discord first.</p></div></details>
             <details><summary><span class="k">q:</span><span>I found a bug, or my game crashes.</span></summary><div class="a"><span class="k">a:</span><p>Post it in the <a href="https://discord.gg/QgD4WfJ9t6" target="_blank" rel="noopener">Discord</a> with your crash report or latest.log. If it crashes on launch, check that you pressed All Files when installing and that the game has 8 GB of memory.</p></div></details>
           </div>
@@ -748,19 +790,144 @@ code{font-family:var(--mono);font-size:.92em;background:var(--bg-2);border:1px s
         <section class="sec" id="changelog" data-file="changelog.log">
           <p class="path">src/changelog.log</p>
           <h2 data-scramble>changelog</h2>
-          <p class="intro">Recent versions, newest first, with the full 1.5.0 patch notes below.</p>
+          <p class="intro">Recent versions, newest first, with the full patch notes below.</p>
           <ol class="gitlog">
-            <li><span class="g">*</span><span><span class="h">e7a91f0</span> <span class="r">(HEAD -&gt; main,</span> <span class="tg">tag: v1.5.0</span><span class="r">)</span> <span class="msg">frontiers &amp; fashion: port azure rebuilt, battle frontier, style crate, jcl quest book, badges, /challenge, pokérus, league calendar</span></span></li>
+            <li><span class="g">*</span><span><span class="h">b3d07c5</span> <span class="r">(HEAD -&gt; main,</span> <span class="tg">tag: v1.5.5</span><span class="r">)</span> <span class="msg">trinkets, treasures &amp; conquest: 190 trinkets, 50 heirlooms, aetheria, 18 gym towns, player gyms, expeditions, league level 600, a new look</span></span></li>
+            <li><span class="g">*</span><span><span class="h">e7a91f0</span> <span class="r">(</span><span class="tg">tag: v1.5.0</span><span class="r">)</span> <span class="msg">frontiers &amp; fashion: port azure rebuilt, battle frontier, style crate, jcl quest book, badges, /challenge, pokérus, league calendar</span></span></li>
             <li><span class="g">*</span><span><span class="h">c41e9a2</span> <span class="r">(</span><span class="tg">tag: v1.4.4</span><span class="r">)</span> <span class="msg">bug fixes and stability</span></span></li>
             <li><span class="g">*</span><span><span class="h">9f03e7b</span> <span class="r">(</span><span class="tg">tag: v1.4.3</span><span class="r">)</span> <span class="msg">homes replace waystones (/home, /sethome), community warps</span></span></li>
-            <li><span class="g">*</span><span><span class="h">5e8d1aa</span> <span class="r">(</span><span class="tg">tag: v1.4.2</span><span class="r">)</span> <span class="msg">AllTheMons x Mega Showdown replaces Complete Cobblemon Collection, new quest book, fixes and QOL</span></span></li>
           </ol>
 
           <div class="notes" id="notes">
-            <div class="notes-h"><h3>Update 1.5.0: Frontiers &amp; Fashion</h3><span>patch_notes/1.5.0.md</span></div>
-            <div class="must"><span class="bang" aria-hidden="true">!</span><div><p><strong>Heads up: Legendary Monuments items, Simply Swords’ runic and unique weapons, and every item from a removed mod have been deleted from all inventories, ender chests, backpacks, storage and containers.</strong></p></div></div>
+            <div class="notes-h"><h3>Update 1.5.5: Trinkets, Treasures, &amp; Conquest</h3><span>patch_notes/1.5.5.md</span></div>
 
             <details open>
+              <summary>Features<small>42 changes</small></summary>
+              <h4>Trinkets and Heirlooms</h4>
+              <ul>
+                <li>190 trinkets to wear across 13 slots, each with an effect of its own plus player stats like health, speed and luck</li>
+                <li>Five rarities from Common to Legendary. Star them up at the Resonance Table, then Ascend Legendaries to Mythic and Divine to wake up a Divine Perk</li>
+                <li>Type Totems for all 18 types, Epic fusion trinkets, and the Porygon Visor that shows your real catch chance</li>
+                <li>Most trinkets unlock by playing: catching, battling, exploring, fishing and more. The League Shop shows your progress</li>
+                <li>50 heirlooms to use, from travel and catching tools to healing, battle tricks, legendary weapons and mini-games</li>
+                <li>/trinkets opens your Trinket Box, /glossary shows everything the server has discovered, and your Collection earns permanent bonuses as it grows</li>
+                <li>Upgrade materials drop from battles, raids, the Battle Frontier, quests and crates</li>
+                <li>Trinkets work in PvP. Turn on Trinkets Clause in /challenge to switch them off</li>
+              </ul>
+              <h4>Aetheria, the Floating Academy</h4>
+              <ul>
+                <li>A town of magic high above the sea: the Resonance Hall, the Glossary library, the Trinket Bazaar and the Sky Arena</li>
+                <li>It stays sealed until you've earned your wings. Ask Librarian Paige in Port Azure's Library about the letter waiting for you</li>
+                <li>Earn Skywing, a Staraptor that flies farther and steadier than any wild one</li>
+              </ul>
+              <h4>The Sky Arena</h4>
+              <ul>
+                <li>PvP with nothing to lose: no item loss and no gear damage</li>
+                <li>Kills pay League XP and CobbleDollars, and a monthly PvP leaderboard pays the top 3</li>
+              </ul>
+              <h4>The 18 Gym Towns</h4>
+              <ul>
+                <li>18 new towns out at sea, one for every type, each with its own Pokémon Center, wild Pokémon, colours and houses to explore</li>
+                <li>Find a town once and it's added to /warp and your minimap</li>
+                <li>Buy a home in any gym town with /house, from cosy houses to grand estates</li>
+                <li>Boardwalks, a cycling road and a moonlit pier link some of the towns, and there's plenty more hidden out at sea</li>
+              </ul>
+              <h4>Player Gyms</h4>
+              <ul>
+                <li>Every town has a gym, and any player can become its Gym Leader</li>
+                <li>Beat the Gym Trial to claim an empty gym, or challenge the current leader for it</li>
+                <li>Leaders can decorate their hall, place gym trainers and earn a monthly stipend. /gym shows every gym and its leader</li>
+              </ul>
+              <h4>Jobs and Expeditions</h4>
+              <ul>
+                <li>20 new side jobs and a new jobs menu with Main Path jobs, Side Jobs and Expeditions in one list</li>
+                <li>Every job now has a difficulty, from Easy to Legendary. The harder the job, the vaguer the directions</li>
+                <li>Expeditions: long, hard journeys that end with a legendary encounter, with guardians to beat and puzzles to solve. Nobody will point you to them</li>
+                <li>Town requests in every gym town reward rare evolution items</li>
+              </ul>
+              <h4>The Seasons</h4>
+              <ul>
+                <li>Seasons now last about four real days, and ten seasonal jobs come round once a year</li>
+                <li>Shops and cafés stock seasonal goods</li>
+              </ul>
+              <h4>Sneaking and Stealth</h4>
+              <ul>
+                <li>Crouch behind a wild Pokémon to sneak up on it, Legends: Arceus style</li>
+                <li>Back Strike gives a catch bonus from behind, and Ambush makes the wild Pokémon lose its first turn</li>
+              </ul>
+              <h4>The Oceanic Museum</h4>
+              <ul>
+                <li>Register your finds with Curator Hale in Port Azure across 12 collections, with rewards for every new item and every set</li>
+                <li>/museum shows your progress from anywhere</li>
+              </ul>
+              <h4>The Explorer's Hub</h4>
+              <ul>
+                <li>Port Azure's warp station is now the Explorer's Hub, with rumours, maps and new exploring jobs</li>
+              </ul>
+              <h4>League Level</h4>
+              <ul>
+                <li>The cap rises to 600, with two new milestones</li>
+                <li>Every 50 levels now gives a permanent boost. /level shows them all</li>
+                <li>The League bar shows your level and XP above your hearts and hunger</li>
+              </ul>
+              <h4>A New Look</h4>
+              <ul>
+                <li>A new GUI throughout, plus a dark-mode Cobblemon summary and PC</li>
+                <li>24 PC box wallpapers, 8 new trails and 6 new Pokémon auras</li>
+                <li>An ability wheel and cooldown icons beside your hotbar</li>
+              </ul>
+              <h4>Also New</h4>
+              <ul>
+                <li>Catching a Pokémon now gives your team EXP</li>
+                <li>Warps unlock once you've visited them</li>
+                <li>Professor Cedar now keeps your Pokédex goals, plus a Shiny Dex and an Alpha Dex, with much bigger rewards</li>
+                <li>48 new Rotom Phone skins in the Style Crate</li>
+                <li>Aurum, a new rare currency for future updates</li>
+              </ul>
+            </details>
+
+            <details>
+              <summary>Additions and Removals<small>5 changes</small></summary>
+              <ul>
+                <li>Relics, Artifacts and Apotheosis are replaced by Trinkets and Heirlooms. Their items are swapped for upgrade materials</li>
+                <li>Curios is replaced by Accessories, and Capture XP by Catching EXP</li>
+                <li>Removed Utility Vest (contents sent to your /mailbox), Easy Villagers (paid out in CobbleDollars to your /mailbox), Mob Grinding Utils, Catch Indicator, Cobblepedia, Cobblemon Trainer Structures, Explorer's Compass, Nature's Compass, Simply Swords, Create Runic Tablet, Simply Tooltips and Radical Gyms &amp; Structures</li>
+                <li>The structures those mods added have been removed and the land grown back</li>
+                <li>Poké Snacks are switched off. Any you have left can be sold with /sell</li>
+              </ul>
+            </details>
+
+            <details>
+              <summary>Updates<small>7 changes</small></summary>
+              <ul>
+                <li>Port Azure has moved out into the open sea, with a rebuilt lighthouse, a grander fountain, a refreshed Pokémon Center and Department Store, and a new seabed all around</li>
+                <li>Tournaments are much easier to enter, and Rhea's rental desk is always open</li>
+                <li>Battle Frontier: new Frontier ranks in the BP shop, cheaper prices and rebalanced modifiers</li>
+                <li>Raid Dens now go up to 6★, with Paradox Pokémon bosses</li>
+                <li>Legendaries from this update's expeditions no longer come out of crates</li>
+                <li>/rtp now always lands you well clear of the sea</li>
+                <li>Fight or Flight's Auto Battle key is now Alt+X</li>
+              </ul>
+            </details>
+
+            <details>
+              <summary>Optimizations, Hotfixes, &amp; Misc<small>7 changes</small></summary>
+              <ul>
+                <li>Updated 38 mods, including Mega Showdown, Raid Dens, Cobblemon Smartphone, Fight or Flight, PokeNav, AE2, JEI and Create Aeronautics</li>
+                <li>Fixed the endless rain sound after weather moves in battle</li>
+                <li>Fixed Pokédex entries sometimes being lost on a quick rejoin</li>
+                <li>Fixed Rayquaza's stiff T-pose</li>
+                <li>Fixed the Wardrobe hiding newer trails and auras</li>
+                <li>Extra protection against battle errors and crashes</li>
+                <li>Many smaller fixes and polish throughout</li>
+              </ul>
+            </details>
+          </div>
+
+          <div class="notes prev">
+            <div class="notes-h"><h3>Update 1.5.0: Frontiers &amp; Fashion</h3><span>previous update</span></div>
+
+            <details>
               <summary>Features<small>32 changes</small></summary>
               <ul>
                 <li>Port Azure has been rebuilt from the ground up on a brand new island, with streets, parks, piers, beaches and a new lighthouse</li>
@@ -925,7 +1092,7 @@ code{font-family:var(--mono);font-size:.92em;background:var(--bg-2);border:1px s
 <footer class="statusbar">
   <div class="grp">
     <span>⎇ main</span>
-    <span>v1.5.0</span>
+    <span>v1.5.5</span>
     <span class="hide-sm"><span class="sb-dot"></span>open 24/7</span>
   </div>
   <div class="grp">
@@ -972,6 +1139,11 @@ const ICONS = {
   virus:["............",".y...yy...y.","..y..pp..y..","...pppppp...","..ppwppppp..","yyppppppppyy","yyppppppwpyy","..pppppppp..","...pppppp...","..y..pp..y..",".y...yy...y.","............"],
   calendar:["...y....y...",".ppyppppypp.",".pppppppppp.",".pwwwwwwwwp.",".pwdwdwdwdp.",".pwwwwwwwwp.",".pwdwdwywdp.",".pwwwwwwwwp.",".pwdwdwdwwp.",".pwwwwwwwwp.",".pppppppppp.","............"],
   case:["............","............","....pppp....","....p..p....",".pppppppppp.",".pwwwwwwwwp.",".pwwwyywwwp.",".ppppyypppp.",".pwwwwwwwwp.",".pwwwwwwwwp.",".pppppppppp.","............"],
+  ring:["............",".....pp.....","....pwwp....",".....pp.....","....yyyy....","...y....y...","..y......y..","..y......y..","..y......y..","...y....y...","....yyyy....","............"],
+  staff:["........pp..",".......pwwp.",".......pwwp.","........pp..",".......y....","......y.....",".....y......","....y.......","...y........","..y.........",".y..........","............"],
+  isle:["............",".....yy.....",".....pp.....","....pppp....","...pwpwpp...",".wwwwwwwwww.","..pppppppp..","...pppppp...","....pppp....",".....pp.....","...y....y...","............"],
+  levelup:["............",".....yy.....","....yyyy....","...yyyyyy...","..yyyyyyyy..",".....yy.....",".....yy.....",".....yy.....","............",".pppppppppp.",".pppppppppp.","............"],
+  compass:["............","....pppp....","..pp....pp..",".p....y...p.",".p...yy...p.","p....yy....p","p....ww....p",".p...ww...p.",".p...w....p.","..pp....pp..","....pppp....","............"],
   chat:["............","............",".pppppppppp.",".pppppppppp.",".pyypyypyyp.",".pyypyypyyp.",".pppppppppp.",".pppppppppp.","..ppp.......","..pp........","..p.........","............"]
 };
 function pxSVG(name){
@@ -1066,11 +1238,11 @@ function startHero(){
 /* ---------- boot ---------- */
 const boot = $("#boot");
 let booted = false;
-try { booted = sessionStorage.getItem("jcl-booted-150") === "1"; } catch(e){}
+try { booted = sessionStorage.getItem("jcl-booted-155") === "1"; } catch(e){}
 function finishBoot(){
   if (boot.classList.contains("done")) return;
   boot.classList.add("done");
-  try { sessionStorage.setItem("jcl-booted-150", "1"); } catch(e){}
+  try { sessionStorage.setItem("jcl-booted-155", "1"); } catch(e){}
   setTimeout(() => { boot.style.display = "none"; }, 500);
   startHero();
 }
@@ -1080,10 +1252,11 @@ if (booted || RM){
 } else {
   const dots = (s) => ("> " + s + " ").padEnd(46, ".") + " ";
   const lines = [
-    ["dim", "jcl-os 1.5.0: frontiers & fashion"],
+    ["dim", "jcl-os 1.5.5: trinkets, treasures & conquest"],
     ["", dots("resolving joeyscobblemonleague.com"), "ok"],
-    ["", dots("docking at port azure"), "ok"],
-    ["", dots("loading 34 frontier rooms"), "ok"],
+    ["", dots("loading 190 trinkets"), "ok"],
+    ["", dots("raising aetheria"), "ok"],
+    ["", dots("charting 18 gym towns"), "ok"],
     ["", dots("scanning for pay-to-win"), "none found"],
     ["", dots("decrypting /classified"), "partial"],
     ["big", "access granted."],
@@ -1198,7 +1371,7 @@ function lineHTML(html){ const d = document.createElement("div"); d.innerHTML = 
 function scrollOut(){ out.scrollTop = out.scrollHeight; }
 function openTerm(){
   term.classList.add("open"); termBtn.setAttribute("aria-expanded", "true");
-  if (!greeted){ greeted = true; line("jcl shell 1.5.0. type help to see what you can do.", "dim"); }
+  if (!greeted){ greeted = true; line("jcl shell 1.5.5. type help to see what you can do.", "dim"); }
   setTimeout(() => input.focus({preventScroll:true}), 60);
 }
 function closeTerm(){ term.classList.remove("open"); termBtn.setAttribute("aria-expanded", "false"); }
@@ -1207,8 +1380,8 @@ termBtn.addEventListener("click", toggleTerm);
 $("#sbTerm").addEventListener("click", toggleTerm);
 $("#termX").addEventListener("click", closeTerm);
 
-const FILES = {readme:"README.md", update:"v1.5.0.md", manifest:"manifest.json", features:"features/", classified:"classified/", download:"download.sh", install:"install.md", faq:"faq.yml", changelog:"changelog.log", links:"links.cfg"};
-const ALIASES = {"1.5.0":"update", "v1.5.0":"update", "frontier":"update", "update":"update", "patchnotes":"changelog", "notes":"changelog"};
+const FILES = {readme:"README.md", update:"v1.5.5.md", manifest:"manifest.json", features:"features/", classified:"classified/", download:"download.sh", install:"install.md", faq:"faq.yml", changelog:"changelog.log", links:"links.cfg"};
+const ALIASES = {"1.5.5":"update", "v1.5.5":"update", "trinkets":"update", "aetheria":"update", "update":"update", "1.5.0":"changelog", "patchnotes":"changelog", "notes":"changelog"};
 function goTo(id){
   const el = document.getElementById(id); if (!el) return false;
   closeTerm(); el.scrollIntoView({behavior: RM ? "auto" : "smooth", block:"start"}); return true;
@@ -1223,13 +1396,13 @@ const L = (href, text) => `<a href="${href}" target="_blank" rel="noopener">${te
 const esc = s => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
 const CMDS = {
   help(){
-    [["ip","copy the server address"],["status","is the server open"],["version","what’s live right now"],["ls","list the site’s files"],["cd <file>","jump to a file"],["download","where to get the pack"],["frontier","how to reach the frontier"],["patchnotes","read the 1.5.0 notes"],["discord","join the community"],["twitch","watch the streams"],["tiktok","stream clips"],["instagram","clips and posts"],["whoami","who are you"],["clear","clear the screen"],["exit","close the terminal"]]
+    [["ip","copy the server address"],["status","is the server open"],["version","what’s live right now"],["ls","list the site’s files"],["cd <file>","jump to a file"],["download","where to get the pack"],["aetheria","how to reach the academy"],["gym","become a gym leader"],["frontier","how to reach the frontier"],["patchnotes","read the 1.5.5 notes"],["discord","join the community"],["twitch","watch the streams"],["tiktok","stream clips"],["instagram","clips and posts"],["whoami","who are you"],["clear","clear the screen"],["exit","close the terminal"]]
       .forEach(([c, d]) => lineHTML(`<span class="acc">${esc(c.padEnd(12, " "))}</span><span class="dim">${d}</span>`));
   },
   async ip(){ const ok = await copyIP(); line(IP + (ok ? "  (copied)" : ""), "acc"); scrollOut(); },
   connect(){ return CMDS.ip(); },
   status(){ line("open 24/7.", "acc"); line("restarts every 12 hours, with warnings in chat and on discord first.", "dim"); },
-  version(){ line("live: 1.5.0, frontiers & fashion", "acc"); line("loader: neoforge 21.1.266, minecraft 1.21.1", "dim"); },
+  version(){ line("live: 1.5.5, trinkets, treasures & conquest", "acc"); line("loader: neoforge, minecraft 1.21.1", "dim"); },
   ls(){ line(Object.values(FILES).join("   ")); },
   cd(arg){
     if (!arg){ line("usage: cd <file>   e.g. cd faq", "dim"); return; }
@@ -1248,6 +1421,8 @@ const CMDS = {
     line("            when it asks, press ALL FILES or the pack won't work", "acc");
     line("modrinth    coming soon. when it's out, press INSTALL ANYWAY", "dim");
   },
+  aetheria(){ line("sealed until you've earned your wings."); line("ask librarian paige in port azure's library about the letter waiting for you.", "acc"); },
+  gym(){ line("beat the gym trial to claim an empty gym, or challenge the leader for theirs."); line("/gym in game shows every gym and who leads it.", "acc"); },
   frontier(){ line("earn your ticket to the frontier (jobs tab in the quest book, press L),"); line("then ride the s.s. seabreeze from port azure.", "acc"); },
   patchnotes(){ goTo("notes"); },
   discord(){ lineHTML(L("https://discord.gg/QgD4WfJ9t6","discord.gg/QgD4WfJ9t6")); },
@@ -1304,7 +1479,7 @@ document.addEventListener("keydown", e => {
   const stars = [];
   while (stars.length < 80){
     const s = {x:(rnd() * W) | 0, y:(rnd() * 54) | 0, p:rnd() * 6.28, f:0.6 + rnd() * 1.8, big:rnd() > 0.92};
-    if (Math.hypot(s.x - MOON.x, s.y - MOON.y) > 12 && !(s.x > 188 && s.x < 224 && s.y > 22)) stars.push(s);
+    if (Math.hypot(s.x - MOON.x, s.y - MOON.y) > 12 && !(s.x > 188 && s.x < 224 && s.y > 22) && !(s.x > 98 && s.x < 146 && s.y > 2 && s.y < 34)) stars.push(s);
   }
   const ripples = [];
   for (let y = HZ + 1; y < H; y++){
@@ -1349,6 +1524,31 @@ document.addEventListener("keydown", e => {
     for (let dy = -7; dy <= 7; dy++) for (let dx = -7; dx <= 7; dx++){
       const d = Math.hypot(dx, dy), d2 = Math.hypot(dx - 3, dy + 2);
       if (d <= 6.6 && d2 > 5.2) P(MOON.x + dx, MOON.y + dy, 1, 1, d > 5.6 ? "#e9c25a" : "#ffe08a");
+    }
+  }
+  /* Aetheria, the floating academy */
+  function aetheria(t){
+    const cx = 122, cy = 21 + Math.round(Math.sin(t * 0.6));
+    ctx.fillStyle = "rgba(167,139,250,0.07)";
+    for (let r = 20; r > 10; r -= 4){ ctx.beginPath(); ctx.arc(cx, cy - 3, r, 0, 6.29); ctx.fill(); }
+    [28, 26, 22, 18, 14, 10, 6, 3].forEach((w, i) => P(cx - (w >> 1), cy + 1 + i, w, 1, i < 2 ? "#2a1f4a" : "#1a1230"));
+    P(cx - 14, cy, 28, 1, "#7a5bd6");
+    P(cx - 11, cy - 11, 3, 11, "#17112a"); P(cx - 10, cy - 14, 1, 3, "#5a3db4"); P(cx - 11, cy - 12, 3, 1, "#5a3db4");
+    P(cx - 10, cy - 8, 1, 1, Math.sin(t * 1.7) > -0.4 ? "#ffc928" : "#2b2140");
+    P(cx - 5, cy - 7, 10, 7, "#17112a");
+    [10, 8, 6, 4].forEach((w, i) => P(cx - (w >> 1), cy - 8 - i, w, 1, i > 1 ? "#a78bfa" : "#7a5bd6"));
+    P(cx, cy - 13, 1, 2, "#ffc928");
+    P(cx - 3, cy - 5, 1, 2, "#ffc928"); P(cx, cy - 5, 1, 2, "#ffc928"); P(cx + 2, cy - 5, 1, 2, "#ffc928");
+    P(cx - 1, cy - 2, 2, 2, "#ffd76a");
+    P(cx + 7, cy - 4, 5, 4, "#17112a"); P(cx + 6, cy - 5, 7, 1, "#5a3db4"); P(cx + 9, cy - 3, 1, 1, "#ffc928");
+    for (let i = 0; i < 6; i++){
+      const k = ((t * 0.5 + i / 6) % 1), y = cy + 9 + k * 12;
+      ctx.fillStyle = `rgba(167,139,250,${(0.7 * (1 - k)).toFixed(2)})`;
+      ctx.fillRect(cx - 1 + (i % 2), Math.round(y), 1, 1);
+    }
+    for (let i = 0; i < 3; i++){
+      const a = t * 0.8 + i * 2.09, x = cx + Math.cos(a) * 19, y = cy - 3 + Math.sin(a) * 6;
+      if (Math.sin(t * 3 + i) > -0.2) P(Math.round(x), Math.round(y), 1, 1, "#ffe08a");
     }
   }
   /* the Frontier island on the horizon */
@@ -1487,7 +1687,7 @@ document.addEventListener("keydown", e => {
   }
   function draw(t){
     tNow = t;
-    sky(); starsDraw(t); moon(); frontier(t); water(t); island(t); lighthouse(t); ship(t);
+    sky(); starsDraw(t); moon(); aetheria(t); frontier(t); water(t); island(t); lighthouse(t); ship(t);
   }
   if (RM){ draw(14); return; }
   let visible = true, last = 0;
@@ -1498,6 +1698,275 @@ document.addEventListener("keydown", e => {
   }
   draw(10);
   requestAnimationFrame(loop);
+})();
+
+/* ---------- card scenes: little pixel dioramas for each card ---------- */
+(function cardScenes(){
+  const PAL = {o:"#120c22", d:"#1d1536", s:"#3b2e60", q:"#5b3cc4", p:"#8b5cf6", l:"#c4b5fd", y:"#ffc928", z:"#d99a00", h:"#fff0b3", w:"#ece8ff", g:"#6b6290", r:"#f29ad9", R:"#e5484d", t:"#d9c58a", T:"#a8915a"};
+  const SKY = ["#07060c","#0a0812","#0e0a1a","#130d23","#19112e","#20153a"];
+  const SPR = {
+    ring:["...qpq...","..pllpq..","...qpq...","..hyyyz..",".h.....y.","y.......y","y.......y",".y.....z.","..zyyyz.."],
+    crown:["y...y...y","yy.yhy.yy","yyyyyyyyy","zypyRypyz","zzzzzzzzz"],
+    amulet:["y.....y",".y...y.","..y.y..","...y...","..zyz..",".zlpqz.",".zppqz.","..zqz..","...z..."],
+    chest:[".dddddddd.","dpppppppqd","dpppyyppqd","dddddddddd","dqqqyyqqqd","dqqqqqqqqd","dddddddddd"],
+    sword:["..y..","..q..","..q..","zyhyz",".lwg.",".lwg.",".lwg.",".lwg.",".lwg.",".lwg.",".lwg.","..w.."],
+    ball:["..ooo..",".oRRRo.","oRhRRRo","ooowooo","owwwwwo",".owwwo.","..ooo.."],
+    badge:["...y...","..yhy..",".yyyyz.","yyyhyyz",".yyyyz.","..yzz..","...z..."],
+    lock:["...lllll...","..l.....l..","..l.....l..","..l.....l..",".yyyyyyyyy.",".yhhyyyyyz.",".yyyyoyyyz.",".yyyyoyyyz.",".yyyyyyyyz.",".zzzzzzzzz."],
+    birdA:["o.....o",".o...o.","..ooo.."],
+    birdB:[".......","ooooooo","..ooo.."],
+    trainer:[".RR.",".ww.","oppo",".pp.",".pp.",".o.o"],
+    d6:["yyy","y..","yyy","y.y","yyy"], d0:["yyy","y.y","y.y","y.y","yyy"],
+    L:["l..","l..","l..","l..","lll"], V:["l.l","l.l","l.l","l.l",".l."]
+  };
+  const items = $$("[data-scene]").map(el => {
+    const cv = document.createElement("canvas");
+    cv.setAttribute("aria-hidden", "true");
+    el.prepend(cv);
+    return {el, cv, ctx: cv.getContext("2d"), name: el.dataset.scene, W: 0, H: 0, vis: false, stars: []};
+  });
+  if (!items.length) return;
+
+  function fit(it){
+    const r = it.el.getBoundingClientRect();
+    if (!r.width) return false;
+    const W = Math.max(60, Math.round(r.width / 3.4)), H = Math.max(30, Math.round(r.height / 3.4));
+    if (W !== it.W || H !== it.H){
+      it.W = W; it.H = H; it.cv.width = W; it.cv.height = H;
+      let seed = [...it.name].reduce((a, c) => (a * 31 + c.charCodeAt(0)) % 2147483647, 7) || 7;
+      const rnd = () => { seed = (seed * 16807) % 2147483647; return (seed - 1) / 2147483646; };
+      it.rnd = rnd;
+      it.stars = Array.from({length: Math.round(W * H / 80)}, () => ({x: (rnd() * W) | 0, y: (rnd() * (H - 6)) | 0, p: rnd() * 6.3, f: 0.6 + rnd() * 1.6}));
+      it.cols = Array.from({length: Math.ceil(W / 3)}, () => ({o: rnd() * 40, v: 4 + rnd() * 9}));
+    }
+    return true;
+  }
+
+  function kit(it){
+    const {ctx, W, H} = it;
+    const P = (x, y, w, h, c) => { ctx.fillStyle = PAL[c] || c; ctx.fillRect(Math.round(x), Math.round(y), w, h); };
+    const spr = (rows, x, y, flip) => rows.forEach((row, j) => { for (let i = 0; i < row.length; i++){ const ch = row[flip ? row.length - 1 - i : i]; if (ch !== ".") P(x + i, y + j, 1, 1, ch); } });
+    const disc = (cx, cy, r, c) => { for (let dy = -r; dy <= r; dy++){ const hw = Math.floor(Math.sqrt(r * r - dy * dy)); P(cx - hw, cy + dy, hw * 2 + 1, 1, c); } };
+    const glow = (cx, cy, r, c) => { ctx.fillStyle = c; ctx.beginPath(); ctx.arc(cx, cy, r, 0, 6.29); ctx.fill(); };
+    const spark = (x, y, a) => { if (a > 0.2){ P(x, y, 1, 1, "h"); } if (a > 0.75){ P(x - 1, y, 1, 1, "z"); P(x + 1, y, 1, 1, "z"); P(x, y - 1, 1, 1, "z"); P(x, y + 1, 1, 1, "z"); } };
+    return {P, spr, disc, glow, spark};
+  }
+
+  function sky(it, t, ground){
+    const {ctx, W, H} = it, band = H / SKY.length;
+    SKY.forEach((c, i) => { ctx.fillStyle = c; ctx.fillRect(0, Math.floor(i * band), W, Math.ceil(band) + 1); });
+    it.stars.forEach(s => {
+      const b = 0.25 + 0.6 * (0.5 + 0.5 * Math.sin(t * s.f + s.p));
+      ctx.fillStyle = `rgba(236,232,255,${b.toFixed(2)})`;
+      ctx.fillRect(s.x, s.y, 1, 1);
+    });
+    if (ground){ ctx.fillStyle = "#120c22"; ctx.fillRect(0, H - 4, W, 4); ctx.fillStyle = "#2a1f4a"; ctx.fillRect(0, H - 4, W, 1); }
+  }
+  function sea(it, t, top){
+    const {ctx, W, H} = it;
+    for (let y = top; y < H; y++){ ctx.fillStyle = y < top + 2 ? "#1a1233" : y < top + 5 ? "#120c24" : "#0d091b"; ctx.fillRect(0, y, W, 1); }
+    for (let i = 0; i < W / 5; i++){
+      const y = top + 1 + (i % (H - top - 1)), x = ((i * 23 + t * (i % 2 ? 3 : -3)) % W + W) % W;
+      ctx.fillStyle = "#2a1d4d"; ctx.fillRect(Math.round(x), y, 2 + (i % 3), 1);
+    }
+  }
+  function clouds(it, t, y0){
+    const {W} = it, {disc} = kit(it);
+    for (let i = 0; i < Math.ceil(W / 14) + 2; i++){
+      const x = ((i * 14 + t * 1.5) % (W + 28)) - 14, y = y0 + (i % 2) * 2;
+      disc(x, y + 3, 5, "#241a40"); disc(x + 6, y + 2, 4, "#2a1f4a"); disc(x + 3, y, 3, "#3b2e60");
+    }
+  }
+  const house = (k, x, y, roof, lit) => { const {P} = k; P(x, y, 6, 4, "d"); P(x, y, 1, 4, "s"); for (let i = 0; i < 4; i++) P(x - 1 + i, y - 1 - i, 8 - i * 2, 1, roof); P(x + 2, y + 1, 1, 1, lit ? "y" : "s"); P(x + 4, y + 2, 1, 2, "o"); };
+
+  const SCENES = {
+    trinkets(it, t){
+      sky(it, t, true);
+      const {W, H} = it, k = kit(it), cx = W >> 1, gy = H - 4;
+      k.glow(cx, gy - 16, 12, "rgba(255,201,40,0.08)");
+      k.P(cx - 9, gy - 3, 18, 3, "s"); k.P(cx - 9, gy - 3, 18, 1, "g");
+      k.P(cx - 5, gy - 9, 10, 6, "d"); k.P(cx - 5, gy - 9, 1, 6, "s"); k.P(cx + 4, gy - 9, 1, 6, "o");
+      k.P(cx - 7, gy - 11, 14, 2, "s"); k.P(cx - 7, gy - 11, 14, 1, "g");
+      const bob = Math.round(Math.sin(t * 1.6));
+      k.spr(SPR.ring, cx - 4, gy - 21 + bob);
+      for (let i = 0; i < 4; i++){ const a = t * 0.9 + i * 1.57; k.spark(Math.round(cx + Math.cos(a) * 10), Math.round(gy - 17 + Math.sin(a) * 5), 0.5 + 0.5 * Math.sin(t * 3 + i)); }
+      k.P(cx - 25, gy - 15, 1, 15, "g"); k.P(cx - 25, gy - 15, 7, 1, "g"); k.P(cx - 27, gy - 1, 5, 1, "s");
+      k.spr(SPR.amulet, cx - 23, gy - 14 + (Math.sin(t * 1.2) > 0.6 ? 1 : 0));
+      k.P(cx + 15, gy - 4, 13, 3, "q"); k.P(cx + 15, gy - 4, 13, 1, "p"); k.P(cx + 16, gy - 1, 11, 1, "d");
+      k.spr(SPR.crown, cx + 17, gy - 9);
+      k.spark(cx + 21, gy - 11, 0.5 + 0.5 * Math.sin(t * 2.4));
+    },
+    heirlooms(it, t){
+      sky(it, t, true);
+      const {W, H} = it, k = kit(it), cx = W >> 1, gy = H - 4;
+      const pulse = 0.5 + 0.5 * Math.sin(t * 2);
+      k.glow(cx + 5, gy - 22, 8 + pulse * 2, `rgba(139,92,246,${(0.14 + pulse * 0.1).toFixed(2)})`);
+      for (let i = 0; i < 19; i++){ const x = cx - 6 + Math.round(i * 11 / 19), y = gy - 1 - i; k.P(x, y, 1, 1, "z"); k.P(x + 1, y, 1, 1, "T"); }
+      k.P(cx + 2, gy - 18, 6, 1, "y"); k.P(cx + 1, gy - 19, 1, 2, "y"); k.P(cx + 8, gy - 19, 1, 2, "y");
+      k.disc(cx + 5, gy - 22, 3, "p"); k.P(cx + 4, gy - 24, 2, 1, "l"); k.P(cx + 3, gy - 23, 1, 1, "w");
+      for (let i = 0; i < 4; i++){ const a = ((t * 0.6 + i / 4) % 1); k.P(cx + 4 + (i % 3) - 1, gy - 26 - a * 6, 1, 1, a < 0.5 ? "l" : "q"); }
+      k.spr(SPR.chest, cx - 27, gy - 7);
+      k.P(cx - 25, gy - 8, 2, 1, "y"); k.P(cx - 22, gy - 9, 2, 1, "h"); k.P(cx - 20, gy - 8, 3, 1, "z");
+      k.spark(cx - 21, gy - 11, 0.5 + 0.5 * Math.sin(t * 2.7));
+      k.spr(SPR.sword, cx + 17, gy - 11);
+      k.spark(cx + 19, gy - 12, 0.5 + 0.5 * Math.sin(t * 2.1 + 1));
+    },
+    aetheria(it, t){
+      sky(it, t, false);
+      const {W, H} = it, k = kit(it), cx = W >> 1, cy = Math.round(H * 0.5) + Math.round(Math.sin(t * 0.7));
+      clouds(it, t, H - 7);
+      k.glow(cx, cy - 4, 18, "rgba(167,139,250,0.08)");
+      [30, 28, 24, 19, 14, 9, 5, 2].forEach((w, i) => k.P(cx - (w >> 1), cy + 1 + i, w, 1, i < 2 ? "#2a1f4a" : "#1a1230"));
+      k.P(cx - 15, cy, 30, 1, "p"); k.P(cx - 13, cy - 1, 4, 1, "q"); k.P(cx + 9, cy - 1, 4, 1, "q");
+      k.P(cx - 12, cy - 12, 3, 12, "d"); k.P(cx - 11, cy - 15, 1, 3, "p"); k.P(cx - 12, cy - 13, 3, 1, "p");
+      k.P(cx - 11, cy - 9, 1, 1, Math.sin(t * 1.7) > -0.4 ? "y" : "s"); k.P(cx - 11, cy - 5, 1, 1, "y");
+      k.P(cx - 6, cy - 8, 12, 8, "d"); k.P(cx - 6, cy - 8, 1, 8, "s");
+      [12, 10, 8, 6, 3].forEach((w, i) => k.P(cx - (w >> 1), cy - 9 - i, w, 1, i > 2 ? "l" : "p"));
+      k.P(cx, cy - 15, 1, 2, "y");
+      [-4, -1, 2].forEach(x => k.P(cx + x, cy - 6, 1, 2, "y"));
+      k.P(cx - 1, cy - 3, 3, 3, "h");
+      k.P(cx + 8, cy - 5, 5, 5, "d"); k.P(cx + 7, cy - 6, 7, 1, "p"); k.P(cx + 10, cy - 3, 1, 1, "y");
+      for (let i = 0; i < 6; i++){ const a = ((t * 0.5 + i / 6) % 1); k.P(cx - 1 + (i % 2), cy + 9 + a * 8, 1, 1, a < 0.5 ? "l" : "q"); }
+      for (let i = 0; i < 3; i++){ const a = t * 0.8 + i * 2.09; k.spark(Math.round(cx + Math.cos(a) * 21), Math.round(cy - 4 + Math.sin(a) * 7), 0.4 + 0.6 * Math.sin(t * 3 + i)); }
+      const bx = ((t * 9) % (W + 20)) - 10, by = 5 + Math.round(Math.sin(t * 1.3) * 2);
+      k.spr(Math.sin(t * 8) > 0 ? SPR.birdA : SPR.birdB, bx, by);
+    },
+    gymtowns(it, t){
+      sky(it, t, false);
+      const {W, H} = it, k = kit(it), cx = W >> 1, top = H - 9;
+      sea(it, t, top);
+      const isle = (x, w) => { k.P(x, top - 2, w, 3, "#1a1230"); k.P(x, top - 2, w, 1, "q"); k.P(x + 1, top + 1, w - 2, 1, "#120c22"); };
+      isle(cx - 34, 16); house(k, cx - 30, top - 6, "r", Math.sin(t * 1.3) > -0.5);
+      k.P(cx - 21, top - 9, 1, 7, "T"); k.P(cx - 23, top - 10, 5, 1, "p"); k.P(cx - 24, top - 9, 2, 1, "p"); k.P(cx - 19, top - 9, 2, 1, "p");
+      isle(cx - 11, 22);
+      k.P(cx - 8, top - 8, 12, 6, "#cfc6f5"); k.P(cx - 8, top - 8, 1, 6, "l");
+      k.P(cx - 9, top - 10, 14, 2, "R"); k.P(cx - 9, top - 10, 14, 1, "#f07a7e");
+      k.P(cx - 3, top - 5, 3, 3, "y"); k.P(cx - 6, top - 7, 2, 1, "y"); k.P(cx + 1, top - 7, 2, 1, "y");
+      k.disc(cx - 2, top - 13, 2, "R"); k.P(cx - 4, top - 13, 5, 1, "o"); k.P(cx - 2, top - 13, 1, 1, "w");
+      house(k, cx + 6, top - 6, "y", true);
+      for (let x = cx + 11; x < cx + 20; x += 2) k.P(x, top - 1, 1, 1, "z");
+      isle(cx + 20, 16); house(k, cx + 22, top - 6, "p", Math.sin(t * 1.9) > -0.3); house(k, cx + 29, top - 5, "l", true);
+      [cx - 28, cx - 3, cx + 8, cx + 24].forEach((x, i) => { if (Math.sin(t * 2 + i) > -0.4) k.P(x + Math.round(Math.sin(t * 2.5 + i)), top + 3 + (i % 3), 2, 1, "#5c4813"); });
+    },
+    playergyms(it, t){
+      sky(it, t, true);
+      const {W, H} = it, k = kit(it), cx = W >> 1, gy = H - 4, x0 = cx - 17, top = gy - 15;
+      k.P(cx - 4, gy, 8, 1, "s"); k.P(cx - 6, gy + 1, 12, 1, "s"); k.P(cx - 8, gy + 2, 16, 2, "#1a1230");
+      k.P(x0, top, 34, 15, "d"); k.P(x0, top, 2, 15, "s"); k.P(x0 + 32, top, 2, 15, "o");
+      k.P(x0 - 1, top - 2, 36, 2, "p"); k.P(x0 - 1, top - 2, 36, 1, "l");
+      for (let i = 0; i < 5; i++) k.P(cx - 9 + i * 2, top - 3 - i, 18 - i * 4, 1, i % 2 ? "q" : "p");
+      k.P(cx - 4, gy - 8, 8, 8, "y"); k.P(cx - 3, gy - 7, 6, 7, "o"); k.P(cx - 1, gy - 7, 2, 7, "#2a1f4a");
+      k.spr(SPR.badge, cx - 3, top + 1);
+      [x0 + 4, x0 + 9, x0 + 23, x0 + 28].forEach((x, i) => { k.P(x, top + 4, 2, 3, Math.sin(t * 1.1 + i * 1.7) > -0.5 ? "y" : "s"); k.P(x, top + 9, 2, 2, "y"); });
+      const flap = Math.sin(t * 5) > 0;
+      [[x0 + 1, "y"], [x0 + 32, "r"]].forEach(([x, c], i) => {
+        k.P(x, top - 10, 1, 8, "g");
+        k.P(x + 1, top - 10, 4, 1, c); k.P(x + 1, top - 9, flap ^ i ? 5 : 4, 1, c); k.P(x + 1, top - 8, 3, 1, c);
+      });
+      k.spark(cx, top - 9, 0.5 + 0.5 * Math.sin(t * 2.2));
+    },
+    skyarena(it, t){
+      sky(it, t, false);
+      const {W, H} = it, k = kit(it), cx = W >> 1, py = H - 11;
+      clouds(it, t, H - 6);
+      [44, 48, 48, 44, 36, 26, 14].forEach((w, i) => k.P(cx - (w >> 1), py + i, w, 1, i === 0 ? "g" : i < 3 ? "s" : "#1a1230"));
+      k.P(cx, py, 1, 3, "w"); k.P(cx - 4, py + 1, 9, 1, "#8f86a8");
+      k.P(cx - 20, py, 1, 1, "w"); k.P(cx + 20, py, 1, 1, "w");
+      const b = Math.round(Math.sin(t * 2.2));
+      k.spr(SPR.ball, cx - 17, py - 8 + b); k.spr(SPR.ball, cx + 11, py - 8 - b);
+      const f = Math.floor(t * 6) % 3;
+      if (f === 0){ k.P(cx - 1, py - 6, 3, 1, "h"); k.P(cx, py - 7, 1, 3, "h"); }
+      else if (f === 1){ k.spark(cx, py - 6, 1); k.P(cx - 3, py - 9, 1, 1, "y"); k.P(cx + 3, py - 3, 1, 1, "y"); }
+      else { k.P(cx - 2, py - 6, 5, 1, "y"); k.P(cx, py - 8, 1, 5, "y"); k.P(cx - 4, py - 4, 1, 1, "z"); k.P(cx + 4, py - 8, 1, 1, "z"); }
+      k.glow(cx, py - 6, 5 + f, "rgba(255,201,40,0.12)");
+    },
+    expeditions(it, t){
+      sky(it, t, false);
+      const {W, H} = it, k = kit(it), cx = W >> 1, x0 = cx - 26, y0 = 3, w = 52, h = H - 7;
+      k.P(x0, y0, w, h, "t"); k.P(x0, y0 + h - 1, w, 1, "T"); k.P(x0, y0, w, 1, "#e6d6a2");
+      k.P(x0 - 2, y0 - 1, 3, h + 2, "T"); k.P(x0 - 1, y0 - 1, 1, h + 2, "t"); k.P(x0 + w - 1, y0 - 1, 3, h + 2, "T"); k.P(x0 + w, y0 - 1, 1, h + 2, "t");
+      [[x0 + 31, 9], [x0 + 37, 7], [x0 + 43, 10]].forEach(([mx, mh]) => { for (let i = 0; i < mh; i++) k.P(mx - i, y0 + 3 + i, i * 2 + 1, 1, i < 2 ? "#f2ead0" : "#8a7748"); });
+      k.P(x0 + 4, y0 + h - 8, 9, 4, "#7f9bb0"); k.P(x0 + 6, y0 + h - 9, 5, 1, "#7f9bb0"); k.P(x0 + 5, y0 + h - 6, 2, 1, "#a9c0cf");
+      for (let i = 0; i < 3; i++){ k.P(x0 + 16 + i * 4, y0 + 5 + (i % 2), 2, 2, "#6f7f45"); }
+      const path = []; for (let i = 0; i <= 30; i++){ const u = i / 30; path.push([x0 + 8 + u * 34, y0 + h - 4 - u * (h - 12) + Math.sin(u * 7) * 3]); }
+      const shown = Math.floor(((t * 0.25) % 1.4) / 1.2 * path.length);
+      path.forEach(([px, py], i) => { if (i % 3 === 0 && i <= shown) k.P(px, py, 2, 1, "R"); });
+      const [ex, ey] = path[path.length - 1];
+      k.P(ex - 1, ey - 1, 1, 1, "R"); k.P(ex + 1, ey - 1, 1, 1, "R"); k.P(ex, ey, 1, 1, "R"); k.P(ex - 1, ey + 1, 1, 1, "R"); k.P(ex + 1, ey + 1, 1, 1, "R");
+      const ccx = x0 + w - 5, ccy = y0 + h - 4;
+      k.disc(ccx, ccy, 4, "z"); k.disc(ccx, ccy, 3, "#f2ead0");
+      const a = Math.sin(t * 1.4) * 0.5 - 0.8;
+      k.P(ccx + Math.round(Math.cos(a) * 2), ccy + Math.round(Math.sin(a) * 2), 1, 1, "R"); k.P(ccx, ccy, 1, 1, "o"); k.P(ccx - Math.round(Math.cos(a) * 2), ccy - Math.round(Math.sin(a) * 2), 1, 1, "g");
+    },
+    leaguelevel(it, t){
+      sky(it, t, true);
+      const {W, H} = it, k = kit(it), cx = W >> 1, gy = H - 4;
+      const hs = [4, 7, 10, 14, 18];
+      hs.forEach((h, i) => { const x = cx - 30 + i * 6, last = i === 4; k.P(x, gy - h, 4, h, last ? "y" : "q"); k.P(x, gy - h, 4, 1, last ? "h" : "l"); k.P(x + 3, gy - h + 1, 1, h - 1, last ? "z" : "s"); });
+      const ay = gy - 25 + Math.round(Math.sin(t * 2.4));
+      [[0, 1], [-1, 3], [-2, 5]].forEach(([dx, w], i) => k.P(cx - 6 + dx, ay + i, w, 1, "y")); k.P(cx - 6, ay + 3, 1, 3, "y");
+      k.spr(SPR.L, cx + 2, gy - 17); k.spr(SPR.V, cx + 6, gy - 17);
+      const dig = (rows, x, y) => rows.forEach((row, j) => { for (let i = 0; i < 3; i++) if (row[i] !== "."){ k.P(x + i * 2 + 1, y + j * 2 + 1, 2, 2, "q"); k.P(x + i * 2, y + j * 2, 2, 2, "y"); } });
+      dig(SPR.d6, cx + 11, gy - 19); dig(SPR.d0, cx + 19, gy - 19); dig(SPR.d0, cx + 27, gy - 19);
+      const fill = (t * 0.2) % 1;
+      k.P(cx + 2, gy - 6, 32, 3, "o"); k.P(cx + 3, gy - 5, Math.round(30 * fill), 1, "p"); k.P(cx + 3, gy - 5, Math.max(0, Math.round(30 * fill) - 1), 1, "l");
+      if (fill > 0.9) k.spark(cx + 33, gy - 5, 1);
+    },
+    newlook(it, t){
+      sky(it, t, false);
+      const {W, H} = it, k = kit(it), cx = W >> 1, x0 = cx - 30, y0 = 3, w = 38, h = H - 7;
+      k.P(x0, y0, w, h, "p"); k.P(x0 + 1, y0 + 1, w - 2, h - 2, "#0c0a13"); k.P(x0 + 1, y0 + 1, w - 2, 2, "q");
+      k.P(x0 + 2, y0 + 1, 1, 1, "y"); k.P(x0 + 4, y0 + 1, 1, 1, "p"); k.P(x0 + 6, y0 + 1, 1, 1, "w");
+      const icons = ["y", "", "R", "p", "", "l", "z", "w", "", "r"];
+      for (let i = 0; i < 10; i++){ const sx = x0 + 3 + (i % 5) * 7, sy = y0 + 5 + Math.floor(i / 5) * 7; k.P(sx, sy, 6, 6, "s"); k.P(sx + 1, sy + 1, 4, 4, "d"); if (icons[i]){ k.P(sx + 2, sy + 2, 2, 2, icons[i]); k.P(sx + 2, sy + 2, 1, 1, "w"); } }
+      const sel = Math.floor(t * 1.2) % 9;
+      for (let i = 0; i < 9; i++){ const sx = x0 + 3 + i * 4, sy = y0 + h - 6; k.P(sx, sy, 3, 3, i === sel ? "y" : "s"); if (i !== sel) k.P(sx + 1, sy + 1, 1, 1, i % 3 ? "q" : "l"); }
+      const wx = cx + 20, wy = Math.round(H / 2) - 1, seg = Math.floor(t * 1.5) % 6;
+      for (let a = 0; a < 6.28; a += 0.18){ const s = Math.floor(a / (6.28 / 6)); k.P(wx + Math.round(Math.cos(a) * 9), wy + Math.round(Math.sin(a) * 9), 1, 1, s === seg ? "y" : "p"); k.P(wx + Math.round(Math.cos(a) * 7), wy + Math.round(Math.sin(a) * 7), 1, 1, s === seg ? "z" : "s"); }
+      k.disc(wx, wy, 2, "y"); k.P(wx, wy, 1, 1, "h");
+      [0, 1, 2].forEach(i => { const bx = wx - 6 + i * 5, by = wy + 12, f = ((t * 0.4 + i * 0.33) % 1); if (by + 3 < H){ k.P(bx, by, 4, 3, "s"); k.P(bx, by + 3 - Math.round(f * 3), 4, Math.round(f * 3), "p"); } });
+    },
+    ultraspace(it, t){
+      const {ctx, W, H} = it, k = kit(it), cx = W >> 1, cy = H >> 1;
+      ctx.fillStyle = "#05040a"; ctx.fillRect(0, 0, W, H);
+      it.stars.forEach((s, i) => { const u = ((t * 0.15 * s.f + s.p) % 1), x = cx + (s.x - cx) * (1 - u), y = cy + (s.y - cy) * (1 - u); ctx.fillStyle = `rgba(236,232,255,${(0.2 + 0.6 * (1 - u)).toFixed(2)})`; ctx.fillRect(Math.round(x), Math.round(y), 1, 1); });
+      const cols = ["p", "r", "y", "q"];
+      for (let r = 12; r >= 1; r--){ const c = cols[(r + Math.floor(t * 4)) % 4]; for (let a = 0; a < 6.28; a += 0.5 / r){ k.P(cx + Math.round(Math.cos(a + t * 0.6) * r * 1.6), cy + Math.round(Math.sin(a + t * 0.6) * r * 0.9), 1, 1, c); } }
+      k.disc(cx, cy, 1, "w");
+      k.glow(cx, cy, 6, "rgba(255,240,180,0.25)");
+    },
+    newseries(it, t){
+      sky(it, t, false);
+      const {W, H} = it, k = kit(it), cx = W >> 1;
+      for (let x = 0; x < W; x++){ const m = Math.round(H * 0.45 + Math.sin(x * 0.11) * 4 + Math.sin(x * 0.27) * 2); k.P(x, m, 1, H - m, "#1c1433"); const hl = Math.round(H * 0.68 + Math.sin(x * 0.07 + 1) * 3); k.P(x, hl, 1, H - hl, "#2a1f4a"); k.P(x, hl, 1, 1, "s"); }
+      for (let y = Math.round(H * 0.62); y < H; y++){ const u = (y - H * 0.62) / (H * 0.38), w = 1 + Math.round(u * 9), off = Math.round(Math.sin(u * 3.2) * 6 * (1 - u)); k.P(cx - (w >> 1) + off, y, w, 1, u > 0.5 ? "g" : "#4b4470"); }
+      k.spr(SPR.badge, cx - 22, 4 + Math.round(Math.sin(t * 1.6)));
+      k.spr(SPR.badge, cx + 15, 6 + Math.round(Math.sin(t * 1.6 + 2)));
+      k.spark(cx - 19, 3 + Math.round(Math.sin(t * 1.6)), 0.5 + 0.5 * Math.sin(t * 2.6));
+      k.spr(SPR.trainer, cx - 2 + Math.round(Math.sin(t * 0.5) * 1), H - 8);
+    },
+    locked(it, t){
+      const {ctx, W, H} = it, k = kit(it), cx = W >> 1, cy = H >> 1;
+      ctx.fillStyle = "#07060c"; ctx.fillRect(0, 0, W, H);
+      it.cols.forEach((c, i) => { const y = ((t * c.v + c.o) % (H + 10)) - 5; for (let j = 0; j < 5; j++){ const yy = Math.round(y - j * 2); if (yy >= 0 && yy < H) k.P(i * 3 + 1, yy, 1, 1, j === 0 ? "q" : "#2a1f4a"); } });
+      k.glow(cx, cy + 1, 11, "rgba(255,201,40,0.07)");
+      k.spr(SPR.lock, cx - 5, cy - 5);
+    }
+  };
+
+  function draw(it, t){ if (it.W && SCENES[it.name]) SCENES[it.name](it, t); }
+  function sizeAll(){ items.forEach(it => { if (fit(it)) draw(it, performance.now() / 1000 + 10); }); }
+  sizeAll();
+  if ("ResizeObserver" in window){ const sceneRO = new ResizeObserver(sizeAll); items.forEach(it => sceneRO.observe(it.el)); }
+  else window.addEventListener("resize", sizeAll);
+  if (RM) return;
+  const sceneIO = new IntersectionObserver(es => es.forEach(e => { const it = items.find(x => x.el === e.target); if (it) it.vis = e.isIntersecting; }));
+  items.forEach(it => sceneIO.observe(it.el));
+  let lastScene = 0;
+  (function sceneLoop(now){
+    if (!document.hidden && now - lastScene > 90){ lastScene = now; items.forEach(it => { if (it.vis) draw(it, now / 1000 + 10); }); }
+    requestAnimationFrame(sceneLoop);
+  })(0);
 })();
 
 })();
