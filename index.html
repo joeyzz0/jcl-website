@@ -13,10 +13,10 @@
 :root{
   --bg:#f3f0fa; --bg-2:#e9e3f7; --panel:#fbfaff; --chrome:#ece7f8;
   --line:#d9d0f0; --line-2:#bfb1e8;
-  --ink:#16121f; --muted:#5b5276; --faint:#8f86a8;
+  --ink:#16121f; --muted:#5b5276; --faint:#675f82;
   --purple:#6a43e3; --yellow:#f0b400; --on-yellow:#16121f; --on-purple:#ffffff;
   --accent-text:#5a34d6; --warn-text:#7d5800; --warn-bg:rgba(240,180,0,.13); --add:#7d5800;
-  --k:#5a34d6; --s:#7d5800; --n:#a32a84; --c:#8f86a8;
+  --k:#5a34d6; --s:#7d5800; --n:#a32a84; --c:#675f82;
   --rain:rgba(106,67,227,.07); --select:rgba(106,67,227,.14);
   --px-p:#6a43e3; --px-y:#f0b400; --px-w:#c9bdf0; --px-d:#2a1f47;
   --term-bg:#07060b; --term-ink:#ece8ff; --term-dim:#8f86ab; --term-acc:#ffc928; --term-pur:#a78bfa; --term-line:#221b35;
@@ -32,10 +32,10 @@
   :root:not([data-theme="light"]){
     --bg:#06050a; --bg-2:#110e1a; --panel:#0c0a13; --chrome:#09070e;
     --line:#221b35; --line-2:#3b2e60;
-    --ink:#ece8ff; --muted:#a49cc0; --faint:#5f5879;
-    --purple:#8b5cf6; --yellow:#ffc928; --on-yellow:#0a0812; --on-purple:#ffffff;
+    --ink:#ece8ff; --muted:#a49cc0; --faint:#857d9f;
+    --purple:#7f52f0; --yellow:#ffc928; --on-yellow:#0a0812; --on-purple:#ffffff;
     --accent-text:#a78bfa; --warn-text:#ffc928; --warn-bg:rgba(255,201,40,.08); --add:#ffc928;
-    --k:#a78bfa; --s:#ffd25e; --n:#f29ad9; --c:#5f5879;
+    --k:#a78bfa; --s:#ffd25e; --n:#f29ad9; --c:#857d9f;
     --rain:rgba(139,92,246,.055); --select:rgba(139,92,246,.2);
     --px-p:#8b5cf6; --px-y:#ffc928; --px-w:#ece8ff; --px-d:#0c0a13;
     color-scheme:dark;
@@ -44,10 +44,10 @@
 :root[data-theme="dark"]{
   --bg:#06050a; --bg-2:#110e1a; --panel:#0c0a13; --chrome:#09070e;
   --line:#221b35; --line-2:#3b2e60;
-  --ink:#ece8ff; --muted:#a49cc0; --faint:#5f5879;
-  --purple:#8b5cf6; --yellow:#ffc928; --on-yellow:#0a0812; --on-purple:#ffffff;
+  --ink:#ece8ff; --muted:#a49cc0; --faint:#857d9f;
+  --purple:#7f52f0; --yellow:#ffc928; --on-yellow:#0a0812; --on-purple:#ffffff;
   --accent-text:#a78bfa; --warn-text:#ffc928; --warn-bg:rgba(255,201,40,.08); --add:#ffc928;
-  --k:#a78bfa; --s:#ffd25e; --n:#f29ad9; --c:#5f5879;
+  --k:#a78bfa; --s:#ffd25e; --n:#f29ad9; --c:#857d9f;
   --rain:rgba(139,92,246,.055); --select:rgba(139,92,246,.2);
   --px-p:#8b5cf6; --px-y:#ffc928; --px-w:#ece8ff; --px-d:#0c0a13;
   color-scheme:dark;
@@ -507,7 +507,7 @@ code{font-family:var(--mono);font-size:.92em;background:var(--bg-2);border:1px s
           <h2 data-scramble>update 1.5.5</h2>
           <span class="codename">trinkets, treasures, &amp; conquest</span>
           <p class="intro">190 trinkets to wear, 50 heirlooms to use, a floating academy far out at sea, 18 new Gym Towns and a whole new look for the game. Everything is earned in game, and as always, nothing here is pay-to-win.</p>
-<pre class="codeblock diffstat" aria-label="What 1.5.5 adds: 190 trinkets, 50 heirlooms, 18 gym towns, 20 side jobs, 12 museum collections, and the League Level cap raised from 500 to 600"><code><span class="t-c">$ git diff --stat v1.5.0..v1.5.5</span>
+<pre class="codeblock diffstat" tabindex="0" role="region" aria-label="What 1.5.5 adds: 190 trinkets, 50 heirlooms, 18 gym towns, 20 side jobs, 12 museum collections, and the League Level cap raised from 500 to 600"><code><span class="t-c">$ git diff --stat v1.5.0..v1.5.5</span>
  <span class="t-k">trinkets/</span>         | <span class="t-n">190</span> <span class="t-add">++++++++++++++++++++++++</span>
  <span class="t-k">heirlooms/</span>        |  <span class="t-n">50</span> <span class="t-add">+++++++</span>
  <span class="t-k">side_jobs/</span>        |  <span class="t-n">20</span> <span class="t-add">+++</span>
@@ -591,7 +591,7 @@ code{font-family:var(--mono);font-size:.92em;background:var(--bg-2);border:1px s
           <p class="path">src/manifest.json</p>
           <h2 data-scramble>the short version</h2>
           <p class="intro">Everything you need to know before you join, in one file.</p>
-<pre class="codeblock"><code>{
+<pre class="codeblock" tabindex="0"><code>{
   <span class="t-k">"name"</span>: <span class="t-s">"Joey's Cobblemon League"</span>,
   <span class="t-k">"ip"</span>: <span class="t-s">"joeyscobblemonleague.com"</span>,
   <span class="t-k">"version"</span>: <span class="t-s">"1.5.5"</span>,  <span class="t-c">// trinkets, treasures &amp; conquest</span>
@@ -691,7 +691,7 @@ code{font-family:var(--mono);font-size:.92em;background:var(--bg-2);border:1px s
           <p class="path">src/download.sh</p>
           <h2 data-scramble>get the pack</h2>
           <p class="intro">Install the pack, give it memory, join the server. One step can’t be skipped.</p>
-<pre class="codeblock"><code><span class="t-c">#!/bin/sh</span>
+<pre class="codeblock" tabindex="0"><code><span class="t-c">#!/bin/sh</span>
 <span class="t-c"># 1. install the modpack from CurseForge</span>
 <span class="t-c"># 2. when it asks which files to install:</span>
 <span class="t-k">press</span> <span class="t-w">ALL FILES</span>   <span class="t-c"># required, or the pack won't work</span>
@@ -1061,7 +1061,7 @@ code{font-family:var(--mono);font-size:.92em;background:var(--bg-2);border:1px s
           <p class="path">src/links.cfg</p>
           <h2 data-scramble>links</h2>
           <p class="intro">Where to find the league.</p>
-<pre class="codeblock"><code><span class="t-c">[community]</span>
+<pre class="codeblock" tabindex="0"><code><span class="t-c">[community]</span>
 <span class="t-k">discord</span>    = <span class="t-s">"<a href="https://discord.gg/QgD4WfJ9t6" target="_blank" rel="noopener">discord.gg/QgD4WfJ9t6</a>"</span>
 <span class="t-k">twitch</span>     = <span class="t-s">"<a href="https://twitch.tv/joeyzz0" target="_blank" rel="noopener">twitch.tv/joeyzz0</a>"</span>
 <span class="t-k">tiktok</span>     = <span class="t-s">"<a href="https://www.tiktok.com/@joeyzz0" target="_blank" rel="noopener">tiktok.com/@joeyzz0</a>"</span>
