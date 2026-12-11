@@ -350,6 +350,10 @@ code{font-family:var(--mono);font-size:.92em;background:var(--bg-2);border:1px s
 .eof{padding:64px 0 96px;text-align:center;color:var(--faint);font-size:13px}
 .eof p{margin:0 0 8px}
 .eof .big{font:400 18px var(--pixel);color:var(--ink);margin-bottom:16px}
+.legal h3{font-size:15px;margin:28px 0 8px}
+.legal p,.legal li{max-width:72ch}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+.term-row:focus-within{outline:2px dashed var(--term-acc);outline-offset:-2px}
 .eof kbd{font-family:var(--mono);border:1px solid var(--line-2);padding:0 6px;color:var(--ink)}
 
 /* ---------- status bar ---------- */
@@ -433,6 +437,7 @@ code{font-family:var(--mono);font-size:.92em;background:var(--bg-2);border:1px s
     <a href="#faq" data-t="faq"><span class="fi"></span>faq.yml</a>
     <a href="#changelog" data-t="changelog"><span class="fi log"></span>changelog.log</a>
     <a href="#links" data-t="links"><span class="fi cfg"></span>links.cfg</a>
+    <a href="#legal" data-t="legal"><span class="fi"></span>legal.md</a>
   </nav>
 </header>
 
@@ -454,6 +459,7 @@ code{font-family:var(--mono);font-size:.92em;background:var(--bg-2);border:1px s
               <li><a href="#faq" data-t="faq"><span class="fi"></span>faq.yml</a></li>
               <li><a href="#changelog" data-t="changelog"><span class="fi log"></span>changelog.log</a></li>
               <li><a href="#links" data-t="links"><span class="fi cfg"></span>links.cfg</a></li>
+              <li><a href="#legal" data-t="legal"><span class="fi"></span>legal.md</a></li>
             </ul>
           </li>
         </ul>
@@ -479,7 +485,7 @@ code{font-family:var(--mono);font-size:.92em;background:var(--bg-2);border:1px s
           <p class="cmt">/* you found it. */</p>
           <h1 class="display" id="title">joey’s cobblemon league</h1>
           <div class="segbar" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
-          <p class="lede"><span id="typed"></span><span class="caret" aria-hidden="true"></span></p>
+          <p class="lede"><span class="sr-only">a free-to-play cobblemon server, open 24/7. no pay-to-win, ever.</span><span id="typed" aria-hidden="true"></span><span class="caret" aria-hidden="true"></span></p>
           <div class="connect">
             <span><span class="pr">$</span> connect <span class="ip">joeyscobblemonleague.com</span></span>
             <button class="copy" type="button" data-copy="joeyscobblemonleague.com">copy ip</button>
@@ -1076,10 +1082,37 @@ code{font-family:var(--mono);font-size:.92em;background:var(--bg-2);border:1px s
 <span class="t-k">open</span>       = <span class="t-s">"24/7"</span></code></pre>
         </section>
 
+        <!-- legal -->
+        <section class="sec legal" id="legal" data-file="legal.md">
+          <p class="path">src/legal.md</p>
+          <h2 data-scramble>legal</h2>
+          <p class="intro">Privacy, the ground rules, and who owns what.</p>
+
+          <h3>Privacy: this website</h3>
+          <p>No accounts, no forms, no cookies, no analytics, no ads. The site remembers one thing in your browser for the current tab only: that you’ve already seen the intro. The fonts load from Google Fonts, so Google sees your IP address when the page opens (<a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Google’s privacy policy</a>). Links to Discord, CurseForge, Twitch, TikTok and Instagram go to sites with their own privacy policies.</p>
+
+          <h3>Privacy: the server</h3>
+          <p>When you play, the server records your Minecraft username and account ID, your IP address (to enforce bans and protect the server), your chat messages, your game progress (Pokémon, items, money, levels) and server logs. It’s used only to run and moderate the server and fix problems. Logs are cleared regularly; game progress is kept while the server runs. To have your data deleted, ask staff on Discord.</p>
+          <p>Players under 13 need a parent’s or guardian’s permission. Our Discord follows Discord’s own minimum age of 13.</p>
+
+          <h3>Terms</h3>
+          <ul>
+            <li>The league is free to play. Nothing is sold, and nothing ever will be pay-to-win.</li>
+            <li>By joining you agree to the <a href="https://www.minecraft.net/eula" target="_blank" rel="noopener">Minecraft EULA</a> and to the server rules shown in game. Staff may warn, mute or ban anyone who breaks them.</li>
+            <li>The server is provided as is. Downtime, rollbacks and resets can happen, and nothing in the game has real-world value.</li>
+            <li>Questions about any of this: ask staff on <a href="https://discord.gg/QgD4WfJ9t6" target="_blank" rel="noopener">Discord</a>.</li>
+          </ul>
+
+          <h3>Trademarks</h3>
+          <p>NOT AN OFFICIAL MINECRAFT PRODUCT. NOT APPROVED BY OR ASSOCIATED WITH MOJANG OR MICROSOFT.</p>
+          <p>Pokémon and Pokémon character names are trademarks of Nintendo, Creatures Inc. and GAME FREAK inc. Joey’s Cobblemon League is a fan server, not affiliated with Nintendo, Game Freak, Creatures or The Pokémon Company. Cobblemon is a fan-made mod by the Cobblemon team.</p>
+        </section>
+
         <footer class="eof">
           <p class="big">never pay-to-win. ever.</p>
           <p>Press <kbd>`</kbd> to open the terminal.</p>
-          <p>Joey’s Cobblemon League is a fan server, not affiliated with Mojang, Nintendo, Game Freak or The Pokémon Company.</p>
+          <p>Joey’s Cobblemon League is a fan server, not affiliated with Nintendo, Game Freak or The Pokémon Company. NOT AN OFFICIAL MINECRAFT PRODUCT. NOT APPROVED BY OR ASSOCIATED WITH MOJANG OR MICROSOFT.</p>
+          <p><a href="#legal">privacy, terms &amp; trademarks</a></p>
           <p>// eof</p>
         </footer>
 
@@ -1189,6 +1222,7 @@ $$("[data-copy]").forEach(b => b.addEventListener("click", copyIP));
 const GLYPHS = "!<>-_/[]{}=+*^?#%&$01";
 function scramble(el, text, dur){
   dur = dur || 700;
+  if (!el.hasAttribute("aria-label")) el.setAttribute("aria-label", text);
   if (RM){ el.textContent = text; return; }
   const len = text.length, start = performance.now();
   const reveal = Array.from({length:len}, (_, i) => (i / len) * dur * 0.7 + Math.random() * dur * 0.3);
@@ -1379,7 +1413,7 @@ termBtn.addEventListener("click", toggleTerm);
 $("#sbTerm").addEventListener("click", toggleTerm);
 $("#termX").addEventListener("click", closeTerm);
 
-const FILES = {readme:"README.md", update:"v1.5.5.md", manifest:"manifest.json", features:"features/", classified:"classified/", download:"download.sh", install:"install.md", faq:"faq.yml", changelog:"changelog.log", links:"links.cfg"};
+const FILES = {readme:"README.md", update:"v1.5.5.md", manifest:"manifest.json", features:"features/", classified:"classified/", download:"download.sh", install:"install.md", faq:"faq.yml", changelog:"changelog.log", links:"links.cfg", legal:"legal.md"};
 const ALIASES = {"1.5.5":"update", "v1.5.5":"update", "trinkets":"update", "aetheria":"update", "update":"update", "1.5.0":"changelog", "patchnotes":"changelog", "notes":"changelog"};
 function goTo(id){
   const el = document.getElementById(id); if (!el) return false;
