@@ -124,9 +124,19 @@ code{font-family:var(--mono);font-size:.92em;background:var(--bg-2);border:1px s
 
 .panel{padding:clamp(18px,2vw,26px)}
 .get h2{font-size:24px}
-.get .btn.gold{width:100%;margin-top:14px;min-height:70px;font-size:18px;justify-content:flex-start;text-align:left;padding:10px 18px}
+.split-btn{display:grid;grid-template-columns:1fr 1fr;margin-top:16px;transition:box-shadow .12s}
+.split-btn:hover{box-shadow:4px 4px 0 var(--purple)}
+.split-btn .btn{flex-direction:column;align-items:flex-start;justify-content:center;gap:0;min-height:104px;padding:12px 16px;text-align:left}
+.split-btn .btn+.btn{border-left:2px solid var(--on-yellow)}
+.split-btn .btn:hover{transform:none;box-shadow:none;background:#ffdb6b}
+.split-btn .btn:focus-visible{outline-color:var(--ink);z-index:1}
+.ext{display:flex;align-items:center;gap:10px;font-size:20px;margin-bottom:4px}
+.review{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+.review li{border:1px dashed var(--line-2);padding:10px 14px;color:var(--muted)}
+.review b{display:block;font:400 14px/1.3 var(--pixel)}
+.review span{font-size:12px;color:var(--yellow)}
 .btn small{display:block;font:500 12px/1.3 var(--mono);margin-top:5px}
-.get .dl{width:27px;height:27px}
+.get .dl{width:22px;height:22px}
 .get p{font-size:13px;color:var(--muted);margin-top:12px}
 .ip{display:flex;align-items:center;gap:12px;margin-top:16px;padding-top:16px;border-top:1px dashed var(--line-2)}
 .ip span{flex:1;font-size:13px;color:var(--accent-text)}
@@ -238,7 +248,11 @@ footer p{max-width:80ch}
   .titlebar .btn,.statusbar{display:none}
   .bar{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:10px;position:fixed;inset:auto 0 0;z-index:55;background:var(--chrome);border-top:1px solid var(--purple);padding:10px 16px calc(10px + env(safe-area-inset-bottom,0px))}
   .hero h1{font-size:clamp(27px,9.2vw,44px)}
-  .get .btn.gold{font-size:15px;padding:10px 14px}
+  .split-btn .btn{padding:12px 10px}
+  .ext{font-size:16px;gap:7px}
+  .get .dl{width:17px;height:17px}
+  .review li{padding:10px}
+  .review b{font-size:12px}
   .ip{gap:8px}
   .ip b{font-size:12px}
   .ip .btn{padding:8px 12px;font-size:12px}
@@ -298,12 +312,16 @@ footer p{max-width:80ch}
     <section class="panel frame get" id="download" aria-labelledby="get-h">
       <p class="path">src/download.sh</p>
       <h2 id="get-h">Download the pack</h2>
-      <div data-when="soon before live">
-        <a class="btn gold" data-file="zip" href="https://github.com/joeyzz0/jcl-website/releases/latest"><svg class="dl" aria-hidden="true"><use href="#d"/></svg><span>CurseForge app<small data-size="zip">ZIP</small></span></a>
-        <a class="btn gold" data-file="mrpack" href="https://github.com/joeyzz0/jcl-website/releases/latest"><svg class="dl" aria-hidden="true"><use href="#d"/></svg><span>Modrinth or Prism<small data-size="mrpack">MRPACK</small></span></a>
+      <div class="split-btn" role="group" aria-label="Download the pack" data-when="soon before live">
+        <a class="btn gold" data-file="zip" href="https://github.com/joeyzz0/jcl-website/releases/latest" aria-label="Download the ZIP, for CurseForge app"><span class="ext"><svg class="dl" aria-hidden="true"><use href="#d"/></svg>.zip</span><small>CurseForge app</small><small data-size="zip"></small></a>
+        <a class="btn gold" data-file="mrpack" href="https://github.com/joeyzz0/jcl-website/releases/latest" aria-label="Download the MRPACK, for Modrinth, Prism"><span class="ext"><svg class="dl" aria-hidden="true"><use href="#d"/></svg>.mrpack</span><small>Modrinth, Prism</small><small data-size="mrpack"></small></a>
       </div>
+      <ul class="review">
+        <li><b>CurseForge</b><span>Under review</span></li>
+        <li><b>Modrinth</b><span>Under review</span></li>
+      </ul>
       <p id="packnote"></p>
-      <p data-when="soon before live">Not sure which? Take the CurseForge one. <a href="#install">See how to install it</a>.</p>
+      <p data-when="soon before live">Not sure which? Take the .zip and open it in the CurseForge app. <a href="#install">See how to install it</a>.</p>
       <div class="ip"><span>$ connect<b>joeyscobblemonleague.com</b></span><button class="btn purple" type="button" data-copy>Copy</button></div>
     </section>
   </div>
@@ -517,7 +535,7 @@ footer p{max-width:80ch}
     <div class="faq">
       <details open><summary>What happens to my old progress?</summary><p class="a">2.0 is a full reset. The whole server starts over on December 26 at 3 PM EST, so everyone is on day one.</p></details>
       <details><summary>How do I update to 2.0?</summary><p class="a" data-when="soon wait" hidden>2.0 needs a new modpack, and it isn’t up yet. It will replace the download at <a href="#download">the top of this page</a>.</p><p class="a"><span data-when="before live">2.0 needs the new modpack. Download it from <a href="#download">the top of this page</a> and import it into your launcher. </span><span data-when="soon wait" hidden>When it’s here, import it into your launcher. </span>That makes a new profile. To keep your keybinds, copy <code>options.txt</code> from your old profile’s folder into the new one.</p></details>
-      <details><summary>Is 2.0 on CurseForge or Modrinth?</summary><p class="a">CurseForge is coming soon: they’re still approving it. Until then, the pack comes from this page. The ZIP works in the CurseForge app, and the MRPACK works in the Modrinth App and Prism.</p></details>
+      <details><summary>Is 2.0 on CurseForge or Modrinth?</summary><p class="a">Not yet. The pack is still under review on both. Until they approve it, get it from this page. The ZIP works in the CurseForge app, and the MRPACK works in the Modrinth App and Prism.</p></details>
       <details><summary>Is the server free? Is it pay-to-win?</summary><p class="a">It’s free, and it will never be pay-to-win. Install the modpack, log in with your Minecraft: Java Edition account and join. Every rank, title and cosmetic can be earned in game.</p></details>
       <details><summary>When is the server open?</summary><p class="a">24/7. It restarts every 12 hours, with warnings in chat and on Discord first.</p></details>
       <details><summary>Which version do I need?</summary><p class="a">Minecraft 1.21.1 on NeoForge with Cobblemon 1.8.4, all through the modpack. Use the pack rather than building your own mod list, so everything matches the server.</p></details>
@@ -972,7 +990,7 @@ footer p{max-width:80ch}
   const $$ = s => document.querySelectorAll(s), $ = s => document.querySelector(s);
   const is2 = !PACK.version.startsWith("1.");
   for (const a of $$("[data-file]")) a.href = `https://github.com/joeyzz0/jcl-website/releases/download/v${PACK.version}/Joeys-Cobblemon-League-${PACK.version}.${a.dataset.file}`;
-  for (const e of $$("[data-size]")) e.textContent = `Version ${PACK.version}, ${PACK[e.dataset.size]} MB ${e.dataset.size.toUpperCase()}`;
+  for (const e of $$("[data-size]")) e.textContent = `v${PACK.version}, ${PACK[e.dataset.size]} MB`;
   for (const e of $$("[data-label]")) e.textContent = `Download the ${PACK.version} ${e.dataset.label.toUpperCase()}`;
 
   const NOTES = {
