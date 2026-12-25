@@ -4,814 +4,566 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Joey’s Cobblemon League</title>
-<meta name="description" content="Joey’s Cobblemon League: a free-to-play Cobblemon server, open 24/7. Update 1.5.5: Trinkets, Treasures, &amp; Conquest is live. Join at joeyscobblemonleague.com">
+<meta name="description" content="A free Cobblemon server that will never be pay-to-win. Update 2.0: New Beginnings opens December 26 at 3 PM EST with four story regions, real-time combat and twelve Ultra Worlds.">
+<meta name="theme-color" content="#17112a">
+<meta property="og:title" content="Joey’s Cobblemon League 2.0: New Beginnings">
+<meta property="og:description" content="Four story regions, real-time combat and twelve Ultra Worlds. Everyone starts on day one, December 26 at 3 PM EST.">
+<meta property="og:image" content="https://joeyscobblemonleague.com/img/share.jpg">
+<meta property="og:url" content="https://joeyscobblemonleague.com/">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Silkscreen:wght@400;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Jersey+20&family=Rubik:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="img/hero.webp">
 <style>
 :root{
-  --bg:#f3f0fa; --bg-2:#e9e3f7; --panel:#fbfaff; --chrome:#ece7f8;
-  --line:#d9d0f0; --line-2:#bfb1e8;
-  --ink:#16121f; --muted:#5b5276; --faint:#675f82;
-  --purple:#6a43e3; --yellow:#f0b400; --on-yellow:#16121f; --on-purple:#ffffff;
-  --accent-text:#5a34d6; --warn-text:#7d5800; --warn-bg:rgba(240,180,0,.13); --add:#7d5800;
-  --k:#5a34d6; --s:#7d5800; --n:#a32a84; --c:#675f82;
-  --rain:rgba(106,67,227,.07); --select:rgba(106,67,227,.14);
-  --px-p:#6a43e3; --px-y:#f0b400; --px-w:#c9bdf0; --px-d:#2a1f47;
-  --term-bg:#07060b; --term-ink:#ece8ff; --term-dim:#8f86ab; --term-acc:#ffc928; --term-pur:#a78bfa; --term-line:#221b35;
-  --mono:"JetBrains Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
-  --pixel:"Silkscreen", "JetBrains Mono", ui-monospace, monospace;
-  --head:77px; --sb:28px;
-  color-scheme:light;
-  box-sizing:border-box;
-  padding-top:env(safe-area-inset-top,0px);
-  padding-bottom:env(safe-area-inset-bottom,0px);
-}
-@media (prefers-color-scheme: dark){
-  :root:not([data-theme="light"]){
-    --bg:#06050a; --bg-2:#110e1a; --panel:#0c0a13; --chrome:#09070e;
-    --line:#221b35; --line-2:#3b2e60;
-    --ink:#ece8ff; --muted:#a49cc0; --faint:#857d9f;
-    --purple:#7f52f0; --yellow:#ffc928; --on-yellow:#0a0812; --on-purple:#ffffff;
-    --accent-text:#a78bfa; --warn-text:#ffc928; --warn-bg:rgba(255,201,40,.08); --add:#ffc928;
-    --k:#a78bfa; --s:#ffd25e; --n:#f29ad9; --c:#857d9f;
-    --rain:rgba(139,92,246,.055); --select:rgba(139,92,246,.2);
-    --px-p:#8b5cf6; --px-y:#ffc928; --px-w:#ece8ff; --px-d:#0c0a13;
-    color-scheme:dark;
-  }
-}
-:root[data-theme="dark"]{
-  --bg:#06050a; --bg-2:#110e1a; --panel:#0c0a13; --chrome:#09070e;
-  --line:#221b35; --line-2:#3b2e60;
-  --ink:#ece8ff; --muted:#a49cc0; --faint:#857d9f;
-  --purple:#7f52f0; --yellow:#ffc928; --on-yellow:#0a0812; --on-purple:#ffffff;
-  --accent-text:#a78bfa; --warn-text:#ffc928; --warn-bg:rgba(255,201,40,.08); --add:#ffc928;
-  --k:#a78bfa; --s:#ffd25e; --n:#f29ad9; --c:#857d9f;
-  --rain:rgba(139,92,246,.055); --select:rgba(139,92,246,.2);
-  --px-p:#8b5cf6; --px-y:#ffc928; --px-w:#ece8ff; --px-d:#0c0a13;
   color-scheme:dark;
+  --bg:#17112a; --deep:#100b1f; --panel:#211937; --edge:#8a80c0; --line:#3d3361;
+  --ink:#f6f3ff; --soft:#c3bbdd; --gold:#ffcf3a; --gold-hi:#ffe48a; --gold-lo:#c98a00; --on-gold:#1d1403; --sky:#8fd0ff;
+  --px:"Jersey 20","Arial Narrow",sans-serif; --body:"Rubik",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --gut:max(clamp(16px,5vw,72px),env(safe-area-inset-left,0px));
 }
-*,*::before,*::after{box-sizing:border-box}
-html{height:100%;scroll-padding-top:env(safe-area-inset-top,0px);scroll-behavior:smooth;-webkit-text-size-adjust:100%}
-body{margin:0;min-height:100%;background:var(--bg);color:var(--ink);font:400 15px/1.6 var(--mono);padding-bottom:var(--sb)}
-body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:60;background:var(--chrome)}
-body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;background:repeating-linear-gradient(115deg,transparent 0 26px,var(--rain) 26px 27px)}
-::selection{background:var(--yellow);color:var(--on-yellow)}
-a{color:inherit}
-:focus-visible{outline:2px dashed var(--yellow);outline-offset:3px}
-img,svg,canvas{max-width:100%}
-button{font:inherit;color:inherit}
+*,*::before,*::after{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:84px;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.6 var(--body);overflow-x:clip}
+img{display:block;max-width:100%;height:auto}
+a{color:var(--sky);text-underline-offset:3px}
+h1,h2,h3{font-family:var(--px);font-weight:400;line-height:1;margin:0;text-wrap:balance}
+h2{font-size:clamp(42px,5.4vw,68px)}
+h3{font-size:31px}
+p{margin:0}
+ul,ol{margin:0;padding:0;list-style:none}
+code{font:500 .92em ui-monospace,Consolas,monospace;background:var(--deep);border:1px solid var(--line);padding:1px 6px;color:var(--gold-hi);overflow-wrap:anywhere}
+:focus-visible{outline:3px solid var(--sky);outline-offset:3px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.skip{position:absolute;left:-999px;top:8px;z-index:50;background:var(--gold);color:var(--on-gold);padding:10px 16px}
+.skip:focus{left:8px}
+[hidden]{display:none!important}
 
-/* ---------- header ---------- */
-.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:50;background:var(--chrome);border-bottom:1px solid var(--line)}
-.titlebar{height:40px;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;padding:0 14px;gap:12px}
-.dots{display:flex;gap:7px}
-.dots i{display:block;width:10px;height:10px;background:var(--line-2)}
-.dots i:nth-child(1){background:var(--purple)}
-.dots i:nth-child(2){background:var(--yellow)}
-.crumbs{font-size:13px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:56vw}
-.crumbs b{color:var(--ink);font-weight:500}
-.term-btn{justify-self:end;white-space:nowrap;font:500 12px var(--mono);background:transparent;border:1px solid var(--line-2);padding:4px 10px;cursor:pointer;color:var(--ink)}
-.term-btn:hover{border-color:var(--purple);background:var(--select)}
-.tabs{display:flex;height:36px;overflow-x:auto;scrollbar-width:none;border-top:1px solid var(--line)}
-.tabs::-webkit-scrollbar{display:none}
-.tabs a{position:relative;display:flex;align-items:center;gap:8px;padding:0 16px;font-size:13px;color:var(--muted);text-decoration:none;border-right:1px solid var(--line);white-space:nowrap;flex:none}
-.tabs a:hover{color:var(--ink)}
-.tabs a.on{color:var(--ink);background:var(--bg)}
-.tabs a.on::before{content:"";position:absolute;left:0;right:0;top:0;height:2px;background:var(--yellow)}
-.fi{display:inline-block;width:7px;height:7px;flex:none;background:var(--purple)}
-.fi.json,.fi.cfg{background:var(--yellow)}
-.fi.sh{background:var(--ink)}
-.fi.log{background:var(--faint)}
-.fi.dir{background:transparent;border:1px solid var(--purple)}
-.fi.lock{background:transparent;border:1px solid var(--yellow)}
-.fi.new{background:var(--yellow);box-shadow:0 0 0 2px var(--select)}
+/* buttons: raised like the ones in the game's menus */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:48px;padding:10px 20px;border:0;font:400 25px/1 var(--px);color:var(--ink);background:#3a2f61;text-decoration:none;cursor:pointer;text-align:center;box-shadow:inset 0 3px 0 #5b4e91,inset 0 -4px 0 #261d45,0 0 0 2px #0a0615}
+.btn:hover{background:#473a75}
+.btn:active{transform:translateY(2px)}
+.gold{color:var(--on-gold);background:var(--gold);box-shadow:inset 0 3px 0 var(--gold-hi),inset 0 -4px 0 var(--gold-lo),0 0 0 2px #0a0615}
+.gold:hover{background:#ffdb64}
+.dl{width:18px;height:18px;flex:none;fill:currentColor}
 
-/* ---------- layout ---------- */
-.layout{position:relative;z-index:1;display:grid;grid-template-columns:minmax(0,1fr)}
-.explorer{display:none}
-@media (min-width:1100px){
-  .layout{grid-template-columns:248px minmax(0,1fr)}
-  .explorer{display:flex;flex-direction:column;position:sticky;top:calc(env(safe-area-inset-top,0px) + var(--head));height:calc(100vh - var(--head) - var(--sb) - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px));overflow:auto;background:var(--chrome);border-right:1px solid var(--line);font-size:13px;padding:14px 0}
+/* header */
+.top{position:sticky;top:0;z-index:20;background:var(--deep);border-bottom:2px solid var(--line);padding:10px var(--gut);display:flex;align-items:center;gap:8px 24px}
+.brand{font:400 29px/1 var(--px);color:var(--ink);text-decoration:none;margin-right:auto}
+.top nav{display:flex;gap:4px}
+.top nav a{color:var(--soft);text-decoration:none;padding:10px 12px;font-weight:500;font-size:16px;white-space:nowrap}
+.top nav a:hover{color:var(--ink);background:var(--panel)}
+.bar{display:none}
+
+/* hero */
+.hero{position:relative;isolation:isolate;overflow:clip;display:grid;align-items:end;min-height:min(calc(100svh - 72px),860px);padding:clamp(28px,5vw,64px) var(--gut)}
+.hero>img{position:absolute;inset:-24% 0 auto;z-index:-2;width:100%;height:127%;object-fit:cover;object-position:46% 50%}
+.hero::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(16,11,31,.12) 20%,rgba(16,11,31,.82) 78%,var(--bg))}
+.hero-in{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,460px);gap:32px clamp(24px,5vw,80px);align-items:end;max-width:1320px;width:100%;margin:auto auto 0}
+.hero h1{font-size:clamp(58px,8.4vw,118px);line-height:.86;text-shadow:0 4px 0 #0a0615}
+.hero h1 b{display:block;font-weight:400;color:var(--gold);font-size:1.45em;line-height:.78}
+.lede{font-size:clamp(18px,1.6vw,21px);max-width:34em;margin-top:18px;text-shadow:0 1px 6px #0a0615}
+.count{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:baseline;margin-top:20px;font-family:var(--px);font-size:29px;line-height:1.1}
+.count strong{font-weight:400;color:var(--gold);font-variant-numeric:tabular-nums}
+.count small{font:400 15px var(--body);color:var(--soft)}
+
+/* the panel look comes from the trailer captions */
+.panel{background:rgba(33,25,55,.95);border:2px solid var(--edge);outline:3px solid #0a0615;padding:clamp(18px,2.2vw,28px)}
+.get h2{font-size:42px}
+.get .btn{width:100%;margin-top:14px;min-height:76px;font-size:31px;justify-content:flex-start;text-align:left;padding:10px 20px}
+.get .btn small,.pick .btn small{display:block;font:500 14px/1.3 var(--body);margin-top:3px}
+.get .dl{width:28px;height:28px}
+.get p{font-size:15px;color:var(--soft);margin-top:14px;line-height:1.5}
+.ip{display:flex;align-items:center;gap:12px;margin-top:16px;padding-top:16px;border-top:2px solid var(--line)}
+.ip span{flex:1;font-size:14px;color:var(--soft);line-height:1.35}
+.ip b{display:block;color:var(--ink);font-size:16px;overflow-wrap:anywhere}
+.ip .btn{width:auto;margin:0;min-height:44px;font-size:23px;padding:8px 14px}
+
+/* bands */
+.band{padding:clamp(52px,7vw,96px) var(--gut)}
+.in{max-width:1320px;margin:0 auto}
+.dark{background:var(--deep)}
+.intro{color:var(--soft);font-size:19px;max-width:40em;margin-top:14px}
+
+/* scenes: a full-width shot with a caption panel */
+.scene{position:relative;display:flex;align-items:flex-end;min-height:min(80vh,760px);padding:clamp(20px,4vw,56px) var(--gut);isolation:isolate}
+.scene>img{position:absolute;inset:0;z-index:-1;width:100%;height:100%;object-fit:cover}
+.scene .panel{max-width:520px}
+.scene.r{justify-content:flex-end}
+.scene p{margin-top:12px}
+.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:36px clamp(24px,4vw,56px)}
+.facts h3{margin-bottom:8px}
+.facts p{color:var(--soft)}
+.keys{display:flex;flex-wrap:wrap;gap:10px 22px;margin-top:16px}
+.keys kbd{display:inline-block;font:400 23px/1 var(--px);background:var(--deep);border:2px solid var(--edge);padding:6px 10px;margin-right:8px;color:var(--gold)}
+.leaders{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:3px;background:#0a0615;margin-top:44px}
+.leaders img{width:100%;aspect-ratio:1;object-fit:cover}
+.trio{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:3px;background:#0a0615}
+.trio img{width:100%;aspect-ratio:1/1.05;object-fit:cover}
+.split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,72px);align-items:center}
+
+/* picture tiles */
+.tiles{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:20px;margin-top:40px}
+.tile{grid-column:span 2;background:var(--panel);display:flex;flex-direction:column}
+.tile.w{grid-column:span 3}
+.tile img{width:100%;aspect-ratio:16/9;object-fit:cover}
+.tile div{padding:20px 22px 24px}
+.tile p{color:var(--soft);margin-top:8px;font-size:16px}
+.rows{margin-top:36px;border-top:2px solid var(--line)}
+.rows>div{display:grid;grid-template-columns:minmax(0,260px) minmax(0,1fr);gap:6px 36px;padding:20px 0;border-bottom:2px solid var(--line)}
+.rows p{color:var(--soft)}
+
+/* install */
+.pick{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:32px}
+.pick button{width:100%}
+.pick button[aria-selected=true]{background:var(--sky);color:#08192a;box-shadow:inset 0 3px 0 #d3ecff,inset 0 -4px 0 #4a8dbd,0 0 0 2px #0a0615}
+.steps{counter-reset:s;margin-top:28px;display:grid;gap:24px}
+.steps li{counter-increment:s;display:grid;grid-template-columns:48px minmax(0,1fr);gap:4px 16px}
+.steps li::before{content:counter(s);font:400 32px/40px var(--px);width:44px;height:44px;text-align:center;background:var(--panel);border:2px solid var(--edge);grid-row:span 2}
+.steps p{color:var(--soft);max-width:44em}
+.steps .btn{margin-top:12px}
+.steps .must{padding:16px;margin-left:-16px;background:#3b2c0c;border:2px solid var(--gold)}
+.steps .must p{color:var(--ink)}
+.note{margin-top:28px;padding:16px 20px;background:var(--panel);color:var(--soft);max-width:60em}
+
+/* faq and notes */
+details{border-bottom:2px solid var(--line)}
+summary{cursor:pointer;font-weight:500;font-size:18px;padding:16px 40px 16px 0;position:relative;list-style:none}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";position:absolute;right:8px;top:12px;font:400 34px/1 var(--px);color:var(--gold)}
+details[open]>summary::after{content:"–"}
+summary:hover{color:var(--gold-hi)}
+.a{padding:0 40px 20px 0;color:var(--soft);max-width:46em}
+.faq,.log{margin-top:32px;border-top:2px solid var(--line)}
+.log h4{font:400 26px/1.1 var(--px);margin:22px 0 8px;color:var(--gold-hi)}
+.log ul{padding:0 0 12px}
+.log li{position:relative;padding:5px 0 5px 22px;color:var(--soft);max-width:52em}
+.log li::before{content:"";position:absolute;left:2px;top:15px;width:7px;height:7px;background:var(--edge)}
+.log li strong{color:var(--ink)}
+.log summary small{font-size:14px;font-weight:400;color:var(--soft);margin-left:10px}
+.old{margin-top:44px}
+.old .log{margin:0 0 20px 20px}
+
+/* legal and footer */
+.legal h3{margin:32px 0 10px}
+.legal p,.legal li{color:var(--soft);max-width:50em;margin-bottom:10px;font-size:16px}
+.legal ul{padding-left:20px;list-style:square}
+footer{background:var(--deep);padding:44px var(--gut) 56px;color:var(--soft);font-size:15px}
+footer .in{display:grid;gap:18px}
+footer nav{display:flex;flex-wrap:wrap;gap:4px 22px}
+footer nav a{padding:8px 0}
+.big{font:400 clamp(36px,4.4vw,52px)/1 var(--px);color:var(--ink)}
+.toast{position:fixed;left:50%;bottom:88px;z-index:40;transform:translateX(-50%);background:var(--gold);color:var(--on-gold);font:400 23px var(--px);padding:12px 18px;opacity:0;pointer-events:none;transition:opacity .2s;max-width:calc(100vw - 32px)}
+.toast.on{opacity:1}
+
+@media (max-width:1060px){.top nav{display:none}}
+@media (max-width:900px){
+  .hero{min-height:0;padding-top:min(46vw,300px)}
+  .hero-in,.split{grid-template-columns:minmax(0,1fr)}
+  .hero::after{background:linear-gradient(180deg,rgba(16,11,31,0) 60px,rgba(16,11,31,.86) min(52vw,360px),var(--bg) 72%)}
+  .hero>img{top:-60px;height:min(116vw,720px);object-position:44% 50%}
+  .facts{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .tile,.tile.w{grid-column:span 3}
 }
-.ex-h{margin:0 0 8px;padding:0 18px;color:var(--faint);font-size:12px}
-.tree,.tree ul{list-style:none;margin:0;padding:0}
-.tree ul{padding-left:14px}
-.tree .dir-name{display:block;padding:3px 18px;color:var(--muted)}
-.tree a{display:flex;align-items:center;gap:9px;padding:3px 18px 3px 24px;text-decoration:none;color:var(--muted);border-left:2px solid transparent}
-.tree a:hover{color:var(--ink);background:var(--select)}
-.tree a.on{color:var(--ink);background:var(--select);border-left-color:var(--yellow)}
-.ex-panel{margin-top:auto;padding:18px 18px 4px;border-top:1px solid var(--line)}
-.ex-ip{display:block;width:100%;text-align:left;font:500 12px var(--mono);background:var(--panel);border:1px solid var(--line-2);padding:8px 10px;cursor:pointer;color:var(--ink);margin-bottom:10px}
-.ex-ip:hover{border-color:var(--purple)}
-.ex-ip small{display:block;color:var(--faint);font-size:11px;font-weight:400}
-.ex-panel p{margin:0 0 6px;color:var(--muted);font-size:12px}
-
-/* ---------- editor ---------- */
-.editor{position:relative;min-width:0}
-.gutter{position:absolute;top:0;left:0;bottom:0;width:58px;padding-right:14px;text-align:right;white-space:pre;font:12px/24px var(--mono);color:var(--faint);border-right:1px solid var(--line);overflow:hidden;user-select:none;-webkit-user-select:none}
-.cursorline{position:absolute;left:0;right:0;top:0;height:24px;background:var(--select);opacity:0;pointer-events:none;transition:opacity .2s}
-@media (hover:hover){.editor:hover .cursorline{opacity:.6}}
-.code{position:relative;padding:0 clamp(20px,4vw,48px) 0 calc(58px + clamp(20px,4vw,48px))}
-.wrap{max-width:1040px;margin:0 auto;container-type:inline-size}
 @media (max-width:640px){
-  .gutter{width:30px;padding-right:6px;font-size:10px}
-  .code{padding:0 18px 0 calc(30px + 16px)}
+  body{padding-bottom:calc(72px + env(safe-area-inset-bottom,0px))}
+  .top .btn{display:none}
+  .ip{gap:8px}
+  .ip b{font-size:14px}
+  .bar{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:10px;position:fixed;inset:auto 0 0;z-index:30;background:var(--deep);border-top:2px solid var(--line);padding:10px 16px calc(10px + env(safe-area-inset-bottom,0px))}
+  .scene{display:block;min-height:0;padding:0}
+  .scene>img{position:static;aspect-ratio:4/3}
+  .scene .panel{position:relative;margin:-36px 16px 0;max-width:none}
+  .facts{grid-template-columns:minmax(0,1fr);gap:26px}
+  .leaders{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .tile,.tile.w{grid-column:1/-1}
+  .rows>div{grid-template-columns:minmax(0,1fr)}
+  .pick{gap:8px}
+  .pick .btn{font-size:21px;padding:8px 6px}
+  .steps .must{margin-inline:0}
+  .steps li{grid-template-columns:44px minmax(0,1fr);gap:4px 12px}
+  .steps .btn{width:100%}
+  .a{padding-right:0}
+  .old .log{margin-left:8px}
 }
-.sec{padding:88px 0;border-bottom:1px dashed var(--line);scroll-margin-top:calc(env(safe-area-inset-top,0px) + var(--head) + 8px)}
-.path{margin:0 0 10px;font-size:13px;color:var(--faint)}
-.path::before{content:"// "}
-h2{font:400 clamp(28px,4vw,40px)/1.1 var(--pixel);margin:0 0 14px;text-shadow:2px 2px 0 var(--purple)}
-.intro{color:var(--muted);max-width:62ch;margin:0 0 40px}
-code{font-family:var(--mono);font-size:.92em;background:var(--bg-2);border:1px solid var(--line);padding:0 5px}
-
-/* frame motif from the overlays */
-.frame{position:relative;border:1px solid var(--purple);background:var(--panel)}
-.frame::before{content:"";position:absolute;inset:-3px;pointer-events:none;background:
-  linear-gradient(var(--yellow),var(--yellow)) top left/5px 5px no-repeat,
-  linear-gradient(var(--yellow),var(--yellow)) top right/5px 5px no-repeat,
-  linear-gradient(var(--yellow),var(--yellow)) bottom left/5px 5px no-repeat,
-  linear-gradient(var(--yellow),var(--yellow)) bottom right/5px 5px no-repeat}
-.frame::after{content:"";position:absolute;inset:-1px;pointer-events:none;background:
-  linear-gradient(var(--yellow),var(--yellow)) 18px 0/44px 2px no-repeat,
-  linear-gradient(var(--yellow),var(--yellow)) calc(100% - 18px) 100%/44px 2px no-repeat}
-
-/* buttons */
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;font:400 14px/1 var(--pixel);padding:14px 20px;text-decoration:none;border:1px solid transparent;cursor:pointer;transition:transform .12s, box-shadow .12s}
-.btn:hover{transform:translate(-2px,-2px);box-shadow:3px 3px 0 var(--purple)}
-.btn:active{transform:none;box-shadow:none}
-.btn-y{background:var(--yellow);color:var(--on-yellow)}
-.btn-p{background:var(--purple);color:var(--on-purple)}
-.btn-p:hover{box-shadow:3px 3px 0 var(--yellow)}
-.btn-o{background:transparent;color:var(--ink);border-color:var(--purple)}
-.btn-o:hover{background:var(--select)}
-.btn-sm{font-size:12px;padding:10px 14px}
-.btn.is-off{opacity:.55;cursor:not-allowed;border-style:dashed}
-.btn.is-off:hover{transform:none;box-shadow:none;background:transparent}
-
-/* warnings: the bits people must not skip */
-.bang{display:inline-grid;place-items:center;flex:none;width:20px;height:20px;background:var(--yellow);color:var(--on-yellow);font:700 13px/1 var(--pixel)}
-.key{display:inline-block;font:700 .92em/1.4 var(--mono);background:var(--yellow);color:var(--on-yellow);padding:0 8px;box-shadow:2px 2px 0 var(--purple);white-space:nowrap;margin:0 2px}
-.must{display:grid;grid-template-columns:24px minmax(0,1fr);gap:12px;align-items:start;padding:14px 16px;border:2px solid var(--yellow);background:var(--warn-bg);font-size:14px;color:var(--ink)}
-.must .bang{width:24px;height:24px;font-size:15px}
-.must p{margin:0}
-.must p + p{margin-top:6px;color:var(--muted)}
-.must strong{font-weight:700}
-
-/* ---------- hero ---------- */
-.hero{text-align:center;padding-top:64px}
-.release{display:inline-flex;align-items:center;gap:10px;max-width:100%;margin:0 0 22px;padding:5px 14px 5px 5px;font-size:13px;text-decoration:none;color:var(--ink);background:var(--panel);border:1px solid var(--line-2);transition:border-color .15s;text-align:left}
-.release:hover{border-color:var(--yellow)}
-.release b{font-weight:500}
-.cmt{margin:0 0 18px;font-size:13px;color:var(--faint)}
-.display{font:700 clamp(36px,6.6vw,80px)/1.02 var(--pixel);margin:0 auto;max-width:15ch;text-shadow:3px 3px 0 var(--purple);text-wrap:balance}
-.segbar{display:flex;gap:6px;justify-content:center;margin:28px 0 22px}
-.segbar i{display:block;height:5px;transform-origin:left;animation:seg .7s cubic-bezier(.2,.8,.2,1) both}
-.segbar i:nth-child(1){width:44px;background:var(--purple)}
-.segbar i:nth-child(2){width:22px;background:var(--yellow);animation-delay:.08s}
-.segbar i:nth-child(3){width:18px;background:var(--line-2);animation-delay:.16s}
-.segbar i:nth-child(4){width:38px;border:1px solid var(--ink);animation-delay:.24s}
-@keyframes seg{from{transform:scaleX(0)}to{transform:scaleX(1)}}
-.lede{margin:0 auto;font-size:16px;color:var(--muted);min-height:1.6em;max-width:60ch}
-.caret{display:inline-block;width:9px;height:1.05em;background:var(--yellow);vertical-align:-3px;margin-left:3px;animation:blink 1s steps(1) infinite}
-@keyframes blink{50%{opacity:0}}
-.connect{display:inline-flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:10px;margin:26px 0 0;padding:8px 8px 8px 16px;border:1px solid var(--line-2);background:var(--panel);font-size:14px;max-width:100%}
-.connect .pr{color:var(--accent-text)}
-.connect .ip{font-weight:700}
-.copy{font:400 12px var(--pixel);background:var(--purple);color:var(--on-purple);border:0;padding:8px 12px;cursor:pointer}
-.copy:hover{background:var(--yellow);color:var(--on-yellow)}
-.ctas{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;margin-top:22px}
-.cta-note{display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap;margin:18px auto 0;font-size:13px;color:var(--muted)}
-.readouts{list-style:none;display:flex;flex-wrap:wrap;justify-content:center;margin:36px auto 0;padding:0;border:1px solid var(--line);width:fit-content;max-width:100%;background:var(--panel)}
-.readouts li{padding:10px 18px;font-size:13px;color:var(--muted);border-right:1px solid var(--line)}
-.readouts li:last-child{border-right:0}
-.readouts b{color:var(--ink)}
-.ldot{display:inline-block;width:8px;height:8px;background:var(--yellow);margin-right:8px;vertical-align:1px;animation:blink 1.4s steps(1) infinite}
-.art{margin:48px 0 0;padding:10px}
-.art canvas{display:block;width:100%;height:auto;aspect-ratio:240/100;image-rendering:pixelated;image-rendering:crisp-edges;background:#07060c}
-.art figcaption{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:10px 4px 2px;font-size:12px;color:var(--faint);text-align:left}
-.art figcaption b{color:var(--ink);font-weight:500}
-
-/* ---------- code blocks ---------- */
-.codeblock{margin:0;background:var(--panel);border:1px solid var(--line);padding:18px 22px;overflow-x:auto;font-size:14px;line-height:24px;tab-size:2}
-.codeblock code{background:none;border:0;padding:0;font-size:inherit}
-.codeblock a{text-decoration:none;border-bottom:1px dotted currentColor}
-.codeblock a:hover{background:var(--select)}
-.t-k{color:var(--k)} .t-s{color:var(--s)} .t-n{color:var(--n)} .t-c{color:var(--c)} .t-b{color:var(--n);font-weight:700}
-.t-w{color:var(--on-yellow);background:var(--yellow);font-weight:700;padding:0 4px}
-
-/* ---------- shared card bits ---------- */
-.d-top{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:12px;color:var(--muted)}
-.stamp{font:400 11px/1.6 var(--pixel);color:var(--on-yellow);background:var(--yellow);padding:0 6px;white-space:nowrap}
-.stamp.later{background:transparent;color:var(--warn-text);border:1px solid var(--yellow)}
-.d-art{position:relative;height:112px;display:grid;place-items:center;background:#0b0816;border:1px solid var(--line);overflow:hidden}
-.d-art svg{width:60px;height:60px}
-.d-art canvas{position:absolute;inset:0;width:100%;height:100%;image-rendering:pixelated;image-rendering:crisp-edges}
-.d-art::after{z-index:1}
-.d-title{font:400 18px/1.25 var(--pixel)}
-.d-body{font-size:14px;line-height:1.7;color:var(--ink);flex:1;margin:0}
-
-/* ---------- 1.5.0 highlights ---------- */
-.codename{display:block;font:400 clamp(16px,2.2vw,20px)/1.3 var(--pixel);color:var(--warn-text);margin:0 0 14px}
-.hl{display:grid;gap:24px;grid-template-columns:minmax(0,1fr)}
-@container (min-width:760px){.hl{grid-template-columns:repeat(3,minmax(0,1fr))}}
-.hl article{padding:18px;display:flex;flex-direction:column;gap:14px}
-.hl .d-art::after{content:"";position:absolute;left:0;right:0;top:-20px;height:20px;background:linear-gradient(transparent,var(--select),transparent);animation:scan 3.2s linear infinite}
-.hl article:nth-child(3n+2) .d-art::after{animation-delay:-1.1s}
-.hl article:nth-child(3n) .d-art::after{animation-delay:-2.2s}
-@keyframes scan{to{transform:translateY(144px)}}
-.more{display:flex;justify-content:center;margin-top:36px}
-.t-add{color:var(--add)} .t-del{color:var(--n);text-decoration:line-through}
-.diffstat{margin:0 0 32px}
-.also{margin-top:36px;padding:18px 22px;background:var(--panel);border:1px solid var(--line)}
-.also ul{list-style:none;margin:10px 0 0;padding:0;display:grid;gap:6px 32px;grid-template-columns:minmax(0,1fr)}
-@container (min-width:760px){.also ul{grid-template-columns:repeat(2,minmax(0,1fr))}}
-.also li{display:grid;grid-template-columns:20px minmax(0,1fr);font-size:14px;color:var(--muted)}
-.also li::before{content:"+";color:var(--add);font-weight:700}
-.notes h4{margin:10px 20px 4px;font:700 13px/1.5 var(--mono);color:var(--ink)}
-.notes h4:first-of-type{margin-top:2px}
-.notes h4 + ul{padding-bottom:8px}
-.notes.prev{margin-top:16px}
-.notes.prev .notes-h h3{color:var(--muted)}
-
-/* ---------- features ---------- */
-.ls-cmd{margin:0 0 6px;font-size:14px;color:var(--muted)}
-.ls-cmd span{color:var(--accent-text)}
-.rows{border-top:1px solid var(--line)}
-.row{display:grid;grid-template-columns:40px 190px minmax(0,1fr);gap:20px;align-items:start;padding:20px 12px;border-bottom:1px dashed var(--line);transition:background .15s}
-.row:hover{background:var(--select)}
-.row .ic svg{width:36px;height:36px;display:block}
-.fname{font-size:13px;color:var(--accent-text);padding-top:8px}
-.row h3{margin:0 0 4px;font:700 16px/1.4 var(--mono)}
-.row p{margin:0;color:var(--muted);max-width:64ch}
-@media (max-width:720px){
-  .row{grid-template-columns:40px minmax(0,1fr);gap:4px 16px}
-  .row .ic{grid-row:span 2}
-  .fname{padding-top:0}
-}
-
-/* ---------- classified ---------- */
-.branch{display:inline-block;margin-left:8px;font-size:12px;color:var(--on-yellow);background:var(--yellow);padding:0 6px}
-.dossiers{display:grid;gap:24px;grid-template-columns:minmax(0,1fr)}
-@container (min-width:760px){.dossiers{grid-template-columns:repeat(3,minmax(0,1fr))}}
-.dossier{appearance:none;-webkit-appearance:none;text-align:left;cursor:pointer;padding:18px;display:flex;flex-direction:column;gap:14px;min-height:320px;border-radius:0}
-.dossier:hover{background:var(--bg-2)}
-.dossier .d-art::after{content:"";position:absolute;left:0;right:0;top:-20px;height:20px;background:linear-gradient(transparent,var(--select),transparent);opacity:0}
-.dossier:hover .d-art::after,.dossier.open .d-art::after{opacity:1;animation:scan 1.8s linear infinite}
-.red{background:var(--ink);color:transparent;-webkit-box-decoration-break:clone;box-decoration-break:clone;transition:background-color .35s}
-.dossier.open .red{background:transparent;color:var(--ink)}
-.d-hint{font-size:12px;color:var(--faint)}
-.dossier.open .d-hint{color:var(--accent-text)}
-.locked .d-title{letter-spacing:.08em;color:var(--faint)}
-.locked .d-body{color:var(--muted)}
-.locked.denied{animation:shake .4s}
-.locked.denied .d-hint{color:var(--warn-text)}
-@keyframes shake{20%,60%{transform:translateX(-5px)}40%,80%{transform:translateX(5px)}}
-
-/* ---------- download ---------- */
-.dl{display:grid;gap:24px;grid-template-columns:minmax(0,1fr);margin-top:32px}
-@container (min-width:640px){.dl{grid-template-columns:repeat(2,minmax(0,1fr))}}
-.card{padding:24px;display:flex;flex-direction:column;gap:16px}
-.card-h{display:grid;grid-template-columns:48px minmax(0,1fr);gap:18px;align-items:center}
-.card-h svg{width:48px;height:48px;display:block}
-.card-h h3{margin:0 0 4px;font:400 20px/1.3 var(--pixel)}
-.card > p{margin:0;color:var(--muted);font-size:14px}
-.card .must{flex:1}
-.card .btn{align-self:flex-start}
-.ipbar{margin-top:24px;padding:18px 20px;display:grid;grid-template-columns:40px minmax(0,1fr) auto;gap:18px;align-items:center}
-.ipbar svg{width:40px;height:40px;display:block}
-.ipbar p{margin:0;font-size:13px;color:var(--muted)}
-.ipbar p b{display:block;font-size:16px;color:var(--ink);word-break:break-all}
-@media (max-width:520px){.ipbar{grid-template-columns:40px minmax(0,1fr)}.ipbar .btn{grid-column:1 / -1}}
-
-/* ---------- install ---------- */
-.itabs{display:flex;border-bottom:1px solid var(--line);overflow-x:auto;scrollbar-width:none}
-.itabs button{flex:none;display:flex;align-items:center;gap:8px;font:500 14px var(--mono);padding:12px 20px;background:none;border:0;border-bottom:2px solid transparent;margin-bottom:-1px;color:var(--muted);cursor:pointer}
-.itabs button:hover{color:var(--ink)}
-.itabs button[aria-selected="true"]{color:var(--ink);border-bottom-color:var(--yellow)}
-.itabs .stamp{font-size:10px}
-.steps{list-style:none;counter-reset:s;padding:0;margin:12px 0 0}
-.steps li{counter-increment:s;display:grid;grid-template-columns:56px minmax(0,1fr);gap:16px;padding:20px 0;border-bottom:1px dashed var(--line)}
-.steps li::before{content:counter(s,decimal-leading-zero);font:400 22px/1 var(--pixel);color:var(--accent-text);padding-top:3px}
-.steps h3{margin:0 0 4px;font:700 15px/1.5 var(--mono);display:flex;align-items:center;gap:10px;flex-wrap:wrap}
-.steps p{margin:0;color:var(--muted);max-width:66ch}
-.steps li.must-step{grid-template-columns:72px minmax(0,1fr);border:2px solid var(--yellow);background:var(--warn-bg);padding:20px 16px 20px 0;margin:10px 0}
-.steps li.must-step::before{color:var(--warn-text);padding-left:16px}
-.steps li.must-step p{color:var(--ink)}
-.panel[hidden]{display:none}
-.panel{animation:fadein .25s ease}
-@keyframes fadein{from{opacity:0}to{opacity:1}}
-.soon{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin:18px 0 0;padding:12px 16px;border:1px dashed var(--line-2);color:var(--muted);font-size:14px}
-.help{margin:28px 0 0;padding:16px 20px;border-left:3px solid var(--yellow);background:var(--panel);color:var(--muted)}
-.help a{color:var(--accent-text)}
-.nw{white-space:nowrap}
-.card > p{min-height:3.2em}
-
-/* ---------- faq ---------- */
-.faq details{border-bottom:1px dashed var(--line)}
-.faq details:first-child{border-top:1px solid var(--line)}
-.faq summary{list-style:none;cursor:pointer;padding:16px 4px;display:grid;grid-template-columns:22px 26px minmax(0,1fr);gap:4px;font-weight:500}
-.faq summary::-webkit-details-marker{display:none}
-.faq summary::before{content:"▸";color:var(--accent-text);transition:transform .2s;display:inline-block}
-.faq details[open] summary::before{transform:rotate(90deg)}
-.faq summary:hover{background:var(--select)}
-.faq .k{color:var(--k)}
-.faq .a{display:grid;grid-template-columns:26px minmax(0,1fr);gap:4px;padding:0 4px 20px 26px;color:var(--muted);animation:fadein .25s ease}
-.faq .a p{margin:0;max-width:66ch}
-.faq .a a{color:var(--accent-text)}
-.faq .a strong{color:var(--ink)}
-
-/* ---------- changelog ---------- */
-.gitlog{list-style:none;margin:0;padding:18px 22px;background:var(--panel);border:1px solid var(--line);font-size:14px;line-height:1.7}
-.gitlog li{display:grid;grid-template-columns:20px minmax(0,1fr);gap:8px;padding:6px 0}
-.gitlog .g{color:var(--accent-text)}
-.gitlog .h{color:var(--warn-text)}
-.gitlog .r{color:var(--k)}
-.gitlog .tg{color:var(--n)}
-.gitlog .msg{color:var(--ink)}
-.gitlog li:first-child .g{animation:blink 1.2s steps(1) infinite}
-.notes{margin-top:24px;background:var(--panel);border:1px solid var(--line)}
-.notes-h{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;padding:14px 20px;border-bottom:1px solid var(--line)}
-.notes-h h3{margin:0;font:400 18px/1.3 var(--pixel)}
-.notes-h span{font-size:12px;color:var(--faint)}
-.notes > .must{margin:16px 20px;border-width:1px}
-.notes details{border-top:1px dashed var(--line)}
-.notes summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:12px;padding:14px 20px;font:400 16px/1.3 var(--pixel)}
-.notes summary::-webkit-details-marker{display:none}
-.notes summary::before{content:"▸";font-family:var(--mono);color:var(--accent-text);transition:transform .2s}
-.notes details[open] summary::before{transform:rotate(90deg)}
-.notes summary:hover{background:var(--select)}
-.notes summary small{font:400 12px var(--mono);color:var(--faint);margin-left:auto}
-.notes ul{list-style:none;margin:0;padding:0 20px 18px 20px;animation:fadein .25s ease}
-.notes li{display:grid;grid-template-columns:20px minmax(0,1fr);font-size:14px;color:var(--muted);padding:3px 0;max-width:86ch}
-.notes li::before{content:"-";color:var(--accent-text)}
-
-/* ---------- eof ---------- */
-.eof{padding:64px 0 96px;text-align:center;color:var(--faint);font-size:13px}
-.eof p{margin:0 0 8px}
-.eof .big{font:400 18px var(--pixel);color:var(--ink);margin-bottom:16px}
-.legal h3{font-size:15px;margin:28px 0 8px}
-.legal p,.legal li{max-width:72ch}
-.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
-.term-row:focus-within{outline:2px dashed var(--term-acc);outline-offset:-2px}
-.eof kbd{font-family:var(--mono);border:1px solid var(--line-2);padding:0 6px;color:var(--ink)}
-
-/* ---------- status bar ---------- */
-.statusbar{position:fixed;left:0;right:0;bottom:0;z-index:55;height:calc(var(--sb) + env(safe-area-inset-bottom,0px));padding:0 12px env(safe-area-inset-bottom,0px);background:var(--purple);color:var(--on-purple);font-size:12px;display:flex;align-items:center;justify-content:space-between;gap:16px}
-.statusbar .grp{display:flex;align-items:center;gap:16px;min-width:0;white-space:nowrap;overflow:hidden}
-.statusbar button{background:transparent;border:0;color:inherit;font:inherit;cursor:pointer;padding:0 6px;height:22px}
-.statusbar button:hover{background:rgba(255,255,255,.16)}
-.sb-dot{display:inline-block;width:7px;height:7px;background:#ffd84d;margin-right:6px;animation:blink 1.4s steps(1) infinite}
-@media (max-width:640px){
-  .hide-sm{display:none}
-  .readouts{flex-direction:column;width:100%}
-  .readouts li{border-right:0;border-bottom:1px solid var(--line)}
-  .readouts li:last-child{border-bottom:0}
-  .ctas .btn{width:100%;max-width:300px}
-  .steps li{grid-template-columns:36px minmax(0,1fr);gap:12px}
-  .steps li::before{font-size:17px}
-  .steps li.must-step{grid-template-columns:52px minmax(0,1fr)}
-  .card > p{min-height:0}
-}
-
-/* ---------- terminal ---------- */
-.term{position:fixed;left:0;right:0;bottom:calc(var(--sb) + env(safe-area-inset-bottom,0px));z-index:70;height:min(48vh,400px);display:flex;flex-direction:column;background:var(--term-bg);color:var(--term-ink);border-top:2px solid var(--purple);transform:translateY(calc(100% + 60px));visibility:hidden;transition:transform .28s cubic-bezier(.2,.8,.2,1),visibility 0s .28s}
-.term.open{transform:none;visibility:visible;transition:transform .28s cubic-bezier(.2,.8,.2,1),visibility 0s}
-.term-head{display:flex;justify-content:space-between;align-items:center;padding:6px 14px;border-bottom:1px solid var(--term-line);font-size:12px;color:var(--term-dim)}
-.term-head b{color:var(--term-ink);font-weight:500;border-bottom:2px solid var(--term-acc);padding-bottom:2px}
-.term-x{background:none;border:0;color:var(--term-dim);cursor:pointer;font-size:16px;padding:2px 8px}
-.term-x:hover{color:var(--term-ink)}
-.term-out{flex:1;overflow:auto;padding:12px 14px;font-size:13px;line-height:1.65}
-.term-out div{white-space:pre-wrap;word-break:break-word}
-.term-out .dim{color:var(--term-dim)}
-.term-out .acc{color:var(--term-acc)}
-.term-out .pur{color:var(--term-pur)}
-.term-out a{color:var(--term-acc)}
-.term-row{display:flex;gap:8px;align-items:center;padding:8px 14px 12px;font-size:13px}
-.term-row .ps{color:var(--term-pur);white-space:nowrap}
-.term-row input{flex:1;min-width:0;background:transparent;border:0;outline:0;color:var(--term-ink);font:13px var(--mono);caret-color:var(--term-acc)}
-
-/* ---------- boot ---------- */
-.boot{position:fixed;inset:0;z-index:100;background:var(--term-bg);color:var(--term-ink);display:grid;place-items:center;padding:24px;transition:opacity .45s ease}
-.boot.done{opacity:0;pointer-events:none}
-.boot-in{width:min(620px,100%);font-size:13px;line-height:1.8}
-.boot-in div{white-space:pre;overflow:hidden;text-overflow:clip}
-.boot .ok{color:var(--term-acc)}
-.boot .dim{color:var(--term-dim)}
-.boot .big{font:700 20px var(--pixel);color:var(--term-ink);text-shadow:2px 2px 0 var(--purple);margin-top:10px}
-.boot-skip{margin-top:28px;color:var(--term-dim);font-size:12px}
-@media (max-width:520px){.boot-in{font-size:10.5px}}
-
-/* ---------- toast ---------- */
-.toast{position:fixed;left:50%;bottom:calc(var(--sb) + env(safe-area-inset-bottom,0px) + 18px);z-index:90;transform:translate(-50%,16px);opacity:0;pointer-events:none;background:var(--yellow);color:var(--on-yellow);font:400 13px var(--pixel);padding:10px 16px;box-shadow:3px 3px 0 var(--purple);transition:opacity .2s, transform .2s;max-width:calc(100vw - 32px);text-align:center}
-.toast.show{opacity:1;transform:translate(-50%,0)}
-
-.px .c-p{fill:var(--px-p)} .px .c-y{fill:var(--px-y)} .px .c-w{fill:var(--px-w)} .px .c-d{fill:var(--px-d)}
-
-@media (prefers-reduced-motion: reduce){
-  html{scroll-behavior:auto}
-  *,*::before,*::after{animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.001ms!important}
-}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
 </style>
 </head>
 <body>
-
-<div class="boot" id="boot" aria-hidden="true">
-  <div class="boot-in" id="bootIn"></div>
-</div>
+<a class="skip" href="#main">Skip to content</a>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="d" viewBox="0 0 9 9"><path d="M3 0h3v3h2v1H7v1H6v1H3V5H2V4H1V3h2zM0 7h9v2H0z"/></symbol></svg>
 
 <header class="top">
-  <div class="titlebar">
-    <div class="dots" aria-hidden="true"><i></i><i></i><i></i></div>
-    <div class="crumbs">jcl / src / <b id="crumb">README.md</b></div>
-    <button class="term-btn" id="termBtn" type="button" aria-controls="term" aria-expanded="false" aria-label="Open terminal">&gt;_<span class="hide-sm"> terminal</span></button>
-  </div>
-  <nav class="tabs" id="tabs" aria-label="Sections">
-    <a href="#readme" data-t="readme"><span class="fi"></span>README.md</a>
-    <a href="#update" data-t="update"><span class="fi new"></span>v1.5.5.md</a>
-    <a href="#manifest" data-t="manifest"><span class="fi json"></span>manifest.json</a>
-    <a href="#features" data-t="features"><span class="fi dir"></span>features/</a>
-    <a href="#classified" data-t="classified"><span class="fi lock"></span>classified/</a>
-    <a href="#download" data-t="download"><span class="fi sh"></span>download.sh</a>
-    <a href="#install" data-t="install"><span class="fi"></span>install.md</a>
-    <a href="#faq" data-t="faq"><span class="fi"></span>faq.yml</a>
-    <a href="#changelog" data-t="changelog"><span class="fi log"></span>changelog.log</a>
-    <a href="#links" data-t="links"><span class="fi cfg"></span>links.cfg</a>
-    <a href="#legal" data-t="legal"><span class="fi"></span>legal.md</a>
+  <a class="brand" href="#main">Joey’s Cobblemon League</a>
+  <nav aria-label="Sections">
+    <a href="#new">New in 2.0</a><a href="#always">Features</a><a href="#install">Install</a><a href="#faq">FAQ</a><a href="#changelog">Changelog</a><a href="https://discord.gg/QgD4WfJ9t6" target="_blank" rel="noopener">Discord</a>
   </nav>
+  <a class="btn gold" href="#download"><svg class="dl" aria-hidden="true"><use href="#d"/></svg>Download</a>
 </header>
 
-<div class="layout">
-  <aside class="explorer" aria-label="File explorer">
-    <p class="ex-h">explorer</p>
-    <ul class="tree">
-      <li><span class="dir-name">▾ jcl</span>
-        <ul>
-          <li><span class="dir-name">▾ src</span>
-            <ul>
-              <li><a href="#readme" data-t="readme"><span class="fi"></span>README.md</a></li>
-              <li><a href="#update" data-t="update"><span class="fi new"></span>v1.5.5.md</a></li>
-              <li><a href="#manifest" data-t="manifest"><span class="fi json"></span>manifest.json</a></li>
-              <li><a href="#features" data-t="features"><span class="fi dir"></span>features/</a></li>
-              <li><a href="#classified" data-t="classified"><span class="fi lock"></span>classified/</a></li>
-              <li><a href="#download" data-t="download"><span class="fi sh"></span>download.sh</a></li>
-              <li><a href="#install" data-t="install"><span class="fi"></span>install.md</a></li>
-              <li><a href="#faq" data-t="faq"><span class="fi"></span>faq.yml</a></li>
-              <li><a href="#changelog" data-t="changelog"><span class="fi log"></span>changelog.log</a></li>
-              <li><a href="#links" data-t="links"><span class="fi cfg"></span>links.cfg</a></li>
-              <li><a href="#legal" data-t="legal"><span class="fi"></span>legal.md</a></li>
-            </ul>
-          </li>
-        </ul>
-      </li>
-    </ul>
-    <div class="ex-panel">
-      <p class="ex-h" style="padding:0;margin-bottom:10px">server</p>
-      <button class="ex-ip" type="button" data-copy="joeyscobblemonleague.com">joeyscobblemonleague.com<small>click to copy</small></button>
-      <p><span class="ldot"></span>open 24/7</p>
-      <p>v1.5.5, Minecraft 1.21.1, NeoForge</p>
+<main id="main">
+<section class="hero">
+  <img src="img/hero.webp" width="1728" height="972" alt="A trainer rides Charizard over a town of giant cherry blossom trees" fetchpriority="high">
+  <div class="hero-in">
+    <div>
+      <h1><b>2.0 </b>New Beginnings</h1>
+      <p class="lede">Joey’s Cobblemon League starts over. Four story regions, real-time wild battles, twelve Ultra Worlds, and everyone on day one together. Free to play, and never pay-to-win.</p>
+      <p class="count" data-when="soon before"><span>Opens <strong id="cd">December 26, 3 PM EST</strong></span> <small id="local"></small></p>
+      <p class="lede"><a href="https://discord.gg/QgD4WfJ9t6" target="_blank" rel="noopener">Join the Discord</a></p>
+      <p class="count" data-when="live wait" hidden><strong>2.0 is live now</strong> <small>Open 24/7</small></p>
     </div>
-  </aside>
+    <section class="panel get" id="download" aria-labelledby="get-h">
+      <h2 id="get-h">Download the pack</h2>
+      <div data-when="soon before live">
+        <a class="btn gold" data-file="zip" href="https://github.com/joeyzz0/jcl-website/releases/latest"><svg class="dl" aria-hidden="true"><use href="#d"/></svg><span>CurseForge app<small data-size="zip">ZIP</small></span></a>
+        <a class="btn gold" data-file="mrpack" href="https://github.com/joeyzz0/jcl-website/releases/latest"><svg class="dl" aria-hidden="true"><use href="#d"/></svg><span>Modrinth or Prism<small data-size="mrpack">MRPACK</small></span></a>
+      </div>
+      <p id="packnote"></p>
+      <p data-when="soon before live">Not sure which? Take the CurseForge one. <a href="#install">See how to install it</a>.</p>
+      <div class="ip"><span>Server address<b>joeyscobblemonleague.com</b></span><button class="btn" type="button" data-copy>Copy</button></div>
+    </section>
+  </div>
+</section>
 
-  <main class="editor" id="editor">
-    <div class="gutter" id="gutter" aria-hidden="true"></div>
-    <div class="cursorline" id="cursorline" aria-hidden="true"></div>
-    <div class="code">
-      <div class="wrap">
+<section class="band" id="new">
+  <div class="in">
+    <h2>Everyone starts on day one</h2>
+    <p class="intro">The whole server resets on December 26 at 3 PM EST. Nobody has a head start, and everything you get from then on is earned in game.</p>
+  </div>
+</section>
 
-        <!-- README -->
-        <section class="sec hero" id="readme" data-file="README.md">
-          <a class="release" href="#update"><span class="stamp">new</span><span>Update 1.5.5: <b>Trinkets, Treasures, &amp; Conquest</b> is live</span></a>
-          <p class="cmt">/* you found it. */</p>
-          <h1 class="display" id="title">joey’s cobblemon league</h1>
-          <div class="segbar" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
-          <p class="lede"><span class="sr-only">a free-to-play cobblemon server, open 24/7. no pay-to-win, ever.</span><span id="typed" aria-hidden="true"></span><span class="caret" aria-hidden="true"></span></p>
-          <div class="connect">
-            <span><span class="pr">$</span> connect <span class="ip">joeyscobblemonleague.com</span></span>
-            <button class="copy" type="button" data-copy="joeyscobblemonleague.com">copy ip</button>
-          </div>
-          <div class="ctas">
-            <a class="btn btn-y" href="#download">Download the pack</a>
-            <a class="btn btn-o" href="https://discord.gg/QgD4WfJ9t6" target="_blank" rel="noopener">Join the Discord</a>
-          </div>
-          <p class="cta-note"><span class="bang" aria-hidden="true">!</span><span><b>CurseForge is back soon.</b> They’re taking a long time to push our update, so get 1.5.5 here for now.</span></p>
-          <ul class="readouts">
-            <li><b>v1.5.5</b> live now</li>
-            <li><b>Trinkets, Treasures, &amp; Conquest</b></li>
-            <li><span class="ldot"></span><b>open 24/7</b></li>
-          </ul>
-          <figure class="frame art">
-            <canvas id="scene" width="240" height="100" role="img" aria-label="Pixel art of Port Azure at night: a harbour town on an island with a lighthouse, the floating academy of Aetheria in the sky, and a ship sailing toward the Battle Frontier island on the horizon"></canvas>
-            <figcaption><b>port_azure.png</b><span>Aetheria, floating high above the sea</span></figcaption>
-          </figure>
-        </section>
+<section class="scene">
+  <img src="img/regions.webp" width="1440" height="810" loading="lazy" alt="Tiled roofs and a tall tower in one of the story region cities">
+  <div class="panel">
+    <h2>Four story regions</h2>
+    <p>Kanto, Johto, Hoenn and Kalos, told the way the games tell them. Wake up in your bedroom, say goodbye to Mom, pick your first partner and play all the way to the Hall of Fame.</p>
+    <p><code>/regions</code> takes you there.</p>
+  </div>
+</section>
+<section class="band dark">
+  <div class="in">
+    <div class="split">
+      <div class="trio">
+        <img src="img/starters.webp" width="560" height="618" loading="lazy" alt="Squirtle, Charmander and Bulbasaur waiting on the professor’s table">
+        <img src="img/rocket.webp" width="560" height="618" loading="lazy" alt="A Team Rocket Grunt in a cave">
+        <img src="img/maze.webp" width="560" height="618" loading="lazy" alt="A huge hedge maze under a blue sky">
+      </div>
+      <div>
+        <h3>Nearly 2,000 trainers stand in your way</h3>
+        <p class="intro">Gym Leaders, rivals, villains, the Elite Four and the Champion all use their teams from the games, and Teams Rocket, Magma, Aqua and Flare have their whole storylines.</p>
+      </div>
+    </div>
+    <div class="leaders" role="img" aria-label="Six of the Gym Leaders you meet in the story regions"><img src="img/leader1.webp" loading="lazy" width="300" height="300" alt=""><img src="img/leader2.webp" loading="lazy" width="300" height="300" alt=""><img src="img/leader3.webp" loading="lazy" width="300" height="300" alt=""><img src="img/leader4.webp" loading="lazy" width="300" height="300" alt=""><img src="img/leader5.webp" loading="lazy" width="300" height="300" alt=""><img src="img/leader6.webp" loading="lazy" width="300" height="300" alt=""></div>
+    <div class="facts" style="margin-top:44px">
+      <div><h3>A team from scratch</h3><p>Inside a region you play with Pokémon you caught there. Your own team waits for you, and can join once you’ve beaten the Champion.</p></div>
+      <div><h3>The story goes on</h3><p>The Sevii Islands, the Kanto half of Johto with Red at the top, the Delta Episode in Hoenn and Looker’s cases in Kalos.</p></div>
+      <div><h3>Four regional Pokédexes</h3><p>Rewards at 25, 50, 75 and 100%. Check them with <code>/regiondex</code>.</p></div>
+      <div><h3>Legendaries in their places</h3><p>They wait where you’d expect them, once your story is far enough.</p></div>
+      <div><h3>You won’t get lost</h3><p>An arrow and a glowing path lead to your next goal, and most Pokémon Centers have a wall map.</p></div>
+      <div><h3>Roads worth walking</h3><p>More than 1,300 item balls to find, hundreds of story scenes, and original music for towns, roads, gyms and caves.</p></div>
+    </div>
+  </div>
+</section>
 
-        <!-- 1.5.5 -->
-        <section class="sec" id="update" data-file="v1.5.5.md">
-          <p class="path">src/v1.5.5.md <span class="branch">latest</span></p>
-          <h2 data-scramble>update 1.5.5</h2>
-          <span class="codename">trinkets, treasures, &amp; conquest</span>
-          <p class="intro">190 trinkets to wear, 50 heirlooms to use, a floating academy far out at sea, 18 new Gym Towns and a whole new look for the game. Everything is earned in game, and as always, nothing here is pay-to-win.</p>
-<pre class="codeblock diffstat" tabindex="0" role="region" aria-label="What 1.5.5 adds: 190 trinkets, 50 heirlooms, 18 gym towns, 20 side jobs, 12 museum collections, and the League Level cap raised from 500 to 600"><code><span class="t-c">$ git diff --stat v1.5.0..v1.5.5</span>
- <span class="t-k">trinkets/</span>         | <span class="t-n">190</span> <span class="t-add">++++++++++++++++++++++++</span>
- <span class="t-k">heirlooms/</span>        |  <span class="t-n">50</span> <span class="t-add">+++++++</span>
- <span class="t-k">side_jobs/</span>        |  <span class="t-n">20</span> <span class="t-add">+++</span>
- <span class="t-k">gym_towns/</span>        |  <span class="t-n">18</span> <span class="t-add">+++</span>
- <span class="t-k">museum/</span>           |  <span class="t-n">12</span> collections
- <span class="t-k">league_level.cap</span>  | <span class="t-del">500</span> -&gt; <span class="t-add">600</span></code></pre>
-          <div class="hl">
-            <article class="frame">
-              <span class="d-top"><span>trinkets.json</span><span class="stamp">new</span></span>
-              <span class="d-art" data-scene="trinkets"></span>
-              <span class="d-title">Trinkets</span>
-              <p class="d-body" data-decode>190 trinkets across 13 slots, each with its own effect plus stats like health, speed and luck. Star them up at the Resonance Table, then Ascend your Legendaries to Mythic and Divine.</p>
-            </article>
-            <article class="frame">
-              <span class="d-top"><span>heirlooms.dat</span><span class="stamp">new</span></span>
-              <span class="d-art" data-scene="heirlooms"></span>
-              <span class="d-title">Heirlooms</span>
-              <p class="d-body" data-decode>50 heirlooms to use, from travel and catching tools to healing, battle tricks, legendary weapons and mini-games. /trinkets opens your Trinket Box and /glossary shows what the server has found.</p>
-            </article>
-            <article class="frame">
-              <span class="d-top"><span>aetheria.map</span><span class="stamp">new</span></span>
-              <span class="d-art" data-scene="aetheria"></span>
-              <span class="d-title">Aetheria</span>
-              <p class="d-body" data-decode>A floating academy town high above the sea, with the Resonance Hall, the Glossary library and the Trinket Bazaar. It stays sealed until you earn your wings: ask Librarian Paige in Port Azure.</p>
-            </article>
-            <article class="frame">
-              <span class="d-top"><span>gym_towns/</span><span class="stamp">new</span></span>
-              <span class="d-art" data-scene="gymtowns"></span>
-              <span class="d-title">18 Gym Towns</span>
-              <p class="d-body" data-decode>A new town out at sea for every type, each with its own Pokémon Center, wild Pokémon and houses to explore. Find one and it joins /warp, and /house sells you a home there.</p>
-            </article>
-            <article class="frame">
-              <span class="d-top"><span>player_gyms.dat</span><span class="stamp">new</span></span>
-              <span class="d-art" data-scene="playergyms"></span>
-              <span class="d-title">Player Gyms</span>
-              <p class="d-body" data-decode>Every town has a gym, and any player can lead it. Beat the Gym Trial to claim an empty gym or challenge the leader for theirs. /gym shows every gym and who holds it.</p>
-            </article>
-            <article class="frame">
-              <span class="d-top"><span>sky_arena.sh</span><span class="stamp">new</span></span>
-              <span class="d-art" data-scene="skyarena"></span>
-              <span class="d-title">The Sky Arena</span>
-              <p class="d-body" data-decode>PvP with nothing to lose: no item loss and no gear damage. Kills pay League XP and CobbleDollars, and the monthly PvP leaderboard pays the top 3.</p>
-            </article>
-            <article class="frame">
-              <span class="d-top"><span>expeditions.log</span><span class="stamp">new</span></span>
-              <span class="d-art" data-scene="expeditions"></span>
-              <span class="d-title">Jobs and Expeditions</span>
-              <p class="d-body" data-decode>20 new side jobs, every one rated Easy to Legendary. Expeditions are long, hard journeys that end in a legendary encounter, and nobody will point you to them.</p>
-            </article>
-            <article class="frame">
-              <span class="d-top"><span>league_level.cfg</span><span class="stamp">new</span></span>
-              <span class="d-art" data-scene="leaguelevel"></span>
-              <span class="d-title">League Level 600</span>
-              <p class="d-body" data-decode>The cap rises to 600 with two new milestones, and every 50 levels now gives a permanent boost. Your level and XP sit above your hearts, and /level shows them all.</p>
-            </article>
-            <article class="frame">
-              <span class="d-top"><span>new_look.png</span><span class="stamp">new</span></span>
-              <span class="d-art" data-scene="newlook"></span>
-              <span class="d-title">A New Look</span>
-              <p class="d-body" data-decode>A new GUI throughout, a dark-mode summary and PC, 24 PC wallpapers, 8 new trails, 6 new auras, and an ability wheel beside your hotbar.</p>
-            </article>
-          </div>
-          <div class="also">
-            <p class="ls-cmd"><span>$</span> cat also_new.txt</p>
-            <ul>
-              <li>Port Azure has moved out into the open sea, with a rebuilt lighthouse and a grander fountain</li>
-              <li>Crouch behind a wild Pokémon to sneak up on it for a catch bonus or a free first turn</li>
-              <li>Register finds with Curator Hale across 12 museum collections, and check them with /museum</li>
-              <li>The warp station is now the Explorer's Hub, with rumours, maps and exploring jobs</li>
-              <li>Seasons last about four real days, with seasonal jobs and seasonal shop stock</li>
-              <li>Catching a Pokémon now gives your team EXP</li>
-              <li>Professor Cedar keeps your Pokédex goals, plus a Shiny Dex and an Alpha Dex</li>
-              <li>Raid Dens go up to 6★ with Paradox Pokémon bosses</li>
-            </ul>
-          </div>
-          <div class="more"><a class="btn btn-y" href="#notes">Read the full patch notes</a></div>
-        </section>
+<section class="scene">
+  <img src="img/combat.webp" width="1440" height="810" loading="lazy" alt="Blastoise fights a wild Pokémon in real time, with four moves on screen">
+  <div class="panel">
+    <h2>Real-time combat</h2>
+    <p>Fight wild Pokémon with no battle screen, Legends: Z-A style, anywhere outside the story regions. Knock one out and you have about 6 seconds to catch it. Trainer battles stay turn-based.</p>
+    <ul class="keys"><li><kbd>Z</kbd>Lock on</li><li><kbd>1–4</kbd>Moves</li><li><kbd>Ctrl ×2</kbd>Dodge</li></ul>
+  </div>
+</section>
 
-        <!-- manifest -->
-        <section class="sec" id="manifest" data-file="manifest.json">
-          <p class="path">src/manifest.json</p>
-          <h2 data-scramble>the short version</h2>
-          <p class="intro">Everything you need to know before you join, in one file.</p>
-<pre class="codeblock" tabindex="0"><code>{
-  <span class="t-k">"name"</span>: <span class="t-s">"Joey's Cobblemon League"</span>,
-  <span class="t-k">"ip"</span>: <span class="t-s">"joeyscobblemonleague.com"</span>,
-  <span class="t-k">"version"</span>: <span class="t-s">"1.5.5"</span>,  <span class="t-c">// trinkets, treasures &amp; conquest</span>
-  <span class="t-k">"minecraft"</span>: <span class="t-s">"1.21.1"</span>,
-  <span class="t-k">"loader"</span>: <span class="t-s">"NeoForge"</span>,
-  <span class="t-k">"open"</span>: <span class="t-s">"24/7"</span>,  <span class="t-c">// restarts every 12 hours</span>
-  <span class="t-k">"pay_to_win"</span>: <span class="t-b">false</span>,  <span class="t-c">// forever</span>
-  <span class="t-k">"trinkets"</span>: <span class="t-n">190</span>,
-  <span class="t-k">"heirlooms"</span>: <span class="t-n">50</span>,
-  <span class="t-k">"gym_towns"</span>: <span class="t-n">18</span>,  <span class="t-c">// every gym led by a player</span>
-  <span class="t-k">"league_level_cap"</span>: <span class="t-n">600</span>,
-  <span class="t-k">"trainer_series"</span>: <span class="t-n">20</span>,
-  <span class="t-k">"frontier_rooms"</span>: <span class="t-n">34</span>,
-  <span class="t-k">"install_from"</span>: <span class="t-s">"<a href="#download">direct download</a>"</span>,  <span class="t-c">// curseforge back soon</span>
-  <span class="t-k">"when_asked"</span>: <span class="t-w">"ALL FILES"</span>,  <span class="t-c">// required, or the pack won't work</span>
-  <span class="t-k">"discord"</span>: <span class="t-s">"<a href="https://discord.gg/QgD4WfJ9t6" target="_blank" rel="noopener">discord.gg/QgD4WfJ9t6</a>"</span>,
-  <span class="t-k">"twitch"</span>: <span class="t-s">"<a href="https://twitch.tv/joeyzz0" target="_blank" rel="noopener">twitch.tv/joeyzz0</a>"</span>,
-  <span class="t-k">"tiktok"</span>: <span class="t-s">"<a href="https://www.tiktok.com/@joeyzz0" target="_blank" rel="noopener">tiktok.com/@joeyzz0</a>"</span>
-}</code></pre>
-        </section>
+<section class="scene r">
+  <img src="img/ultra.webp" width="1440" height="810" loading="lazy" alt="A rider on Solgaleo flies through a violet wormhole toward glowing rings">
+  <div class="panel">
+    <h2>Ultra Warp Ride</h2>
+    <p>Fly through a wormhole on Solgaleo or Lunala and land in one of twelve Ultra Worlds. The farther you fly, the rarer the wormholes.</p>
+  </div>
+</section>
+<section class="band dark">
+  <div class="in split">
+    <img src="img/beast.webp" width="960" height="540" loading="lazy" alt="Guzzlord’s giant glowing mouth, close up at night">
+    <div>
+      <h3>Something is waiting past the wormhole</h3>
+      <p class="intro">Ultra Beasts and legendaries wait behind the best wormholes. The ride opens at League Level 150, with a quest from the Ultra Recon Squad. An <strong>Ultra Warp Ticket</strong> is a very rare find, good for one ride without the quest.</p>
+    </div>
+  </div>
+</section>
 
-        <!-- features -->
-        <section class="sec" id="features" data-file="features/">
-          <p class="path">src/features/</p>
-          <h2 data-scramble>what’s on the server</h2>
-          <p class="intro">The everyday side of the League, on top of everything new in 1.5.5.</p>
-          <p class="ls-cmd"><span>$</span> ls features/</p>
-          <div class="rows">
-            <div class="row"><span class="ic px" data-icon="tower"></span><span class="fname">battle-frontier/</span><div><h3>The Battle Frontier</h3><p>An island of 34 battle rooms, reached on the S.S. Seabreeze once you earn your Ticket to the Frontier. Earn BP and spend it in the BP shop, now with Frontier ranks.</p></div></div>
-            <div class="row"><span class="ic px" data-icon="badge"></span><span class="fname">trainers/</span><div><h3>20 trainer series</h3><p>Brilliant Diamond, Radical Red, Unbound and 17 Scarlet &amp; Violet journeys, each with its own gym challenge and badges for your Badge Box (Shift+B).</p></div></div>
-            <div class="row"><span class="ic px" data-icon="gem"></span><span class="fname">battle-gimmicks/</span><div><h3>Mega, Z-Moves, Dynamax and Tera</h3><p>Unlock all four through their own questlines. Every Mega Stone, and colored Mega Bracelets and Z-Rings, can also be bought in the shop.</p></div></div>
-            <div class="row"><span class="ic px" data-icon="compass"></span><span class="fname">expeditions/</span><div><h3>Legendary Expeditions</h3><p>Long, hard journeys that end in a legendary encounter, with guardians to beat and puzzles to solve. Nobody will point you to them, so keep your eyes open.</p></div></div>
-            <div class="row"><span class="ic px" data-icon="book"></span><span class="fname">quest-book/</span><div><h3>The JCL Quest Book</h3><p>Press L or type /quests for guides to every part of the pack, and the Jobs tab for who to talk to and where.</p></div></div>
-            <div class="row"><span class="ic px" data-icon="swap"></span><span class="fname">trading/</span><div><h3>GTS and Wonder Trade</h3><p>Sell Pokémon and items for CobbleDollars with Buy It Now or timed auctions, or drop one into Wonder Trade and see what comes back.</p></div></div>
-            <div class="row"><span class="ic px" data-icon="sword"></span><span class="fname">pvp/</span><div><h3>/challenge and tournaments</h3><p>Battle any player at any level with rules like Smogon Singles and VGC. Tournaments are easy to enter, and Rhea's rental desk is always open.</p></div></div>
-            <div class="row"><span class="ic px" data-icon="shirt"></span><span class="fname">style/</span><div><h3>Style Crate and Wardrobe</h3><p>Trails, auras, outfits and Rotom Phone skins. Over 200 cosmetics are free, and every one can be earned in game.</p></div></div>
-            <div class="row"><span class="ic px" data-icon="calendar"></span><span class="fname">calendar/</span><div><h3>The League calendar</h3><p>Seasons, holidays and full moons that change the weather, the trees and what the shops stock. See /calendar.</p></div></div>
-            <div class="row"><span class="ic px" data-icon="house"></span><span class="fname">homes/</span><div><h3>Homes, warps and /back</h3><p>Three free homes with <code>/sethome</code>, more for CobbleDollars up to 30. Warps unlock once you've visited a place.</p></div></div>
-            <div class="row"><span class="ic px" data-icon="chat"></span><span class="fname">discord-bridge/</span><div><h3>Chat that reaches Discord</h3><p>Talk to players on Discord from in game and back again. Hide it any time with <code>/discord toggle</code>.</p></div></div>
-            <div class="row"><span class="ic px" data-icon="shield"></span><span class="fname">free-to-play/</span><div><h3>Never pay-to-win</h3><p>Ranks and cosmetics are earned in game. Nothing that gives you an edge is for sale.</p></div></div>
-          </div>
-        </section>
+<section class="band">
+  <div class="in">
+    <h2>Build your side of the League</h2>
+    <div class="tiles">
+      <article class="tile w"><img src="img/workers.webp" width="960" height="540" loading="lazy" alt="A trainer mining ore beside two Pokémon workers"><div><h3>190 Pokémon workers</h3><p>Each gathers a material for you, even while you’re away. Craft them in <code>/workers</code>, level them up to 200 and fit them with upgrades. Your first is free, along the League Path (<code>/path</code>).</p></div></article>
+      <article class="tile w"><img src="img/tower.webp" width="960" height="540" loading="lazy" alt="A black Battle Tower with a blue ring above it, with a Charizard flying beside it"><div><h3>Guilds and Battle Towers</h3><p>Start a guild with its own land, bank, home, banner and chat, and level it up to 50. Take a Battle Tower together, hold it, and it pays you.</p></div></article>
+      <article class="tile"><img src="img/guild.webp" width="960" height="540" loading="lazy" alt="A fiery Guild War battle in a flower field"><div><h3>Guild Wars</h3><p>A three-day points war, or a Pokémon tournament with rules both guilds agree on. Both can have a wager.</p></div></article>
+      <article class="tile"><img src="img/pokestop.webp" width="960" height="540" loading="lazy" alt="A tall blue Pokéstop spinning among cherry trees"><div><h3>Something new every day</h3><p>Pokéstops in every town, the Bounty Board, login rewards, server goals and a free monthly Research Pass that ends with a different Legendary each time.</p></div></article>
+      <article class="tile"><img src="img/party.webp" width="960" height="540" loading="lazy" alt="Rayquaza coils above a glowing raid den arena"><div><h3>Parties of up to 6</h3><p>With their own chat. When one of you joins a raid, the rest come along.</p></div></article>
+    </div>
+    <div class="rows">
+      <div><h3>Nine skills</h3><p>Mining, Woodcutting, Farming, Fishing, Combat, Exploring, Training, Catching and Hatching, from level 1 to 50. Perks include mining a whole vein or felling a whole tree at once. <code>/skills</code></p></div>
+      <div><h3>The Exchange</h3><p>Buy and sell ores, crops, berries and more at prices set by players. <code>/exchange</code></p></div>
+      <div><h3>Trading in person</h3><p>Swap items, money and Pokémon with someone next to you. <code>/trade</code></p></div>
+      <div><h3>League Tokens</h3><p>Earn them from the weekly catch card and more, then spend them on keys and candy. <code>/tokens</code></p></div>
+    </div>
+  </div>
+</section>
 
-        <!-- classified -->
-        <section class="sec" id="classified" data-file="classified/">
-          <p class="path">src/classified/ <span class="branch">branch: next</span></p>
-          <h2 data-scramble>classified</h2>
-          <p class="intro">Files pulled from the next branch. Tap one to declassify it. Most of them are still locked.</p>
-          <div class="dossiers">
-            <button class="dossier frame" type="button" aria-expanded="false">
-              <span class="d-top"><span>ultra_space.dat</span><span class="stamp">soon</span></span>
-              <span class="d-art" data-scene="ultraspace"></span>
-              <span class="d-title">Ultra-Space</span>
-              <span class="d-body"><span class="red">Our own ride into Ultra-Space is being built. Celesteela and the Ultra Beast quests return with it. Until then, Ultra Beasts drop from Ultra and Master Crates.</span></span>
-              <span class="d-hint">tap to declassify</span>
-            </button>
-            <button class="dossier frame" type="button" aria-expanded="false">
-              <span class="d-top"><span>new_series.dat</span><span class="stamp">soon</span></span>
-              <span class="d-art" data-scene="newseries"></span>
-              <span class="d-title">New trainer series</span>
-              <span class="d-body"><span class="red">A Galar series and a Path of Legends series are on their way to the trainer chapters, with new badges to match.</span></span>
-              <span class="d-hint">tap to declassify</span>
-            </button>
-            <button class="dossier frame locked" type="button">
-              <span class="d-top"><span>0x7e10.enc</span><span class="stamp later">later</span></span>
-              <span class="d-art" data-scene="locked"></span>
-              <span class="d-title">█████</span>
-              <span class="d-body">something to climb.</span>
-              <span class="d-hint">encrypted</span>
-            </button>
-            <button class="dossier frame locked" type="button">
-              <span class="d-top"><span>0x9a7f.enc</span><span class="stamp later">later</span></span>
-              <span class="d-art" data-scene="locked"></span>
-              <span class="d-title">███████</span>
-              <span class="d-body">something for every holiday.</span>
-              <span class="d-hint">encrypted</span>
-            </button>
-            <button class="dossier frame locked" type="button">
-              <span class="d-top"><span>0x2b33.enc</span><span class="stamp later">later</span></span>
-              <span class="d-art" data-scene="locked"></span>
-              <span class="d-title">█████</span>
-              <span class="d-body">something too big to fight alone.</span>
-              <span class="d-hint">encrypted</span>
-            </button>
-            <button class="dossier frame locked" type="button">
-              <span class="d-top"><span>0x51c4.enc</span><span class="stamp later">later</span></span>
-              <span class="d-art" data-scene="locked"></span>
-              <span class="d-title">███████</span>
-              <span class="d-body">something worth a gamble.</span>
-              <span class="d-hint">encrypted</span>
-            </button>
-          </div>
-        </section>
+<section class="scene r">
+  <img src="img/siege.webp" width="1440" height="810" loading="lazy" alt="Frozen Pokémon march past giant nutcrackers in the snowy Workshop square">
+  <div class="panel">
+    <h2>St. Oak’s Workshop</h2>
+    <p>A snowy island in its own world, open all of December and January, and every League winter. Hold off 20 waves of frozen Pokémon after the gifts, with a giant boss every fifth wave.</p>
+    <p>Talk to Bramble, the elf by the sleigh in Port Azure.</p>
+  </div>
+</section>
+<section class="band dark">
+  <div class="in">
+    <div class="split">
+      <div><h3>25 doors, starting December 26</h3><p class="intro">Open a new door of the Holiday Advent Calendar every day with <code>/advent</code>, hunt for lost presents, or just skate on the ice rink.</p></div>
+      <img src="img/boss.webp" width="960" height="540" loading="lazy" alt="A giant purple and green boss looms over a trainer in the Workshop">
+    </div>
+    <h2 style="margin-top:72px">More places to go</h2>
+    <div class="rows">
+      <div><h3>Carnival Island</h3><p>Open in League summer, with five minigames, a Prize Shop and a yearly top list.</p></div>
+      <div><h3>Safari Zone</h3><p>Ball, Bait, Rock or Run, in a park of its own. The gate is in Kanto.</p></div>
+      <div><h3>Game Corner</h3><p>Tile Flip, Berry Match and Lucky Reels, in Johto.</p></div>
+      <div><h3>Out at sea</h3><p>Giant sea cliffs ring the edge of the map, with gates to sail through. Tiny islands with treasure float high above the water.</p></div>
+    </div>
+  </div>
+</section>
 
-        <!-- download -->
-        <section class="sec" id="download" data-file="download.sh">
-          <p class="path">src/download.sh</p>
-          <h2 data-scramble>get the pack</h2>
-          <p class="intro">Install the pack, give it memory, join the server. One step can’t be skipped.</p>
-<pre class="codeblock" tabindex="0"><code><span class="t-c">#!/bin/sh</span>
-<span class="t-c"># 1. download the pack below and import it into your launcher</span>
-<span class="t-c"># 2. if CurseForge asks which files to install:</span>
-<span class="t-k">press</span> <span class="t-w">ALL FILES</span>   <span class="t-c"># required, or the pack won't work</span>
-<span class="t-c"># 3. give it 8 GB of memory</span>
-<span class="t-k">connect</span> <span class="t-s">joeyscobblemonleague.com</span></code></pre>
-          <p class="soon"><span class="stamp later">back soon</span><span>CurseForge is taking a long time to push our 1.5.5 update. Until it’s up, download the pack here. It’s the same pack.</span></p>
-          <div class="dl">
-            <div class="card frame">
-              <div class="card-h"><span class="px" data-icon="down"></span><div><h3>CurseForge app</h3><span class="stamp">1.5.5 zip</span></div></div>
-              <p>For the CurseForge app. Don’t unzip it: import the file as it is.</p>
-              <div class="must"><span class="bang" aria-hidden="true">!</span><div><p><strong>If CurseForge asks which files to install, press <span class="nw"><span class="key">All Files</span>.</span></strong></p><p>Picking CurseForge Files Only leaves out files the pack needs, and it won’t work.</p></div></div>
-              <a class="btn btn-y btn-sm" href="https://github.com/joeyzz0/jcl-website/releases/download/v1.5.5/Joeys-Cobblemon-League-1.5.5.zip">Download ZIP</a>
-            </div>
-            <div class="card frame">
-              <div class="card-h"><span class="px" data-icon="down"></span><div><h3>Modrinth App and Prism</h3><span class="stamp">1.5.5 mrpack</span></div></div>
-              <p>For the Modrinth App and Prism Launcher.</p>
-              <div class="must"><span class="bang" aria-hidden="true">!</span><div><p><strong>If the app warns about files not hosted on Modrinth, press <span class="nw"><span class="key">Install anyway</span>.</span></strong></p><p>Cancelling leaves the pack incomplete, and it won’t work.</p></div></div>
-              <a class="btn btn-y btn-sm" href="https://github.com/joeyzz0/jcl-website/releases/download/v1.5.5/Joeys-Cobblemon-League-1.5.5.mrpack">Download MRPACK</a>
-            </div>
-          </div>
-          <p class="help">The download starts as soon as you press the button. The ZIP is 123 MB and the MRPACK is 141 MB.</p>
-          <div class="ipbar frame">
-            <span class="px" data-icon="term"></span>
-            <p>Server address<b>joeyscobblemonleague.com</b></p>
-            <button class="btn btn-p btn-sm" type="button" data-copy="joeyscobblemonleague.com">Copy IP</button>
-          </div>
-        </section>
+<section class="scene r">
+  <img src="img/raid.webp" width="1440" height="810" loading="lazy" style="object-position:60% 40%" alt="Gigantamax Gengar grins over a tiny Charizard in a dark raid den">
+  <div class="panel">
+    <h2>Raids that fight back</h2>
+    <p>New boss intros, music and endings, shields you have to break, and one throw each to catch the boss. Dens go up to 7★, and those need a Raid Key.</p>
+  </div>
+</section>
+<section class="band">
+  <div class="in">
+    <h2>New rewards, better everything</h2>
+    <div class="rows">
+      <div><h3>Aurum</h3><p>A hooded trader takes it, and he never stays in one place for long. Enchantments past the normal limits, mob spawners, rare keys and more, and the stock changes every time he moves.</p></div>
+      <div><h3>26 new crates</h3><p>One for each of the 18 types, plus Breeder, Hiker, Fisherman, Frontier Brain and more. Most of their keys come from playing. Open ten at once, and turn repeats into Crate Shards that buy the prize you want.</p></div>
+      <div><h3>55 more jobs</h3><p>23 new ones, including Lexi’s Lost Family in Petalune, and 32 more that you only find in Kanto, Johto, Hoenn or Kalos.</p></div>
+      <div><h3>Battle Frontier</h3><p>A new lobby and Trophy Hall, a difficulty ladder, risk doors and rematches with the Brains.</p></div>
+      <div><h3>Catch combos</h3><p>Catch the same species in a row for better shiny odds and IVs.</p></div>
+      <div><h3>A kinder economy</h3><p>You earn about twice as much, Poké Balls and healing items cost 30% less, and Team Building in <code>/shop</code> handles IVs, natures, Abilities and EVs.</p></div>
+      <div><h3>Quick crafting</h3><p>Every crafting table lists what you can make right now. Click for one, shift-click for as many as you can.</p></div>
+      <div><h3>Your screen, your way</h3><p>Open chat to drag any part of your screen where you want it. Pick a menu theme, and find every feature in <code>/menu</code>.</p></div>
+    </div>
+    <p style="margin-top:28px"><a href="#changelog">Read every change in 2.0</a></p>
+  </div>
+</section>
 
-        <!-- install -->
-        <section class="sec" id="install" data-file="install.md">
-          <p class="path">src/install.md</p>
-          <h2 data-scramble>install guide</h2>
-          <p class="intro">Pick the launcher you use. Each guide takes you from nothing to standing in Port Azure.</p>
-          <div class="itabs" role="tablist" aria-label="Launcher">
-            <button role="tab" id="tab-cf" aria-controls="p-cf" aria-selected="true">CurseForge app</button>
-            <button role="tab" id="tab-mr" aria-controls="p-mr" aria-selected="false" tabindex="-1">Modrinth App</button>
-            <button role="tab" id="tab-pr" aria-controls="p-pr" aria-selected="false" tabindex="-1">Prism Launcher</button>
-          </div>
-          <div class="panel" role="tabpanel" id="p-cf" aria-labelledby="tab-cf">
-            <ol class="steps">
-              <li><div><h3>Get the app</h3><p>Download the CurseForge app from <a href="https://www.curseforge.com/download/app" target="_blank" rel="noopener">curseforge.com/download/app</a>. The standalone version works fine.</p></div></li>
-              <li><div><h3>Download the pack</h3><p>Download the <a href="https://github.com/joeyzz0/jcl-website/releases/download/v1.5.5/Joeys-Cobblemon-League-1.5.5.zip">1.5.5 ZIP</a> and don’t unzip it.</p></div></li>
-              <li><div><h3>Import it</h3><p>In the app, open Minecraft, press Create Custom Profile, then Import, and pick the ZIP you downloaded.</p></div></li>
-              <li class="must-step"><div><h3>Press All Files <span class="stamp">required</span></h3><p>CurseForge may ask whether to install <b>CurseForge Files Only</b> or <b>All Files</b>. Press <span class="nw"><span class="key">All Files</span>.</span> The pack includes files that aren’t hosted on CurseForge, and without them it won’t work.</p></div></li>
-              <li><div><h3>Give it more memory</h3><p>Go to Settings › Minecraft › Java Settings and set Allocated Memory to <b>8192 MB</b> (6144 MB at the very least).</p></div></li>
-              <li><div><h3>Launch and join</h3><p>Press Play. In Multiplayer, the League is pinned to the top of your server list. If it isn’t there, choose Add Server and enter <code>joeyscobblemonleague.com</code>.</p></div></li>
-            </ol>
-            <p class="help">Updating from an older version? The Update button won’t have 1.5.5 until CurseForge is back, so import the ZIP. It makes a new profile. To keep your keybinds, copy <code>options.txt</code> from your old profile’s folder into the new one.</p>
-          </div>
-          <div class="panel" role="tabpanel" id="p-mr" aria-labelledby="tab-mr" hidden>
-            <ol class="steps">
-              <li><div><h3>Get the app</h3><p>Download the Modrinth App from <a href="https://modrinth.com/app" target="_blank" rel="noopener">modrinth.com/app</a> and sign in with your Microsoft account.</p></div></li>
-              <li><div><h3>Download the pack</h3><p>Download the <a href="https://github.com/joeyzz0/jcl-website/releases/download/v1.5.5/Joeys-Cobblemon-League-1.5.5.mrpack">1.5.5 MRPACK</a>.</p></div></li>
-              <li><div><h3>Import it</h3><p>In the app, press the + button, choose to import from a file, and pick the .mrpack you downloaded.</p></div></li>
-              <li class="must-step"><div><h3>Press Install anyway <span class="stamp">required</span></h3><p>The Modrinth App may warn that the pack contains files that aren’t hosted on Modrinth. Press <span class="nw"><span class="key">Install anyway</span>.</span> If you cancel, the pack is missing files and won’t work.</p></div></li>
-              <li><div><h3>Give it more memory</h3><p>Open the instance’s settings, go to Java and memory, and set memory to <b>8192 MB</b>.</p></div></li>
-              <li><div><h3>Launch and join</h3><p>Press Play. In Multiplayer, the League is pinned to the top of your server list. If it isn’t there, choose Add Server and enter <code>joeyscobblemonleague.com</code>.</p></div></li>
-            </ol>
-          </div>
-          <div class="panel" role="tabpanel" id="p-pr" aria-labelledby="tab-pr" hidden>
-            <ol class="steps">
-              <li><div><h3>Get Prism</h3><p>Download Prism Launcher from <a href="https://prismlauncher.org" target="_blank" rel="noopener">prismlauncher.org</a> and add your Microsoft account under Accounts.</p></div></li>
-              <li><div><h3>Download the pack</h3><p>Download the <a href="https://github.com/joeyzz0/jcl-website/releases/download/v1.5.5/Joeys-Cobblemon-League-1.5.5.mrpack">1.5.5 MRPACK</a>.</p></div></li>
-              <li><div><h3>Import it</h3><p>Choose Add Instance › Import, browse to the .mrpack you downloaded and press OK.</p></div></li>
-              <li><div><h3>Give it more memory</h3><p>Right-click the instance, choose Edit › Settings › Java, tick Memory and set the maximum to <b>8192 MiB</b>.</p></div></li>
-              <li><div><h3>Launch and join</h3><p>Launch the instance. In Multiplayer, the League is pinned to the top of your server list. If it isn’t there, choose Add Server and enter <code>joeyscobblemonleague.com</code>.</p></div></li>
-            </ol>
-          </div>
-          <p class="help">Stuck on a step? Post a screenshot in the <a href="https://discord.gg/QgD4WfJ9t6" target="_blank" rel="noopener">Discord</a> and someone will walk you through it.</p>
-        </section>
+<section class="scene r" id="always">
+  <img src="img/island.webp" width="1440" height="810" loading="lazy" alt="A gym town on its own island, with cherry trees and a tower at the top">
+  <div class="panel">
+    <h2>And the League you know</h2>
+    <p>18 towns out at sea, one for each type, around the harbor town of Port Azure. Every one has a gym that any player can lead: claim an empty one or challenge its leader with <code>/gym</code>.</p>
+  </div>
+</section>
+<section class="band dark">
+  <div class="in facts">
+    <div><h3>The Battle Frontier</h3><p>43 different rooms, seven Frontier Brains, rental teams, daily challenges and Battle Points to spend.</p></div>
+    <div><h3>Gyms from Kanto to Paldea</h3><p>Trainer series with Gym Leaders, Elite Fours and Champions, plus Radical Red and Unbound, with badges to collect.</p></div>
+    <div><h3>Every battle gimmick</h3><p>Mega Evolution, Z-Moves, Terastallization and Dynamax.</p></div>
+    <div><h3>Trinkets and heirlooms</h3><p>Collect and wear them, then see every one and how to get it with <code>/glossary</code>.</p></div>
+    <div><h3>Over 1,000 quests</h3><p>54 chapters lead from your first Poké Ball to the Champion’s title. Press L in game.</p></div>
+    <div><h3>GTS and Wonder Trade</h3><p>Buy, sell and auction Pokémon and items, or swap a Pokémon for a surprise.</p></div>
+    <div><h3>Tournaments</h3><p>Join the next one, follow the bracket, or battle anyone with <code>/challenge</code>.</p></div>
+    <div><h3>Build and automate</h3><p>Create and Create: Aeronautics, Applied Energistics 2, Refined Storage and Sophisticated Backpacks.</p></div>
+    <div><h3>A home of your own</h3><p>Three free homes and up to 30 in all, land claims, and town houses you can buy.</p></div>
+  </div>
+</section>
 
-        <!-- faq -->
-        <section class="sec faq" id="faq" data-file="faq.yml">
-          <p class="path">src/faq.yml</p>
-          <h2 data-scramble>faq</h2>
-          <p class="intro">Quick answers. For anything else, ask in the Discord.</p>
-          <div>
-            <details><summary><span class="k">q:</span><span>Is the server free?</span></summary><div class="a"><span class="k">a:</span><p>Yes. Install the modpack, log in with your Minecraft: Java Edition account and join.</p></div></details>
-            <details><summary><span class="k">q:</span><span>Is it pay-to-win?</span></summary><div class="a"><span class="k">a:</span><p>No, and it never will be. Trinkets, heirlooms, ranks and cosmetics are all earned in game. Nothing that gives you an edge is for sale.</p></div></details>
-            <details><summary><span class="k">q:</span><span>When is the server open?</span></summary><div class="a"><span class="k">a:</span><p>24/7. It restarts every 12 hours, with warnings in chat and on Discord first.</p></div></details>
-            <details><summary><span class="k">q:</span><span>CurseForge asked which files to install. Which one?</span></summary><div class="a"><span class="k">a:</span><p><strong>All Files, every time.</strong> CurseForge Files Only skips files the pack needs, and it won’t work. If the Modrinth App warns you about files, press Install anyway.</p></div></details>
-            <details><summary><span class="k">q:</span><span>How do I update to 1.5.5?</span></summary><div class="a"><span class="k">a:</span><p>1.5.5 needs the new modpack. CurseForge doesn’t have it yet, so download it from <a href="#download">get the pack</a> and import it into your launcher. That makes a new profile. To keep your keybinds, copy <code>options.txt</code> from your old profile’s folder into the new one.</p></div></details>
-            <details><summary><span class="k">q:</span><span>Why isn’t 1.5.5 on CurseForge?</span></summary><div class="a"><span class="k">a:</span><p>It’s back soon. CurseForge is taking a long time to push our update. Until then, use the ZIP or MRPACK from <a href="#download">get the pack</a>.</p></div></details>
-            <details><summary><span class="k">q:</span><span>Which version do I need?</span></summary><div class="a"><span class="k">a:</span><p>Minecraft 1.21.1 on NeoForge, through the modpack. Install the pack rather than building your own mod list, so everything matches the server.</p></div></details>
-            <details><summary><span class="k">q:</span><span>How much memory should I give the game?</span></summary><div class="a"><span class="k">a:</span><p>8 GB is the sweet spot and 6 GB is the minimum. Going far past 8 GB rarely helps.</p></div></details>
-            <details><summary><span class="k">q:</span><span>How do I get trinkets?</span></summary><div class="a"><span class="k">a:</span><p>Most unlock by playing: catching, battling, exploring, fishing and more. The League Shop shows how close you are to each one. Upgrade materials drop from battles, raids, the Battle Frontier, quests and crates.</p></div></details>
-            <details><summary><span class="k">q:</span><span>How do I get to Aetheria?</span></summary><div class="a"><span class="k">a:</span><p>It stays sealed until you’ve earned your wings. Ask Librarian Paige in Port Azure’s Library about the letter waiting for you.</p></div></details>
-            <details><summary><span class="k">q:</span><span>How do I become a Gym Leader?</span></summary><div class="a"><span class="k">a:</span><p>Beat the Gym Trial in an empty gym to claim it, or challenge the current leader for theirs. Type <code>/gym</code> to see every gym and who leads it.</p></div></details>
-            <details><summary><span class="k">q:</span><span>Do trinkets work in PvP?</span></summary><div class="a"><span class="k">a:</span><p>Yes. To battle without them, turn on Trinkets Clause in the <code>/challenge</code> menu.</p></div></details>
-            <details><summary><span class="k">q:</span><span>Where did my Relics, Artifacts and Apotheosis gear go?</span></summary><div class="a"><span class="k">a:</span><p>Trinkets and heirlooms replaced them, and their items were swapped for upgrade materials. Utility Vest contents and Easy Villagers payouts went to your <code>/mailbox</code>. Leftover Poké Snacks can be sold with <code>/sell</code>.</p></div></details>
-            <details><summary><span class="k">q:</span><span>How do I get to the Battle Frontier?</span></summary><div class="a"><span class="k">a:</span><p>Ride the S.S. Seabreeze from Port Azure. You’ll need a Ticket to the Frontier first: open your quest book with L, go to the Jobs tab, and it tells you who to talk to.</p></div></details>
-            <details><summary><span class="k">q:</span><span>Why can’t my Pokémon level up past a certain point?</span></summary><div class="a"><span class="k">a:</span><p>There’s a level cap tied to your trainer progress. Beat more trainers in the trainer series to raise it. The starter chapter of the quest book explains how it works.</p></div></details>
-            <details><summary><span class="k">q:</span><span>Where did hostile mobs go?</span></summary><div class="a"><span class="k">a:</span><p>They don’t spawn, apart from Endermen for XP. Winning battles gives extra XP to make up for it.</p></div></details>
-            <details><summary><span class="k">q:</span><span>My keybinds changed.</span></summary><div class="a"><span class="k">a:</span><p>Type <code>/keys reset</code> to get the League’s defaults back. Fight or Flight’s Auto Battle key is now Alt+X.</p></div></details>
-            <details><summary><span class="k">q:</span><span>Can I add my own mods or shaders?</span></summary><div class="a"><span class="k">a:</span><p>The pack is built to match the server. If you want to add a client-side extra like shaders, ask in the Discord first.</p></div></details>
-            <details><summary><span class="k">q:</span><span>I found a bug, or my game crashes.</span></summary><div class="a"><span class="k">a:</span><p>Post it in the <a href="https://discord.gg/QgD4WfJ9t6" target="_blank" rel="noopener">Discord</a> with your crash report or latest.log. If it crashes on launch, check that you pressed All Files when installing and that the game has 8 GB of memory.</p></div></details>
-          </div>
-        </section>
+<section class="band" id="install">
+  <div class="in">
+    <h2>Install the pack</h2>
+    <p class="intro">Pick your launcher. You need Minecraft: Java Edition and about 8 GB of memory to give the game.</p>
+    <div class="pick" role="tablist" aria-label="Launcher">
+      <button class="btn" type="button" role="tab" id="t-cf" aria-controls="p-cf" aria-selected="true">CurseForge app</button>
+      <button class="btn" type="button" role="tab" id="t-mr" aria-controls="p-mr" aria-selected="false" tabindex="-1">Modrinth App</button>
+      <button class="btn" type="button" role="tab" id="t-pr" aria-controls="p-pr" aria-selected="false" tabindex="-1">Prism Launcher</button>
+    </div>
+    <div role="tabpanel" id="p-cf" aria-labelledby="t-cf"><ol class="steps">
+      <li><h3>Get the app</h3><p>Download the CurseForge app from <a href="https://www.curseforge.com/download/app" target="_blank" rel="noopener">curseforge.com/download/app</a>. The standalone version works fine.</p></li>
+      <li><h3>Download the pack</h3><div><p>Keep it zipped. The app opens the ZIP as it is.</p><a class="btn gold" data-file="zip" data-when="soon before live" href="https://github.com/joeyzz0/jcl-website/releases/latest"><svg class="dl" aria-hidden="true"><use href="#d"/></svg><span data-label="zip">Download the ZIP</span></a></div></li>
+      <li><h3>Import it</h3><p>In the app, open Minecraft, press Create Custom Profile, then Import, and pick the ZIP you downloaded.</p></li>
+      <li class="must"><h3>If it asks, press All Files</h3><p>CurseForge Files Only leaves out files the pack needs, and it won’t work.</p></li>
+      <li><h3>Give it more memory</h3><p>Go to Settings › Minecraft › Java Settings and set Allocated Memory to <b>8192 MB</b> (6144 MB at the very least).</p></li>
+      <li><h3>Play and join</h3><p>Press Play. In Multiplayer, the League is at the top of your server list. If it isn’t there, choose Add Server and enter <code>joeyscobblemonleague.com</code>.</p></li>
+    </ol></div>
+    <div role="tabpanel" id="p-mr" aria-labelledby="t-mr" hidden><ol class="steps">
+      <li><h3>Get the app</h3><p>Download the Modrinth App from <a href="https://modrinth.com/app" target="_blank" rel="noopener">modrinth.com/app</a> and sign in with your Microsoft account.</p></li>
+      <li><h3>Download the pack</h3><div><p>It’s one MRPACK file.</p><a class="btn gold" data-file="mrpack" data-when="soon before live" href="https://github.com/joeyzz0/jcl-website/releases/latest"><svg class="dl" aria-hidden="true"><use href="#d"/></svg><span data-label="mrpack">Download the MRPACK</span></a></div></li>
+      <li><h3>Import it</h3><p>In the app, press the + button, choose to import from a file, and pick the .mrpack you downloaded.</p></li>
+      <li class="must"><h3>If it warns you, press Install anyway</h3><p>Some files aren’t hosted on Modrinth. If you cancel, the pack is missing files and won’t work.</p></li>
+      <li><h3>Give it more memory</h3><p>Open the instance’s settings, go to Java and memory, and set memory to <b>8192 MB</b>.</p></li>
+      <li><h3>Play and join</h3><p>Press Play. In Multiplayer, the League is at the top of your server list. If it isn’t there, choose Add Server and enter <code>joeyscobblemonleague.com</code>.</p></li>
+    </ol></div>
+    <div role="tabpanel" id="p-pr" aria-labelledby="t-pr" hidden><ol class="steps">
+      <li><h3>Get Prism</h3><p>Download Prism Launcher from <a href="https://prismlauncher.org" target="_blank" rel="noopener">prismlauncher.org</a> and add your Microsoft account under Accounts.</p></li>
+      <li><h3>Download the pack</h3><div><p>It’s one MRPACK file.</p><a class="btn gold" data-file="mrpack" data-when="soon before live" href="https://github.com/joeyzz0/jcl-website/releases/latest"><svg class="dl" aria-hidden="true"><use href="#d"/></svg><span data-label="mrpack">Download the MRPACK</span></a></div></li>
+      <li><h3>Import it</h3><p>Choose Add Instance › Import, browse to the .mrpack you downloaded and press OK.</p></li>
+      <li><h3>Give it more memory</h3><p>Right-click the instance, choose Edit › Settings › Java, tick Memory and set the maximum to <b>8192 MiB</b>.</p></li>
+      <li><h3>Play and join</h3><p>Launch the instance. In Multiplayer, the League is at the top of your server list. If it isn’t there, choose Add Server and enter <code>joeyscobblemonleague.com</code>.</p></li>
+    </ol></div>
+    <p class="note">Stuck on a step? Post a screenshot in the <a href="https://discord.gg/QgD4WfJ9t6" target="_blank" rel="noopener">Discord</a> and someone will walk you through it.</p>
+  </div>
+</section>
 
-        <!-- changelog -->
-        <section class="sec" id="changelog" data-file="changelog.log">
-          <p class="path">src/changelog.log</p>
-          <h2 data-scramble>changelog</h2>
-          <p class="intro">Recent versions, newest first, with the full patch notes below.</p>
-          <ol class="gitlog">
-            <li><span class="g">*</span><span><span class="h">b3d07c5</span> <span class="r">(HEAD -&gt; main,</span> <span class="tg">tag: v1.5.5</span><span class="r">)</span> <span class="msg">trinkets, treasures &amp; conquest: 190 trinkets, 50 heirlooms, aetheria, 18 gym towns, player gyms, expeditions, league level 600, a new look</span></span></li>
-            <li><span class="g">*</span><span><span class="h">e7a91f0</span> <span class="r">(</span><span class="tg">tag: v1.5.0</span><span class="r">)</span> <span class="msg">frontiers &amp; fashion: port azure rebuilt, battle frontier, style crate, jcl quest book, badges, /challenge, pokérus, league calendar</span></span></li>
-            <li><span class="g">*</span><span><span class="h">c41e9a2</span> <span class="r">(</span><span class="tg">tag: v1.4.4</span><span class="r">)</span> <span class="msg">bug fixes and stability</span></span></li>
-            <li><span class="g">*</span><span><span class="h">9f03e7b</span> <span class="r">(</span><span class="tg">tag: v1.4.3</span><span class="r">)</span> <span class="msg">homes replace waystones (/home, /sethome), community warps</span></span></li>
-          </ol>
+<section class="band dark" id="faq">
+  <div class="in">
+    <h2>Questions</h2>
+    <div class="faq">
+      <details open><summary>What happens to my old progress?</summary><p class="a">2.0 is a full reset. The whole server starts over on December 26 at 3 PM EST, so everyone is on day one.</p></details>
+      <details><summary>How do I update to 2.0?</summary><p class="a" data-when="soon wait" hidden>2.0 needs a new modpack, and it isn’t up yet. It will replace the download at <a href="#download">the top of this page</a>.</p><p class="a"><span data-when="before live">2.0 needs the new modpack. Download it from <a href="#download">the top of this page</a> and import it into your launcher. </span><span data-when="soon wait" hidden>When it’s here, import it into your launcher. </span>That makes a new profile. To keep your keybinds, copy <code>options.txt</code> from your old profile’s folder into the new one.</p></details>
+      <details><summary>Is 2.0 on CurseForge or Modrinth?</summary><p class="a">CurseForge is coming soon: they’re still approving it. Until then, the pack comes from this page. The ZIP works in the CurseForge app, and the MRPACK works in the Modrinth App and Prism.</p></details>
+      <details><summary>Is the server free? Is it pay-to-win?</summary><p class="a">It’s free, and it will never be pay-to-win. Install the modpack, log in with your Minecraft: Java Edition account and join. Every rank, title and cosmetic can be earned in game.</p></details>
+      <details><summary>When is the server open?</summary><p class="a">24/7. It restarts every 12 hours, with warnings in chat and on Discord first.</p></details>
+      <details><summary>Which version do I need?</summary><p class="a">Minecraft 1.21.1 on NeoForge with Cobblemon 1.8.4, all through the modpack. Use the pack rather than building your own mod list, so everything matches the server.</p></details>
+      <details><summary>How much memory should I give the game?</summary><p class="a">8 GB is the sweet spot and 6 GB is the minimum. Going far past 8 GB rarely helps.</p></details>
+      <details><summary>Can I use my own team in the story regions?</summary><p class="a">Not at first. Inside a region you play with Pokémon you caught there. Once you’ve beaten its Champion, your own team can join.</p></details>
+      <details><summary>Do I have to fight in real time?</summary><p class="a">Only wild Pokémon outside the story regions fight in real time. Trainer battles stay turn-based.</p></details>
+      <details><summary>How do I become a Gym Leader?</summary><p class="a">Beat the Gym Trial in an empty gym to claim it, or challenge the current leader for theirs. <code>/gym</code> shows every gym and who leads it.</p></details>
+      <details><summary>How do I get to the Battle Frontier?</summary><p class="a">Earn your Ticket to the Frontier first. Open your quest book with L and go to the Jobs tab to see who to talk to.</p></details>
+      <details><summary>Why can’t my Pokémon level up past a certain point?</summary><p class="a">Your Level Cap rises as you beat trainers in a trainer series. Find a Trainer Association in any village to start one.</p></details>
+      <details><summary>Can I add my own mods or shaders?</summary><p class="a">The pack is built to match the server. If you want to add a client-side extra like shaders, ask in the Discord first.</p></details>
+      <details><summary>I found a bug, or my game crashes</summary><p class="a">Post it in the <a href="https://discord.gg/QgD4WfJ9t6" target="_blank" rel="noopener">Discord</a> with your crash report or latest.log. If it crashes on launch, check that you pressed All Files when installing and that the game has 8 GB of memory.</p></details>
+    </div>
+  </div>
+</section>
 
-          <div class="notes" id="notes">
-            <div class="notes-h"><h3>Update 1.5.5: Trinkets, Treasures, &amp; Conquest</h3><span>patch_notes/1.5.5.md</span></div>
+<section class="band" id="changelog">
+  <div class="in">
+    <h2>Every change in 2.0</h2>
+    <p class="intro">The full patch notes for Update 2.0: New Beginnings.</p>
+    <div class="log">
+<details><summary>Features<small>20 changes</small></summary>
+<h4>Story Regions</h4>
+<ul><li><strong>Kanto, Johto, Hoenn and Kalos</strong>: four full regions, told the way the games tell them. Wake up in your bedroom, say goodbye to Mom, pick your first partner and play all the way to the Hall of Fame. <code>/regions</code> takes you there</li>
+<li>Hundreds of story scenes: people walk up to you, talk, battle, trade and hand you what you need</li>
+<li>Gym Leaders, rivals, villains, the Elite Four and the Champion use their teams from the games</li>
+<li>Teams Rocket, Magma, Aqua and Flare have their whole storylines</li>
+<li>After the Champion there's more: the Sevii Islands, the Kanto half of Johto's story with Red at the top, the Delta Episode in Hoenn, and Looker's cases in Kalos</li>
+<li>Inside a region you play with Pokémon you caught in that region. Your own team waits for you, and can join once you've beaten the Champion</li>
+<li>Nearly 2,000 trainers, with a versus screen before gym leaders, rivals and villain bosses. Your rival's starter depends on yours</li>
+<li>Legendaries wait where you'd expect them, once your story is far enough</li>
+<li>More than 1,300 item balls to find along the roads and in the caves</li>
+<li>A regional Pokédex for each one, with rewards at 25, 50, 75 and 100% (<code>/regiondex</code>)</li>
+<li>Original music for the towns, roads, gyms, caves and more</li>
+<li>An arrow and a glowing path lead you to your next goal, and wall maps in most Pokémon Centers show where you are</li>
+</ul><h4>Real-Time Combat</h4>
+<ul><li>Fight wild Pokémon in real time, <strong>Legends: Z-A</strong> style, anywhere outside the story regions</li>
+<li><strong>Z</strong> locks on, <strong>1 to 4</strong> use your moves, and a double tap of <strong>Ctrl</strong> dodges</li>
+<li>Knock a wild Pokémon out and you have about 6 seconds to catch it</li>
+<li>Trainer battles stay turn-based</li>
+</ul><h4>Ultra Warp Ride</h4>
+<ul><li>Fly through a wormhole on Solgaleo or Lunala and land in one of twelve Ultra Worlds</li>
+<li>The farther you fly, the rarer the wormholes. Ultra Beasts and legendaries wait behind the best ones</li>
+<li>It opens at League Level 150, with a quest from the Ultra Recon Squad</li>
+<li><strong>Ultra Warp Tickets</strong> are a very rare find, good for one ride without the quest</li>
+</ul></details>
+<details><summary>Your League<small>16 changes</small></summary>
+<h4>Pokémon Workers</h4>
+<ul><li><strong>190 workers</strong> that each gather a material for you, even while you're away</li>
+<li>Craft them in <code>/workers</code>, level them up to 200 and fit them with upgrades. Your first one is free, along the League Path (<code>/path</code>)</li>
+</ul><h4>Skills</h4>
+<ul><li><strong>Nine skills</strong> from level 1 to 50: Mining, Woodcutting, Farming, Fishing, Combat, Exploring, Training, Catching and Hatching</li>
+<li>Perks along the way, like mining a whole vein or felling a whole tree at once (<code>/skills</code>)</li>
+</ul><h4>Guilds and Parties</h4>
+<ul><li>Start a <strong>guild</strong> with its own land, bank, home, banner and chat, and level it up to 50</li>
+<li><strong>Battle Towers</strong>: take one with your guild, hold it, and it pays you</li>
+<li><strong>Guild Wars</strong>: a three-day points war, or a Pokémon tournament with rules both guilds agree on. Both can have a wager</li>
+<li><strong>Parties</strong> of up to 6 trainers with their own chat. When one of you joins a raid, the rest come along</li>
+</ul><h4>The Exchange and Trading</h4>
+<ul><li><code>/exchange</code>: buy and sell ores, crops, berries and more at prices set by players</li>
+<li><code>/trade</code>: swap items, money and Pokémon with someone in person</li>
+<li><code>/prices</code>: what materials sell for now moves with how much the server sells</li>
+</ul><h4>Something New Every Day</h4>
+<ul><li><strong>Bounty Board</strong>: catch what it asks for and get paid. It hangs in the Explorers' Guild</li>
+<li><strong>Research Pass</strong>: free every month, and it ends with a different Legendary each time (<code>/research</code>)</li>
+<li>Daily login rewards, weekly server goals, a weekly catch card, playtime rewards and chat games</li>
+<li>Pokéstops in every town</li>
+<li>League Tokens to earn and spend (<code>/tokens</code>)</li>
+</ul></details>
+<details><summary>New Places<small>8 changes</small></summary>
+<h4>St. Oak's Workshop</h4>
+<ul><li>A snowy island in its own world, open all of December and January, and every League winter. Talk to Bramble, the elf by the sleigh in Port Azure</li>
+<li><strong>The Workshop Siege</strong>: 20 waves of frozen Pokémon after the gifts, with a giant boss every fifth wave</li>
+<li>Lost presents to find, an ice rink, and the <strong>Holiday Advent Calendar</strong> (<code>/advent</code>) with 25 doors, starting December 26</li>
+</ul><h4>Carnival Island</h4>
+<ul><li>Open in League summer, with five minigames, a Prize Shop and a yearly top list</li>
+</ul><h4>Safari Zone and Game Corner</h4>
+<ul><li><strong>Safari Zone</strong>: Ball, Bait, Rock or Run, in a park of its own. The gate is in Kanto</li>
+<li><strong>Game Corner</strong>: Tile Flip, Berry Match and Lucky Reels, in Johto</li>
+</ul><h4>Out at Sea</h4>
+<ul><li>Giant sea cliffs now ring the edge of the map, with gates to sail through</li>
+<li>Tiny islands with treasure float high above the sea</li>
+</ul></details>
+<details><summary>New Rewards<small>8 changes</small></summary>
+<h4>Aurum</h4>
+<ul><li>It's not a mystery anymore. A hooded trader takes it, and he never stays in one place for long</li>
+<li>What he sells changes every time he moves: enchantments past the normal limits, mob spawners, rare keys and more</li>
+</ul><h4>Crates</h4>
+<ul><li><strong>26 new crates</strong>: one for each of the 18 types, plus Breeder, Hiker, Fisherman, Frontier Brain and more. Most of their keys come from playing</li>
+<li>A new opening reel, and you can open ten at once</li>
+<li>Prizes you already have turn into <strong>Crate Shards</strong>, which buy the prize you want</li>
+<li>Style Tickets are gone. You now win the Pokémon itself, already wearing its look</li>
+</ul><h4>Jobs</h4>
+<ul><li>23 new jobs, including Lexi's Lost Family in Petalune</li>
+<li>32 more that you only find in Kanto, Johto, Hoenn or Kalos</li>
+</ul></details>
+<details><summary>Updates<small>16 changes</small></summary>
+<h4>Battles</h4>
+<ul><li><strong>Raid Dens</strong>: new boss intros, music and endings, shields you have to break, and one throw each to catch the boss. 7★ dens need a Raid Key. Tera raids only allow Tera, and Dynamax raids only Dynamax</li>
+<li><strong>Battle Frontier</strong>: a new lobby and Trophy Hall, a difficulty ladder, risk doors and rematches with the Brains</li>
+<li><strong>Catch combos</strong>: catch the same species in a row for better shiny odds and IVs</li>
+<li>Legendaries get an entrance of their own</li>
+</ul><h4>World and Economy</h4>
+<ul><li><strong>Port Azure</strong>: Champions' Square, a new Crate Pavilion and wider bridges</li>
+<li>Seasons now last one real day each, and all of December is winter</li>
+<li>You earn about twice as much, and Poké Balls and healing items cost 30% less</li>
+<li>Boosters for the whole server, or only for your guild</li>
+<li><strong>Team Building</strong> in <code>/shop</code>: max out IVs, change natures and Abilities, reset EVs and raise PP</li>
+</ul><h4>Menus and Screen</h4>
+<ul><li><code>/menu</code> puts every feature on one screen</li>
+<li><strong>Quick crafting</strong>: every crafting table lists what you can make right now. Click for one, shift-click for as many as you can</li>
+<li>A tracker for the job and mission you're on</li>
+<li>Open chat to drag any part of your screen where you want it, and lock it there</li>
+<li>Menu themes, including one for every phone skin you own</li>
+<li><code>/help</code> now has a Commands tab with every command and what it does</li>
+<li>A new title screen</li>
+</ul></details>
+<details><summary>Additions and Removals<small>4 changes</small></summary>
+<h4>Replaced</h4>
+<ul><li>Fight or Flight, by our own real-time combat</li>
+<li>FTB Ultimine, by the vein perks in Skills</li>
+<li>The Chain Radar, by catch combos, which everyone has</li>
+</ul><h4>Removed</h4>
+<ul><li>BattleCam and Cobble CAF Forms</li>
+</ul></details>
+<details><summary>Optimizations, Hotfixes, &amp; Misc<small>7 changes</small></summary>
+<h4>Performance</h4>
+<ul><li>Holiday skins only load when someone wears them, and oversized textures were shrunk, so the game uses less memory</li>
+<li><code>/rtp</code> no longer freezes the server while it looks for a spot</li>
+</ul><h4>Fixes</h4>
+<ul><li>Fixed raid bosses being invisible with shaders on</li>
+<li>Fixed the damage preview on moves for Dynamax, Z-Moves and raid bosses</li>
+<li>Fixed fridges and cabinets facing the wrong way, and trees growing into the Colosseum</li>
+<li>Extra protection against exploits and duplicated items</li>
+<li>Many smaller fixes and polish throughout</li>
+</ul></details>
+    </div>
+    <div class="old">
+      <h3>Older updates</h3>
+<details><summary>Update 1.5.5: Trinkets, Treasures, &amp; Conquest</summary><div class="log">
 
-            <details open>
+            <details>
               <summary>Features<small>42 changes</small></summary>
               <h4>Trinkets and Heirlooms</h4>
               <ul>
@@ -931,11 +683,8 @@ code{font-family:var(--mono);font-size:.92em;background:var(--bg-2);border:1px s
                 <li>Extra protection against battle errors and crashes</li>
                 <li>Many smaller fixes and polish throughout</li>
               </ul>
-            </details>
-          </div>
-
-          <div class="notes prev">
-            <div class="notes-h"><h3>Update 1.5.0: Frontiers &amp; Fashion</h3><span>previous update</span></div>
+            </details></div></details>
+<details><summary>Update 1.5.0: Frontiers &amp; Fashion</summary><div class="log">
 
             <details>
               <summary>Features<small>32 changes</small></summary>
@@ -1062,40 +811,16 @@ code{font-family:var(--mono);font-size:.92em;background:var(--bg-2);border:1px s
                 <li>New moderation tools for staff</li>
                 <li>Tons of smaller fixes and polish</li>
               </ul>
-            </details>
-          </div>
-        </section>
+            </details></div></details>
+    </div>
+  </div>
+</section>
 
-        <!-- links -->
-        <section class="sec" id="links" data-file="links.cfg">
-          <p class="path">src/links.cfg</p>
-          <h2 data-scramble>links</h2>
-          <p class="intro">Where to find the league.</p>
-<pre class="codeblock" tabindex="0"><code><span class="t-c">[community]</span>
-<span class="t-k">discord</span>    = <span class="t-s">"<a href="https://discord.gg/QgD4WfJ9t6" target="_blank" rel="noopener">discord.gg/QgD4WfJ9t6</a>"</span>
-<span class="t-k">twitch</span>     = <span class="t-s">"<a href="https://twitch.tv/joeyzz0" target="_blank" rel="noopener">twitch.tv/joeyzz0</a>"</span>
-<span class="t-k">tiktok</span>     = <span class="t-s">"<a href="https://www.tiktok.com/@joeyzz0" target="_blank" rel="noopener">tiktok.com/@joeyzz0</a>"</span>
-<span class="t-k">instagram</span>  = <span class="t-s">"<a href="https://instagram.com/joeyzz0" target="_blank" rel="noopener">instagram.com/joeyzz0</a>"</span>
-
-<span class="t-c">[modpack]</span>
-<span class="t-k">curseforge</span> = <span class="t-s">"back soon"</span>
-<span class="t-k">zip</span>        = <span class="t-s">"<a href="https://github.com/joeyzz0/jcl-website/releases/download/v1.5.5/Joeys-Cobblemon-League-1.5.5.zip">1.5.5 for the curseforge app</a>"</span>
-<span class="t-k">mrpack</span>     = <span class="t-s">"<a href="https://github.com/joeyzz0/jcl-website/releases/download/v1.5.5/Joeys-Cobblemon-League-1.5.5.mrpack">1.5.5 for modrinth and prism</a>"</span>
-<span class="t-c"># curseforge: press</span> <span class="t-w">ALL FILES</span><span class="t-c">. modrinth: press</span> <span class="t-w">INSTALL ANYWAY</span><span class="t-c">.</span>
-
-<span class="t-c">[server]</span>
-<span class="t-k">ip</span>         = <span class="t-s">"joeyscobblemonleague.com"</span>
-<span class="t-k">open</span>       = <span class="t-s">"24/7"</span></code></pre>
-        </section>
-
-        <!-- legal -->
-        <section class="sec legal" id="legal" data-file="legal.md">
-          <p class="path">src/legal.md</p>
-          <h2 data-scramble>legal</h2>
-          <p class="intro">Privacy, the ground rules, and who owns what.</p>
-
-          <h3>Privacy: this website</h3>
-          <p>No accounts, no forms, no cookies, no analytics, no ads. The site remembers one thing in your browser for the current tab only: that you’ve already seen the intro. The fonts load from Google Fonts, so Google sees your IP address when the page opens (<a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Google’s privacy policy</a>). Pack downloads come from GitHub. Links to Discord, CurseForge, Twitch, TikTok and Instagram go to sites with their own privacy policies.</p>
+<section class="band dark legal" id="legal">
+  <div class="in">
+    <h2>Legal and credits</h2>
+<h3>Privacy: this website</h3>
+          <p>No accounts, no forms, no cookies, no analytics, no ads. The site stores nothing in your browser. The fonts load from Google Fonts, so Google sees your IP address when the page opens (<a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Google’s privacy policy</a>). Pack downloads come from GitHub. Links to Discord, CurseForge, Twitch, TikTok and Instagram go to sites with their own privacy policies.</p>
 
           <h3>Privacy: the server</h3>
           <p>When you play, the server records your Minecraft username and account ID, your IP address (to enforce bans and protect the server), your chat messages, your game progress (Pokémon, items, money, levels) and server logs. It’s used only to run and moderate the server and fix problems. Logs are cleared regularly; game progress is kept while the server runs. To have your data deleted, ask staff on Discord.</p>
@@ -1112,906 +837,87 @@ code{font-family:var(--mono);font-size:.92em;background:var(--bg-2);border:1px s
           <h3>Trademarks</h3>
           <p>NOT AN OFFICIAL MINECRAFT PRODUCT. NOT APPROVED BY OR ASSOCIATED WITH MOJANG OR MICROSOFT.</p>
           <p>Pokémon and Pokémon character names are trademarks of Nintendo, Creatures Inc. and GAME FREAK inc. Joey’s Cobblemon League is a fan server, not affiliated with Nintendo, Game Freak, Creatures or The Pokémon Company. Cobblemon is a fan-made mod by the Cobblemon team.</p>
-        </section>
-
-        <footer class="eof">
-          <p class="big">never pay-to-win. ever.</p>
-          <p>Press <kbd>`</kbd> to open the terminal.</p>
-          <p>Joey’s Cobblemon League is a fan server, not affiliated with Nintendo, Game Freak or The Pokémon Company. NOT AN OFFICIAL MINECRAFT PRODUCT. NOT APPROVED BY OR ASSOCIATED WITH MOJANG OR MICROSOFT.</p>
-          <p><a href="#legal">privacy, terms &amp; trademarks</a></p>
-          <p>// eof</p>
-        </footer>
-
-      </div>
-    </div>
-  </main>
-</div>
-
-<footer class="statusbar">
-  <div class="grp">
-    <span>⎇ main</span>
-    <span>v1.5.5</span>
-    <span class="hide-sm"><span class="sb-dot"></span>open 24/7</span>
+        
+    <h3>Credits</h3>
+<ul><li>jond: the Kanto, Johto, Hoenn and Kalos maps, used and changed with their permission.</li>
+<li>creepy2211 (Planet Minecraft): the Ultra Recon Squad rider skin.</li>
+<li>Cobblemon team: Cobblemon.</li>
+<li>Mega Showdown team: the ride-form skins are recolors of their Solgaleo and Lunala textures (non-commercial).</li>
+<li>JaselUmena, "Rocket Mons": Celesteela model (CC BY-NC-ND 4.0, unchanged).</li>
+<li>Planeta Cobblemon, "Planeta Cobblemon Pokémon Pack": the models for Iron Boulder and Celesteela (CC BY-ND 4.0, files unchanged).</li>
+<li>Resource packs: Xaero's Cobblemon icons by Accieo, Beezy's Pokopia Forms, Styles Upon Styles, Cobblemon More Cosmetics, and Rayquaza Animation Fix by pedrero.</li>
+<li>Trainer textures: RCT Trainers+, More Radical Trainers, and the authors of the trainer skins.</li>
+<li>Mods built on: Mega Showdown by Yajatkaul, ATM x MSD, Cosmetic Forms, and every mod author in this pack.</li></ul>
   </div>
-  <div class="grp">
-    <button type="button" id="sbTerm">` terminal</button>
-    <span class="hide-sm">NeoForge 1.21.1</span>
+</section>
+</main>
+
+<footer>
+  <div class="in">
+    <p class="big">See you on the server, trainer.</p>
+    <nav aria-label="Links">
+      <a href="https://discord.gg/QgD4WfJ9t6" target="_blank" rel="noopener">Discord</a><a href="https://twitch.tv/joeyzz0" target="_blank" rel="noopener">Twitch</a><a href="https://www.tiktok.com/@joeyzz0" target="_blank" rel="noopener">TikTok</a><a href="https://instagram.com/joeyzz0" target="_blank" rel="noopener">Instagram</a><a href="#new">New in 2.0</a><a href="#install">Install</a><a href="#faq">FAQ</a><a href="#legal">Privacy, terms and credits</a>
+    </nav>
+    <p>Joey’s Cobblemon League is a fan server, not affiliated with Nintendo, Game Freak or The Pokémon Company. NOT AN OFFICIAL MINECRAFT PRODUCT. NOT APPROVED BY OR ASSOCIATED WITH MOJANG OR MICROSOFT.</p>
   </div>
 </footer>
 
-<section class="term" id="term" aria-label="Terminal">
-  <div class="term-head"><b>terminal</b><button class="term-x" type="button" id="termX" aria-label="Close terminal">×</button></div>
-  <div class="term-out" id="termOut" aria-live="polite"></div>
-  <div class="term-row"><span class="ps">trainer@jcl:~$</span><input id="termIn" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Terminal command"></div>
-</section>
-
+<div class="bar"><a class="btn gold" href="#download"><svg class="dl" aria-hidden="true"><use href="#d"/></svg>Download</a><button class="btn" type="button" data-copy>Copy IP</button></div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <script>
-(function(){
-"use strict";
-const RM = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-const IP = "joeyscobblemonleague.com";
-const ZIP = "https://github.com/joeyzz0/jcl-website/releases/download/v1.5.5/Joeys-Cobblemon-League-1.5.5.zip";
-const MRPACK = "https://github.com/joeyzz0/jcl-website/releases/download/v1.5.5/Joeys-Cobblemon-League-1.5.5.mrpack";
-const $ = (s, r=document) => r.querySelector(s);
-const $$ = (s, r=document) => Array.from(r.querySelectorAll(s));
+{
+  // The pack every download button serves. For a new release, change these three values.
+  const PACK = {version: "1.5.5", zip: 123, mrpack: 141}; // sizes in MB
+  const OPENS = Date.UTC(2026, 11, 26, 20); // December 26, 3 PM EST
 
-/* ---------- pixel icons ---------- */
-const ICONS = {
-  badge:["............","....yyyy....","...yyyyyy...","..yyywwyyy..","..yywwwwyy..","..yyywwyyy..","...yyyyyy...","....yyyy....","....p..p....","...pp..pp...","...p....p...","............"],
-  sword:["..........ww",".........www","........www.",".......www..","..y...www...","...y.www....","....yww.....","....yy......","...pyyy.....","..pp..y.....",".pp.........","............"],
-  gem:["............","............","....yyyy....","...ywwyyy...","..yyyyyyyy..","...pppppp...","....pppp....",".....pp.....","............","............","............","............"],
-  star:["............",".....yy.....",".....yy.....","....yyyy....","yyyyyyyyyyyy",".yyyyyyyyyy.","..yyyyyyyy..","...yyyyyy...","...yyyyyy...","..yyy..yyy..",".yy......yy.","............"],
-  book:["............","..pppppppp..","..pyyyyyyp..","..pppppppp..","..pwwwwwwp..","..pwddddwp..","..pwwwwwwp..","..pwddddwp..","..pwwwwwwp..","..pppppppp..","...y........","...y........"],
-  house:["............",".....pp.....","....pppp....","...pppppp...","..pppppppp..",".pppppppppp.","..wwwwwwww..","..wyywwppw..","..wyywwppw..","..wwwwwppw..","..wwwwwppw..","............"],
-  gear:["............",".....yy.....","..y.pppp.y..","...pppppp...","..ppp..ppp..",".ypp....ppy.",".ypp....ppy.","..ppp..ppp..","...pppppp...","..y.pppp.y..",".....yy.....","............"],
-  shield:["............",".pppppppppp.",".pddddddddp.",".pddddddydp.",".pdddddyddp.",".pdyddydddp.",".pddyyddddp.","..pddddddp..","...pddddp...","....pddp....",".....pp.....","............"],
-  tower:[".....yy.....","....pppp....","....pwwp....","....pppp....","...pppppp...","...pwppwp...","...pppppp...","..pppppppp..","..pwppppwp..","..pppppppp..",".pppppppppp.",".pppyyyyppp."],
-  lighthouse:[".....yy.....","....pppp....","....pyyp....","...pppppp...","....wwww....","....pppp....","....wwww....","...pppppp...","...wwwwww...","...pppppp...","..pppppppp..",".p.p.p.p.p.p"],
-  crate:["............",".pppppppppp.",".pwwwwwwwwp.",".pwwwwwwwwp.",".ppppyyyppp.",".pwwwydywwp.",".pwwwyyywwp.",".pwwwwwwwwp.",".pwwwwwwwwp.",".pppppppppp.","............","............"],
-  shirt:["............","..pp....pp..",".pppp..pppp.","pppppyyppppp","pp.pppppp.pp","...pppppp...","...ppyypp...","...pppppp...","...pppppp...","...pppppp...","............","............"],
-  swap:["............","......y.....","......yy....",".yyyyyyyy...","......yy....","......y.....",".....p......","....pp......","...pppppppp.","....pp......",".....p......","............"],
-  lock:["............","....pppp....","...p....p...","...p....p...","...p....p...","..yyyyyyyy..","..yyyyyyyy..","..yyyddyyy..","..yyyddyyy..","..yyyyyyyy..","..yyyyyyyy..","............"],
-  down:[".....yy.....",".....yy.....",".....yy.....",".....yy.....","..yyyyyyyy..","...yyyyyy...","....yyyy....",".....yy.....","............","............",".pppppppppp.",".pppppppppp."],
-  term:["............",".pppppppppp.",".pddddddddp.",".pdyddddddp.",".pddydddddp.",".pdyddddddp.",".pddddyyydp.",".pddddddddp.",".pppppppppp.","....pppp....","..pppppppp..","............"],
-  virus:["............",".y...yy...y.","..y..pp..y..","...pppppp...","..ppwppppp..","yyppppppppyy","yyppppppwpyy","..pppppppp..","...pppppp...","..y..pp..y..",".y...yy...y.","............"],
-  calendar:["...y....y...",".ppyppppypp.",".pppppppppp.",".pwwwwwwwwp.",".pwdwdwdwdp.",".pwwwwwwwwp.",".pwdwdwywdp.",".pwwwwwwwwp.",".pwdwdwdwwp.",".pwwwwwwwwp.",".pppppppppp.","............"],
-  case:["............","............","....pppp....","....p..p....",".pppppppppp.",".pwwwwwwwwp.",".pwwwyywwwp.",".ppppyypppp.",".pwwwwwwwwp.",".pwwwwwwwwp.",".pppppppppp.","............"],
-  ring:["............",".....pp.....","....pwwp....",".....pp.....","....yyyy....","...y....y...","..y......y..","..y......y..","..y......y..","...y....y...","....yyyy....","............"],
-  staff:["........pp..",".......pwwp.",".......pwwp.","........pp..",".......y....","......y.....",".....y......","....y.......","...y........","..y.........",".y..........","............"],
-  isle:["............",".....yy.....",".....pp.....","....pppp....","...pwpwpp...",".wwwwwwwwww.","..pppppppp..","...pppppp...","....pppp....",".....pp.....","...y....y...","............"],
-  levelup:["............",".....yy.....","....yyyy....","...yyyyyy...","..yyyyyyyy..",".....yy.....",".....yy.....",".....yy.....","............",".pppppppppp.",".pppppppppp.","............"],
-  compass:["............","....pppp....","..pp....pp..",".p....y...p.",".p...yy...p.","p....yy....p","p....ww....p",".p...ww...p.",".p...w....p.","..pp....pp..","....pppp....","............"],
-  chat:["............","............",".pppppppppp.",".pppppppppp.",".pyypyypyyp.",".pyypyypyyp.",".pppppppppp.",".pppppppppp.","..ppp.......","..pp........","..p.........","............"]
-};
-function pxSVG(name){
-  const rows = ICONS[name]; if(!rows) return "";
-  let r = "";
-  rows.forEach((row, y) => {
-    let x = 0;
-    while (x < row.length){
-      const c = row[x]; let w = 1;
-      while (x + w < row.length && row[x + w] === c) w++;
-      if (c !== ".") r += `<rect x="${x}" y="${y}" width="${w}" height="1" class="c-${c}"/>`;
-      x += w;
-    }
-  });
-  return `<svg viewBox="0 0 12 12" shape-rendering="crispEdges" aria-hidden="true">${r}</svg>`;
-}
-$$("[data-icon]").forEach(el => { el.innerHTML = pxSVG(el.dataset.icon); });
+  const $$ = s => document.querySelectorAll(s), $ = s => document.querySelector(s);
+  const is2 = !PACK.version.startsWith("1.");
+  for (const a of $$("[data-file]")) a.href = `https://github.com/joeyzz0/jcl-website/releases/download/v${PACK.version}/Joeys-Cobblemon-League-${PACK.version}.${a.dataset.file}`;
+  for (const e of $$("[data-size]")) e.textContent = `Version ${PACK.version}, ${PACK[e.dataset.size]} MB ${e.dataset.size.toUpperCase()}`;
+  for (const e of $$("[data-label]")) e.textContent = `Download the ${PACK.version} ${e.dataset.label.toUpperCase()}`;
 
-/* ---------- toast + copy ---------- */
-const toast = $("#toast"); let toastT;
-function showToast(msg){
-  toast.textContent = msg; toast.classList.add("show");
-  clearTimeout(toastT); toastT = setTimeout(() => toast.classList.remove("show"), 1900);
-}
-async function copyText(t){
-  try { await navigator.clipboard.writeText(t); return true; }
-  catch(e){
-    try {
-      const ta = document.createElement("textarea");
-      ta.value = t; ta.setAttribute("readonly", ""); ta.style.position = "fixed"; ta.style.opacity = "0";
-      document.body.appendChild(ta); ta.select();
-      const ok = document.execCommand("copy"); ta.remove(); return ok;
-    } catch(e2){ return false; }
-  }
-}
-async function copyIP(){
-  const ok = await copyText(IP);
-  showToast(ok ? "Copied " + IP : "Copy blocked. The IP is " + IP);
-  return ok;
-}
-$$("[data-copy]").forEach(b => b.addEventListener("click", copyIP));
-
-/* ---------- scramble ---------- */
-const GLYPHS = "!<>-_/[]{}=+*^?#%&$01";
-function scramble(el, text, dur){
-  dur = dur || 700;
-  if (!el.hasAttribute("aria-label")) el.setAttribute("aria-label", text);
-  if (RM){ el.textContent = text; return; }
-  const len = text.length, start = performance.now();
-  const reveal = Array.from({length:len}, (_, i) => (i / len) * dur * 0.7 + Math.random() * dur * 0.3);
-  function frame(now){
-    const t = now - start; let out = "";
-    for (let i = 0; i < len; i++){
-      const ch = text[i];
-      out += (ch === " " || t >= reveal[i]) ? ch : GLYPHS[(Math.random() * GLYPHS.length) | 0];
-    }
-    el.textContent = out;
-    if (t < dur) requestAnimationFrame(frame); else el.textContent = text;
-  }
-  requestAnimationFrame(frame);
-}
-const scrambleIO = new IntersectionObserver(entries => {
-  entries.forEach(en => {
-    if (en.isIntersecting){
-      const el = en.target; scrambleIO.unobserve(el);
-      scramble(el, el.dataset.final, el.hasAttribute("data-decode") ? 1100 : 650);
-    }
-  });
-}, {rootMargin: "0px 0px -12% 0px"});
-$$("[data-scramble], [data-decode]").forEach(el => {
-  el.dataset.final = el.textContent;
-  if (el.hasAttribute("data-scramble")) el.setAttribute("aria-label", el.textContent);
-  scrambleIO.observe(el);
-});
-
-/* ---------- hero intro ---------- */
-function typeLede(){
-  const el = $("#typed");
-  const text = "a free-to-play cobblemon server, open 24/7. no pay-to-win, ever.";
-  if (RM){ el.textContent = text; return; }
-  let i = 0;
-  (function tick(){
-    el.textContent = text.slice(0, ++i);
-    if (i < text.length) setTimeout(tick, 24 + Math.random() * 28);
-  })();
-}
-function startHero(){
-  const h = $("#title");
-  scramble(h, h.textContent, 900);
-  setTimeout(typeLede, 350);
-}
-
-/* ---------- boot ---------- */
-const boot = $("#boot");
-let booted = false;
-try { booted = sessionStorage.getItem("jcl-booted-155") === "1"; } catch(e){}
-function finishBoot(){
-  if (boot.classList.contains("done")) return;
-  boot.classList.add("done");
-  try { sessionStorage.setItem("jcl-booted-155", "1"); } catch(e){}
-  setTimeout(() => { boot.style.display = "none"; }, 500);
-  startHero();
-}
-if (booted || RM){
-  boot.style.display = "none";
-  startHero();
-} else {
-  const dots = (s) => ("> " + s + " ").padEnd(46, ".") + " ";
-  const lines = [
-    ["dim", "jcl-os 1.5.5: trinkets, treasures & conquest"],
-    ["", dots("resolving joeyscobblemonleague.com"), "ok"],
-    ["", dots("loading 190 trinkets"), "ok"],
-    ["", dots("raising aetheria"), "ok"],
-    ["", dots("charting 18 gym towns"), "ok"],
-    ["", dots("scanning for pay-to-win"), "none found"],
-    ["", dots("decrypting /classified"), "partial"],
-    ["big", "access granted."],
-    ["dim", "welcome back, trainer."]
-  ];
-  const box = $("#bootIn");
-  let i = 0;
-  function next(){
-    if (boot.classList.contains("done")) return;
-    if (i >= lines.length){ setTimeout(finishBoot, 520); return; }
-    const [cls, txt, ok] = lines[i++];
-    const d = document.createElement("div");
-    if (cls) d.className = cls;
-    d.textContent = txt;
-    if (ok){ const s = document.createElement("span"); s.className = "ok"; s.textContent = ok; d.appendChild(s); }
-    box.appendChild(d);
-    setTimeout(next, cls === "big" ? 260 : 190);
-  }
-  const skip = document.createElement("div");
-  skip.className = "boot-skip"; skip.textContent = "press any key to skip";
-  setTimeout(() => { box.after(skip); }, 300);
-  setTimeout(next, 250);
-  ["keydown", "pointerdown"].forEach(ev => window.addEventListener(ev, function once(){ finishBoot(); window.removeEventListener(ev, once); }));
-}
-
-/* ---------- gutter + cursor line ---------- */
-const editor = $("#editor"), gutter = $("#gutter"), cl = $("#cursorline");
-let gN = 0;
-function fillGutter(){
-  const n = Math.ceil(editor.offsetHeight / 24);
-  if (n === gN) return; gN = n;
-  let s = ""; for (let i = 1; i <= n; i++) s += i + "\n";
-  gutter.textContent = s;
-}
-fillGutter();
-if ("ResizeObserver" in window) new ResizeObserver(fillGutter).observe(editor);
-else window.addEventListener("resize", fillGutter);
-editor.addEventListener("pointermove", e => {
-  if (e.pointerType !== "mouse") return;
-  const y = e.clientY - editor.getBoundingClientRect().top;
-  cl.style.transform = `translateY(${Math.floor(y / 24) * 24}px)`;
-});
-
-/* ---------- active file tracking ---------- */
-const navLinks = $$("[data-t]");
-const tabsEl = $("#tabs");
-const crumb = $("#crumb");
-function setActive(id){
-  const sec = document.getElementById(id); if (!sec) return;
-  crumb.textContent = sec.dataset.file;
-  navLinks.forEach(a => {
-    const on = a.dataset.t === id;
-    a.classList.toggle("on", on);
-    if (on) a.setAttribute("aria-current", "true"); else a.removeAttribute("aria-current");
-    if (on && a.parentElement === tabsEl){
-      const target = a.offsetLeft - 40;
-      if (target < tabsEl.scrollLeft || a.offsetLeft + a.offsetWidth > tabsEl.scrollLeft + tabsEl.clientWidth) tabsEl.scrollTo({left: target, behavior: RM ? "auto" : "smooth"});
-    }
-  });
-}
-const secIO = new IntersectionObserver(entries => {
-  entries.forEach(en => { if (en.isIntersecting) setActive(en.target.id); });
-}, {rootMargin: "-40% 0px -55% 0px"});
-$$(".sec").forEach(s => secIO.observe(s));
-setActive("readme");
-
-/* ---------- classified ---------- */
-$$(".dossier").forEach(d => {
-  if (d.classList.contains("locked")){
-    const hint = $(".d-hint", d);
-    d.addEventListener("click", () => {
-      d.classList.remove("denied"); void d.offsetWidth; d.classList.add("denied");
-      hint.textContent = "access denied. clearance too low.";
-      setTimeout(() => { d.classList.remove("denied"); hint.textContent = "encrypted"; }, 2200);
-    });
-    return;
-  }
-  const red = $(".red", d), hint = $(".d-hint", d), text = red.textContent;
-  d.addEventListener("click", () => {
-    if (d.classList.contains("open")) return;
-    d.classList.add("open"); d.setAttribute("aria-expanded", "true");
-    hint.textContent = "declassified";
-    scramble(red, text, 900);
-  });
-});
-
-/* ---------- install tabs ---------- */
-const itabs = $$(".itabs [role=tab]");
-function selectTab(t){
-  itabs.forEach(b => {
-    const on = b === t;
-    b.setAttribute("aria-selected", on ? "true" : "false");
-    b.tabIndex = on ? 0 : -1;
-    document.getElementById(b.getAttribute("aria-controls")).hidden = !on;
-  });
-}
-itabs.forEach((b, i) => {
-  b.addEventListener("click", () => selectTab(b));
-  b.addEventListener("keydown", e => {
-    let j = null;
-    if (e.key === "ArrowRight") j = (i + 1) % itabs.length;
-    if (e.key === "ArrowLeft") j = (i - 1 + itabs.length) % itabs.length;
-    if (j !== null){ e.preventDefault(); selectTab(itabs[j]); itabs[j].focus(); }
-  });
-});
-
-/* ---------- terminal ---------- */
-const term = $("#term"), out = $("#termOut"), input = $("#termIn"), termBtn = $("#termBtn");
-const hist = []; let hi = 0; let greeted = false;
-function line(text, cls){ const d = document.createElement("div"); if (cls) d.className = cls; d.textContent = text; out.appendChild(d); }
-function lineHTML(html){ const d = document.createElement("div"); d.innerHTML = html; out.appendChild(d); }
-function scrollOut(){ out.scrollTop = out.scrollHeight; }
-function openTerm(){
-  term.classList.add("open"); termBtn.setAttribute("aria-expanded", "true");
-  if (!greeted){ greeted = true; line("jcl shell 1.5.5. type help to see what you can do.", "dim"); }
-  setTimeout(() => input.focus({preventScroll:true}), 60);
-}
-function closeTerm(){ term.classList.remove("open"); termBtn.setAttribute("aria-expanded", "false"); }
-function toggleTerm(){ term.classList.contains("open") ? closeTerm() : openTerm(); }
-termBtn.addEventListener("click", toggleTerm);
-$("#sbTerm").addEventListener("click", toggleTerm);
-$("#termX").addEventListener("click", closeTerm);
-
-const FILES = {readme:"README.md", update:"v1.5.5.md", manifest:"manifest.json", features:"features/", classified:"classified/", download:"download.sh", install:"install.md", faq:"faq.yml", changelog:"changelog.log", links:"links.cfg", legal:"legal.md"};
-const ALIASES = {"1.5.5":"update", "v1.5.5":"update", "trinkets":"update", "aetheria":"update", "update":"update", "1.5.0":"changelog", "patchnotes":"changelog", "notes":"changelog"};
-function goTo(id){
-  const el = document.getElementById(id); if (!el) return false;
-  closeTerm(); el.scrollIntoView({behavior: RM ? "auto" : "smooth", block:"start"}); return true;
-}
-function findFile(arg){
-  if (!arg) return null;
-  const a = arg.toLowerCase().replace(/^\.?\/?(src\/)?/, "").replace(/\/$/, "");
-  if (ALIASES[a]) return ALIASES[a];
-  return Object.keys(FILES).find(k => k === a || FILES[k].toLowerCase().replace(/\/$/, "") === a) || null;
-}
-const L = (href, text) => `<a href="${href}" target="_blank" rel="noopener">${text}</a>`;
-const esc = s => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
-const CMDS = {
-  help(){
-    [["ip","copy the server address"],["status","is the server open"],["version","what’s live right now"],["ls","list the site’s files"],["cd <file>","jump to a file"],["download","where to get the pack"],["aetheria","how to reach the academy"],["gym","become a gym leader"],["frontier","how to reach the frontier"],["patchnotes","read the 1.5.5 notes"],["discord","join the community"],["twitch","watch the streams"],["tiktok","stream clips"],["instagram","clips and posts"],["whoami","who are you"],["clear","clear the screen"],["exit","close the terminal"]]
-      .forEach(([c, d]) => lineHTML(`<span class="acc">${esc(c.padEnd(12, " "))}</span><span class="dim">${d}</span>`));
-  },
-  async ip(){ const ok = await copyIP(); line(IP + (ok ? "  (copied)" : ""), "acc"); scrollOut(); },
-  connect(){ return CMDS.ip(); },
-  status(){ line("open 24/7.", "acc"); line("restarts every 12 hours, with warnings in chat and on discord first.", "dim"); },
-  version(){ line("live: 1.5.5, trinkets, treasures & conquest", "acc"); line("loader: neoforge, minecraft 1.21.1", "dim"); },
-  ls(){ line(Object.values(FILES).join("   ")); },
-  cd(arg){
-    if (!arg){ line("usage: cd <file>   e.g. cd faq", "dim"); return; }
-    if (/\.enc$/i.test(arg)){ line("permission denied", "acc"); return; }
-    const k = findFile(arg);
-    if (!k){ line(`cd: no such file: ${arg}`, "dim"); return; }
-    goTo(k);
-  },
-  open(arg){ return CMDS.cd(arg); },
-  cat(arg){
-    if (arg && /\.enc$/i.test(arg)){ line(`cat: ${arg}: permission denied`, "acc"); return; }
-    return CMDS.cd(arg);
-  },
-  download(){
-    line("curseforge  back soon. they're taking a long time to push our update", "dim");
-    lineHTML(`zip         ${L(ZIP, "1.5.5 for the curseforge app")}`);
-    line("            if it asks, press ALL FILES or the pack won't work", "acc");
-    lineHTML(`mrpack      ${L(MRPACK, "1.5.5 for modrinth and prism")}`);
-    line("            if it warns you, press INSTALL ANYWAY", "acc");
-  },
-  aetheria(){ line("sealed until you've earned your wings."); line("ask librarian paige in port azure's library about the letter waiting for you.", "acc"); },
-  gym(){ line("beat the gym trial to claim an empty gym, or challenge the leader for theirs."); line("/gym in game shows every gym and who leads it.", "acc"); },
-  frontier(){ line("earn your ticket to the frontier (jobs tab in the quest book, press L),"); line("then ride the s.s. seabreeze from port azure.", "acc"); },
-  patchnotes(){ goTo("notes"); },
-  discord(){ lineHTML(L("https://discord.gg/QgD4WfJ9t6","discord.gg/QgD4WfJ9t6")); },
-  twitch(){ lineHTML(L("https://twitch.tv/joeyzz0","twitch.tv/joeyzz0")); },
-  tiktok(){ lineHTML(L("https://www.tiktok.com/@joeyzz0","tiktok.com/@joeyzz0")); },
-  instagram(){ lineHTML(L("https://instagram.com/joeyzz0","instagram.com/joeyzz0")); },
-  whoami(){ line("trainer. open your badge box with shift+b."); },
-  sudo(){ line("nice try. there’s no shortcut here, not even for money.", "acc"); },
-  p2w(){ line("false. it will always be false.", "acc"); },
-  clear(){ out.innerHTML = ""; },
-  exit(){ closeTerm(); }
-};
-CMDS["hours"] = CMDS.status; CMDS["pay2win"] = CMDS.p2w; CMDS["pay-to-win"] = CMDS.p2w; CMDS["notes"] = CMDS.patchnotes;
-async function run(raw){
-  const cmdline = raw.trim();
-  const echo = document.createElement("div");
-  const ps = document.createElement("span"); ps.className = "pur"; ps.textContent = "trainer@jcl:~$ ";
-  echo.appendChild(ps); echo.appendChild(document.createTextNode(cmdline));
-  out.appendChild(echo);
-  if (!cmdline){ scrollOut(); return; }
-  hist.push(cmdline); hi = hist.length;
-  const [c, ...rest] = cmdline.split(/\s+/);
-  const fn = CMDS[c.toLowerCase()];
-  if (fn) await fn(rest.join(" "));
-  else line(`command not found: ${c}. type help`, "dim");
-  scrollOut();
-}
-input.addEventListener("keydown", e => {
-  if (e.key === "Enter"){ const v = input.value; input.value = ""; run(v); }
-  else if (e.key === "ArrowUp"){ if (hi > 0){ hi--; input.value = hist[hi]; e.preventDefault(); } }
-  else if (e.key === "ArrowDown"){ if (hi < hist.length - 1){ hi++; input.value = hist[hi]; } else { hi = hist.length; input.value = ""; } e.preventDefault(); }
-  else if (e.key === "Escape"){ closeTerm(); termBtn.focus(); }
-  else if (e.key === "`"){ e.preventDefault(); closeTerm(); termBtn.focus(); }
-});
-document.addEventListener("keydown", e => {
-  if (!boot.classList.contains("done") && boot.style.display !== "none") return;
-  const tag = (e.target.tagName || "").toLowerCase();
-  if (e.target === input) return;
-  if (tag === "input" || tag === "textarea" || e.target.isContentEditable) return;
-  if (e.key === "`"){ e.preventDefault(); toggleTerm(); }
-  else if (e.key === "Escape" && term.classList.contains("open")) closeTerm();
-});
-
-/* ---------- pixel scene: port azure at night ---------- */
-(function scene(){
-  const cv = $("#scene"); if (!cv) return;
-  const ctx = cv.getContext("2d");
-  const W = 240, H = 100, HZ = 64;
-  let seed = 11;
-  const rnd = () => { seed = (seed * 16807) % 2147483647; return (seed - 1) / 2147483646; };
-  const P = (x, y, w, h, c) => { ctx.fillStyle = c; ctx.fillRect(x | 0, y | 0, w, h); };
-  const SKY = ["#07060c","#0a0812","#0e0a1a","#130d23","#19112e","#20153a","#291a48","#332057"];
-  const MOON = {x:42, y:16};
-  const stars = [];
-  while (stars.length < 80){
-    const s = {x:(rnd() * W) | 0, y:(rnd() * 54) | 0, p:rnd() * 6.28, f:0.6 + rnd() * 1.8, big:rnd() > 0.92};
-    if (Math.hypot(s.x - MOON.x, s.y - MOON.y) > 12 && !(s.x > 188 && s.x < 224 && s.y > 22) && !(s.x > 98 && s.x < 146 && s.y > 2 && s.y < 34)) stars.push(s);
-  }
-  const ripples = [];
-  for (let y = HZ + 1; y < H; y++){
-    const n = 3 + ((y - HZ) / 8 | 0);
-    for (let k = 0; k < n; k++) ripples.push({y, x:rnd() * W, len:2 + (rnd() * (2 + (y - HZ) / 6)) | 0, sp:(rnd() * 4 + 2) * (y % 2 ? 1 : -1)});
-  }
-  const BLD = [
-    {x:58, w:11, h:9, roof:"gable"},
-    {x:71, w:9, h:13, roof:"flat"},
-    {x:83, w:28, h:13, roof:"dome"},
-    {x:114, w:11, h:11, roof:"gable"},
-    {x:128, w:6, h:20, roof:"spire"},
-    {x:137, w:12, h:8, roof:"gable"}
-  ];
-  const BASE = 61;
-  const windows = [];
-  BLD.forEach(b => {
-    const top = BASE - b.h;
-    for (let wy = top + 3; wy <= BASE - 4; wy += 4){
-      for (let wx = b.x + 2; wx <= b.x + b.w - 4; wx += 4){
-        if (b.roof === "dome" && wy < top + 5) continue;
-        windows.push({x:wx, y:wy, lit:rnd() > 0.32, p:rnd() * 100, flick:rnd() > 0.85});
-      }
-    }
-  });
-  const LH = {x:160, w:6, top:33};
-  const lamp = {x:LH.x + 3, y:LH.top - 3};
-  let tNow = 0;
-
-  function sky(){
-    const band = HZ / SKY.length;
-    SKY.forEach((c, i) => P(0, i * band, W, Math.ceil(band), c));
-    for (let i = 1; i < SKY.length; i++){
-      const y = Math.round(i * band) - 1;
-      ctx.fillStyle = SKY[i];
-      for (let x = (i % 2); x < W; x += 2) ctx.fillRect(x, y, 1, 1);
-    }
-  }
-  function moon(){
-    ctx.fillStyle = "rgba(255,214,90,0.06)";
-    for (let r = 14; r > 8; r -= 2){ ctx.beginPath(); ctx.arc(MOON.x, MOON.y, r, 0, 6.29); ctx.fill(); }
-    for (let dy = -7; dy <= 7; dy++) for (let dx = -7; dx <= 7; dx++){
-      const d = Math.hypot(dx, dy), d2 = Math.hypot(dx - 3, dy + 2);
-      if (d <= 6.6 && d2 > 5.2) P(MOON.x + dx, MOON.y + dy, 1, 1, d > 5.6 ? "#e9c25a" : "#ffe08a");
-    }
-  }
-  /* Aetheria, the floating academy */
-  function aetheria(t){
-    const cx = 122, cy = 21 + Math.round(Math.sin(t * 0.6));
-    ctx.fillStyle = "rgba(167,139,250,0.07)";
-    for (let r = 20; r > 10; r -= 4){ ctx.beginPath(); ctx.arc(cx, cy - 3, r, 0, 6.29); ctx.fill(); }
-    [28, 26, 22, 18, 14, 10, 6, 3].forEach((w, i) => P(cx - (w >> 1), cy + 1 + i, w, 1, i < 2 ? "#2a1f4a" : "#1a1230"));
-    P(cx - 14, cy, 28, 1, "#7a5bd6");
-    P(cx - 11, cy - 11, 3, 11, "#17112a"); P(cx - 10, cy - 14, 1, 3, "#5a3db4"); P(cx - 11, cy - 12, 3, 1, "#5a3db4");
-    P(cx - 10, cy - 8, 1, 1, Math.sin(t * 1.7) > -0.4 ? "#ffc928" : "#2b2140");
-    P(cx - 5, cy - 7, 10, 7, "#17112a");
-    [10, 8, 6, 4].forEach((w, i) => P(cx - (w >> 1), cy - 8 - i, w, 1, i > 1 ? "#a78bfa" : "#7a5bd6"));
-    P(cx, cy - 13, 1, 2, "#ffc928");
-    P(cx - 3, cy - 5, 1, 2, "#ffc928"); P(cx, cy - 5, 1, 2, "#ffc928"); P(cx + 2, cy - 5, 1, 2, "#ffc928");
-    P(cx - 1, cy - 2, 2, 2, "#ffd76a");
-    P(cx + 7, cy - 4, 5, 4, "#17112a"); P(cx + 6, cy - 5, 7, 1, "#5a3db4"); P(cx + 9, cy - 3, 1, 1, "#ffc928");
-    for (let i = 0; i < 6; i++){
-      const k = ((t * 0.5 + i / 6) % 1), y = cy + 9 + k * 12;
-      ctx.fillStyle = `rgba(167,139,250,${(0.7 * (1 - k)).toFixed(2)})`;
-      ctx.fillRect(cx - 1 + (i % 2), Math.round(y), 1, 1);
-    }
-    for (let i = 0; i < 3; i++){
-      const a = t * 0.8 + i * 2.09, x = cx + Math.cos(a) * 19, y = cy - 3 + Math.sin(a) * 6;
-      if (Math.sin(t * 3 + i) > -0.2) P(Math.round(x), Math.round(y), 1, 1, "#ffe08a");
-    }
-  }
-  /* the Frontier island on the horizon */
-  function frontier(t){
-    const cx = 206, c = "#1a1230";
-    P(cx - 17, HZ - 1, 34, 2, "#120c22");
-    P(cx - 13, HZ - 2, 26, 1, "#120c22");
-    P(cx - 5, 52, 10, 11, c); P(cx - 4, 43, 8, 9, c); P(cx - 3, 36, 6, 7, c); P(cx - 2, 31, 4, 5, c); P(cx, 26, 1, 5, c);
-    P(cx - 11, 57, 5, 5, c); P(cx + 6, 57, 5, 5, c);
-    for (let y = 46; y < 62; y += 4) P(cx - 2 + ((y / 4) % 2), y, 1, 1, "#4b3580");
-    P(cx - 9, 59, 1, 1, "#4b3580"); P(cx + 8, 59, 1, 1, "#4b3580");
-    if (((t * 1.6) | 0) % 2 === 0){ P(cx, 25, 1, 1, "#ffc928"); ctx.fillStyle = "rgba(255,201,40,0.25)"; ctx.fillRect(cx - 1, 24, 3, 3); }
-  }
-  function isLit(wn){
-    if (!wn.lit) return false;
-    if (wn.flick) return Math.sin(tNow * 2.3 + wn.p) > -0.6;
-    return true;
-  }
-  function water(t){
-    for (let y = HZ; y < H; y++){
-      const k = (y - HZ) / (H - HZ);
-      P(0, y, W, 1, k < 0.15 ? "#120c24" : k < 0.45 ? "#0d091b" : "#090613");
-    }
-    ripples.forEach(r => {
-      const x = ((r.x + t * r.sp) % W + W) % W;
-      P(x, r.y, r.len, 1, r.y < HZ + 8 ? "#2a1d4d" : "#1d1438");
-    });
-    for (let y = HZ + 2; y < H; y += 2){
-      const w = Math.max(1, 6 - ((y - HZ) / 7 | 0));
-      const off = Math.round(Math.sin(t * 2 + y * 0.7) * 1.5);
-      if (Math.sin(t * 3 + y) > -0.3) P(MOON.x - (w >> 1) + off, y, w, 1, y < HZ + 14 ? "#c9a63b" : "#6e5a24");
-    }
-    windows.forEach(wn => {
-      if (!isLit(wn)) return;
-      const off = Math.round(Math.sin(t * 2.4 + wn.p) * 1.2);
-      P(wn.x + off, HZ + 4 + ((wn.x * 7) % 9), 2, 1, "#5c4813");
-    });
-  }
-  function island(t){
-    P(52, BASE, 126, 4, "#140e24");
-    P(54, BASE + 4, 122, 2, "#100b1d");
-    P(50, BASE + 2, 2, 2, "#140e24"); P(178, BASE + 2, 2, 2, "#140e24");
-    P(52, BASE, 126, 1, "#2a1f4a");
-    for (let x = 50; x < 180; x += 3) if (Math.sin(t * 2 + x) > 0.3) P(x, BASE + 6, 2, 1, "#3b2d6a");
-    BLD.forEach(b => {
-      const top = BASE - b.h;
-      P(b.x, top, b.w, b.h, "#17112a");
-      P(b.x, top, 1, b.h, "#221839");
-      if (b.roof === "gable"){
-        for (let k = 0; k * 2 < b.w + 2; k++){
-          const w = b.w + 2 - k * 2; if (w <= 0) break;
-          P(b.x - 1 + k, top - 1 - k, w, 1, k === 0 ? "#43308a" : "#5a3db4");
-        }
-      } else if (b.roof === "flat"){
-        P(b.x - 1, top - 1, b.w + 2, 1, "#5a3db4");
-      } else if (b.roof === "dome"){
-        const cx = b.x + b.w / 2, r = 9;
-        for (let dy = 0; dy <= r; dy++){
-          const hw = Math.floor(Math.sqrt(r * r - dy * dy));
-          P(cx - hw, top - dy, hw * 2, 1, dy > r - 3 ? "#7a5bd6" : "#5a3db4");
-        }
-        P(cx - 6, top + 2, 12, 2, "#ffc928");
-        P(cx - 2, BASE - 5, 4, 5, "#ffd76a");
-      } else if (b.roof === "spire"){
-        for (let k = 0; k < 7; k++){ const w = Math.max(1, b.w - Math.floor(k * 0.9)); P(b.x + (b.w - w) / 2, top - 1 - k, w, 1, "#5a3db4"); }
-        if (Math.sin(t * 1.5) > 0) P(b.x + 2, top + 3, 2, 2, "#ffc928");
-      }
-    });
-    windows.forEach(wn => P(wn.x, wn.y, 2, 2, isLit(wn) ? "#ffc928" : "#2b2140"));
-    for (let y = BASE + 4; y < BASE + 16; y++) P(76, y, 3, 1, "#2b2046");
-    [BASE + 8, BASE + 12, BASE + 15].forEach(y => { P(75, y, 1, 2, "#1d1536"); P(79, y, 1, 2, "#1d1536"); });
-  }
-  function lighthouse(t){
-    const base = BASE;
-    for (let y = LH.top; y < base; y++){
-      const prog = (y - LH.top) / (base - LH.top);
-      const w = Math.round(4 + prog * 2), x = LH.x + (LH.w - w) / 2;
-      P(x, y, w, 1, (((y - LH.top) / 3) | 0) % 2 ? "#7c55e8" : "#e6e0ff");
-    }
-    P(LH.x, LH.top - 1, LH.w, 1, "#17112a");
-    P(LH.x + 1, LH.top - 4, 4, 3, "#17112a");
-    P(LH.x + 2, LH.top - 4, 2, 3, "#ffe27a");
-    P(LH.x + 1, LH.top - 5, 4, 1, "#5a3db4"); P(LH.x + 2, LH.top - 6, 2, 1, "#5a3db4");
-    const a = t * 1.1, c = Math.cos(a), len = 90 * Math.abs(c), dir = c > 0 ? 1 : -1;
-    for (let i = 2; i < len; i++){
-      const hh = 1 + i * 0.09, alpha = 0.16 * (1 - i / len) * (0.4 + 0.6 * Math.abs(c));
-      ctx.fillStyle = `rgba(255,240,180,${alpha.toFixed(3)})`;
-      ctx.fillRect(Math.round(lamp.x + dir * i), Math.round(lamp.y - hh), 1, Math.round(hh * 2));
-    }
-    const g = Math.max(0, Math.sin(a));
-    if (g > 0.2){ ctx.fillStyle = `rgba(255,214,90,${(0.3 * g).toFixed(3)})`; ctx.fillRect(lamp.x - 3, lamp.y - 3, 7, 7); }
-  }
-  /* the S.S. Seabreeze, shuttling between the harbour and the Frontier */
-  function ship(t){
-    const period = 48, ph = (t % period) / period;
-    const k = 0.5 - 0.5 * Math.cos(ph * 2 * Math.PI);
-    const dir = Math.sin(ph * 2 * Math.PI) >= 0 ? 1 : -1;
-    const L = 20;
-    const x = Math.round(14 + k * 196), y = 82 + Math.round(Math.sin(t * 1.5) * 0.6);
-    const S = (c, r, w, h, col) => P(dir > 0 ? x + c : x + L - c - w, y + r, w, h, col);
-    S(0, 0, L, 1, "#7c55e8");
-    S(0, 1, L, 2, "#2c2150");
-    S(L, 0, 1, 2, "#2c2150");
-    S(1, 3, L - 2, 1, "#1d1536");
-    S(4, -3, 11, 3, "#e6e0ff");
-    S(6, -2, 1, 1, "#ffc928"); S(9, -2, 1, 1, "#ffc928"); S(12, -2, 1, 1, "#ffc928");
-    S(6, -5, 3, 2, "#5a3db4");
-    S(6, -6, 3, 1, "#ffc928");
-    S(L - 1, -1, 1, 1, ((t * 2) | 0) % 2 ? "#ffc928" : "#7c55e8");
-    for (let j = 0; j < 4; j++){
-      const age = ((t * 0.6 + j * 0.25) % 1);
-      ctx.fillStyle = `rgba(190,180,230,${((1 - age) * 0.45).toFixed(2)})`;
-      const fx = dir > 0 ? x + 7 - age * 7 : x + L - 7 + age * 7;
-      ctx.fillRect(Math.round(fx), Math.round(y - 8 - age * 6), 1 + (age > 0.5 ? 1 : 0), 1);
-    }
-    for (let i = 1; i < 12; i++){
-      if (Math.sin(t * 6 + i * 1.7) > -0.2){
-        const wx = dir > 0 ? x - i * 2 : x + L + i * 2;
-        P(wx, y + 2 + (i % 2), 1, 1, i < 5 ? "#5b49a0" : "#3b2d6a");
-      }
-    }
-    P(x + 3, y + 5, L - 6, 1, "#1b1333");
-  }
-  function starsDraw(t){
-    stars.forEach(s => {
-      const b = 0.35 + 0.65 * (0.5 + 0.5 * Math.sin(t * s.f + s.p));
-      ctx.fillStyle = `rgba(236,232,255,${b.toFixed(2)})`;
-      ctx.fillRect(s.x, s.y, 1, 1);
-      if (s.big && b > 0.8){ ctx.fillStyle = `rgba(236,232,255,${(b * 0.35).toFixed(2)})`; ctx.fillRect(s.x - 1, s.y, 3, 1); ctx.fillRect(s.x, s.y - 1, 1, 3); }
-    });
-    const cyc = t % 9;
-    if (cyc < 0.7){
-      const k = cyc / 0.7, x = 120 + k * 50, y = 6 + k * 18;
-      for (let i = 0; i < 8; i++){ ctx.fillStyle = `rgba(255,224,138,${(0.9 - i * 0.11).toFixed(2)})`; ctx.fillRect(Math.round(x - i * 2), Math.round(y - i * 0.7), 1, 1); }
-    }
-  }
-  function draw(t){
-    tNow = t;
-    sky(); starsDraw(t); moon(); aetheria(t); frontier(t); water(t); island(t); lighthouse(t); ship(t);
-  }
-  if (RM){ draw(14); return; }
-  let visible = true, last = 0;
-  new IntersectionObserver(es => { visible = es[0].isIntersecting; }).observe(cv);
-  function loop(now){
-    if (visible && !document.hidden && now - last > 80){ last = now; draw(now / 1000 + 10); }
-    requestAnimationFrame(loop);
-  }
-  draw(10);
-  requestAnimationFrame(loop);
-})();
-
-/* ---------- card scenes: little pixel dioramas for each card ---------- */
-(function cardScenes(){
-  const PAL = {o:"#120c22", d:"#1d1536", s:"#3b2e60", q:"#5b3cc4", p:"#8b5cf6", l:"#c4b5fd", y:"#ffc928", z:"#d99a00", h:"#fff0b3", w:"#ece8ff", g:"#6b6290", r:"#f29ad9", R:"#e5484d", t:"#d9c58a", T:"#a8915a"};
-  const SKY = ["#07060c","#0a0812","#0e0a1a","#130d23","#19112e","#20153a"];
-  const SPR = {
-    ring:["...qpq...","..pllpq..","...qpq...","..hyyyz..",".h.....y.","y.......y","y.......y",".y.....z.","..zyyyz.."],
-    crown:["y...y...y","yy.yhy.yy","yyyyyyyyy","zypyRypyz","zzzzzzzzz"],
-    amulet:["y.....y",".y...y.","..y.y..","...y...","..zyz..",".zlpqz.",".zppqz.","..zqz..","...z..."],
-    chest:[".dddddddd.","dpppppppqd","dpppyyppqd","dddddddddd","dqqqyyqqqd","dqqqqqqqqd","dddddddddd"],
-    sword:["..y..","..q..","..q..","zyhyz",".lwg.",".lwg.",".lwg.",".lwg.",".lwg.",".lwg.",".lwg.","..w.."],
-    ball:["..ooo..",".oRRRo.","oRhRRRo","ooowooo","owwwwwo",".owwwo.","..ooo.."],
-    badge:["...y...","..yhy..",".yyyyz.","yyyhyyz",".yyyyz.","..yzz..","...z..."],
-    lock:["...lllll...","..l.....l..","..l.....l..","..l.....l..",".yyyyyyyyy.",".yhhyyyyyz.",".yyyyoyyyz.",".yyyyoyyyz.",".yyyyyyyyz.",".zzzzzzzzz."],
-    birdA:["o.....o",".o...o.","..ooo.."],
-    birdB:[".......","ooooooo","..ooo.."],
-    trainer:[".RR.",".ww.","oppo",".pp.",".pp.",".o.o"],
-    d6:["yyy","y..","yyy","y.y","yyy"], d0:["yyy","y.y","y.y","y.y","yyy"],
-    L:["l..","l..","l..","l..","lll"], V:["l.l","l.l","l.l","l.l",".l."]
+  const NOTES = {
+    before: "This is the 2.0 pack. Install it now and be ready when the doors open.",
+    soon: "This is the 1.5.5 pack, for playing until the reset. The 2.0 pack will be right here for launch.",
+    live: "This is the 2.0 pack, and the server is open.",
+    wait: "2.0 is live and its pack is on the way. The download will be right here soon. Watch the Discord for it."
   };
-  const items = $$("[data-scene]").map(el => {
-    const cv = document.createElement("canvas");
-    cv.setAttribute("aria-hidden", "true");
-    el.prepend(cv);
-    return {el, cv, ctx: cv.getContext("2d"), name: el.dataset.scene, W: 0, H: 0, vis: false, stars: []};
+  let state;
+  function tick(){
+    const left = OPENS - Date.now(), now = left > 0 ? (is2 ? "before" : "soon") : (is2 ? "live" : "wait");
+    if (now !== state){
+      state = now;
+      for (const e of $$("[data-when]")) e.hidden = !e.dataset.when.split(" ").includes(now);
+      $("#packnote").textContent = NOTES[now];
+    }
+    if (left > 0){
+      const m = Math.floor(left / 6e4), d = Math.floor(m / 1440), h = Math.floor(m / 60) % 24;
+      $("#cd").textContent = `in ${d ? d + "d " : ""}${h}h ${m % 60}m`;
+    }
+  }
+  $("#local").textContent = "December 26, 3 PM EST. For you: " + new Date(OPENS).toLocaleString("en-US", {weekday:"long", hour:"numeric", minute:"2-digit"});
+  tick(); setInterval(tick, 1000);
+
+  let timer;
+  for (const b of $$("[data-copy]")) b.addEventListener("click", async () => {
+    let msg = "Server address copied";
+    try { await navigator.clipboard.writeText("joeyscobblemonleague.com"); } catch { msg = "joeyscobblemonleague.com"; }
+    const t = $("#toast"); t.textContent = msg; t.classList.add("on");
+    clearTimeout(timer); timer = setTimeout(() => t.classList.remove("on"), 2500);
   });
-  if (!items.length) return;
 
-  function fit(it){
-    const r = it.el.getBoundingClientRect();
-    if (!r.width) return false;
-    const W = Math.max(60, Math.round(r.width / 3.4)), H = Math.max(30, Math.round(r.height / 3.4));
-    if (W !== it.W || H !== it.H){
-      it.W = W; it.H = H; it.cv.width = W; it.cv.height = H;
-      let seed = [...it.name].reduce((a, c) => (a * 31 + c.charCodeAt(0)) % 2147483647, 7) || 7;
-      const rnd = () => { seed = (seed * 16807) % 2147483647; return (seed - 1) / 2147483646; };
-      it.rnd = rnd;
-      it.stars = Array.from({length: Math.round(W * H / 80)}, () => ({x: (rnd() * W) | 0, y: (rnd() * (H - 6)) | 0, p: rnd() * 6.3, f: 0.6 + rnd() * 1.6}));
-      it.cols = Array.from({length: Math.ceil(W / 3)}, () => ({o: rnd() * 40, v: 4 + rnd() * 9}));
-    }
-    return true;
-  }
-
-  function kit(it){
-    const {ctx, W, H} = it;
-    const P = (x, y, w, h, c) => { ctx.fillStyle = PAL[c] || c; ctx.fillRect(Math.round(x), Math.round(y), w, h); };
-    const spr = (rows, x, y, flip) => rows.forEach((row, j) => { for (let i = 0; i < row.length; i++){ const ch = row[flip ? row.length - 1 - i : i]; if (ch !== ".") P(x + i, y + j, 1, 1, ch); } });
-    const disc = (cx, cy, r, c) => { for (let dy = -r; dy <= r; dy++){ const hw = Math.floor(Math.sqrt(r * r - dy * dy)); P(cx - hw, cy + dy, hw * 2 + 1, 1, c); } };
-    const glow = (cx, cy, r, c) => { ctx.fillStyle = c; ctx.beginPath(); ctx.arc(cx, cy, r, 0, 6.29); ctx.fill(); };
-    const spark = (x, y, a) => { if (a > 0.2){ P(x, y, 1, 1, "h"); } if (a > 0.75){ P(x - 1, y, 1, 1, "z"); P(x + 1, y, 1, 1, "z"); P(x, y - 1, 1, 1, "z"); P(x, y + 1, 1, 1, "z"); } };
-    return {P, spr, disc, glow, spark};
-  }
-
-  function sky(it, t, ground){
-    const {ctx, W, H} = it, band = H / SKY.length;
-    SKY.forEach((c, i) => { ctx.fillStyle = c; ctx.fillRect(0, Math.floor(i * band), W, Math.ceil(band) + 1); });
-    it.stars.forEach(s => {
-      const b = 0.25 + 0.6 * (0.5 + 0.5 * Math.sin(t * s.f + s.p));
-      ctx.fillStyle = `rgba(236,232,255,${b.toFixed(2)})`;
-      ctx.fillRect(s.x, s.y, 1, 1);
+  const tabs = [...$$("[role=tab]")];
+  const pick = t => { for (const x of tabs){ const on = x === t; x.setAttribute("aria-selected", on); x.tabIndex = on ? 0 : -1; $("#" + x.getAttribute("aria-controls")).hidden = !on; } };
+  tabs.forEach((t, i) => {
+    t.addEventListener("click", () => pick(t));
+    t.addEventListener("keydown", e => {
+      const n = {ArrowRight: i + 1, ArrowLeft: i - 1, Home: 0, End: tabs.length - 1}[e.key];
+      if (n === undefined) return;
+      e.preventDefault(); const to = tabs[(n + tabs.length) % tabs.length]; pick(to); to.focus();
     });
-    if (ground){ ctx.fillStyle = "#120c22"; ctx.fillRect(0, H - 4, W, 4); ctx.fillStyle = "#2a1f4a"; ctx.fillRect(0, H - 4, W, 1); }
-  }
-  function sea(it, t, top){
-    const {ctx, W, H} = it;
-    for (let y = top; y < H; y++){ ctx.fillStyle = y < top + 2 ? "#1a1233" : y < top + 5 ? "#120c24" : "#0d091b"; ctx.fillRect(0, y, W, 1); }
-    for (let i = 0; i < W / 5; i++){
-      const y = top + 1 + (i % (H - top - 1)), x = ((i * 23 + t * (i % 2 ? 3 : -3)) % W + W) % W;
-      ctx.fillStyle = "#2a1d4d"; ctx.fillRect(Math.round(x), y, 2 + (i % 3), 1);
-    }
-  }
-  function clouds(it, t, y0){
-    const {W} = it, {disc} = kit(it);
-    for (let i = 0; i < Math.ceil(W / 14) + 2; i++){
-      const x = ((i * 14 + t * 1.5) % (W + 28)) - 14, y = y0 + (i % 2) * 2;
-      disc(x, y + 3, 5, "#241a40"); disc(x + 6, y + 2, 4, "#2a1f4a"); disc(x + 3, y, 3, "#3b2e60");
-    }
-  }
-  const house = (k, x, y, roof, lit) => { const {P} = k; P(x, y, 6, 4, "d"); P(x, y, 1, 4, "s"); for (let i = 0; i < 4; i++) P(x - 1 + i, y - 1 - i, 8 - i * 2, 1, roof); P(x + 2, y + 1, 1, 1, lit ? "y" : "s"); P(x + 4, y + 2, 1, 2, "o"); };
-
-  const SCENES = {
-    trinkets(it, t){
-      sky(it, t, true);
-      const {W, H} = it, k = kit(it), cx = W >> 1, gy = H - 4;
-      k.glow(cx, gy - 16, 12, "rgba(255,201,40,0.08)");
-      k.P(cx - 9, gy - 3, 18, 3, "s"); k.P(cx - 9, gy - 3, 18, 1, "g");
-      k.P(cx - 5, gy - 9, 10, 6, "d"); k.P(cx - 5, gy - 9, 1, 6, "s"); k.P(cx + 4, gy - 9, 1, 6, "o");
-      k.P(cx - 7, gy - 11, 14, 2, "s"); k.P(cx - 7, gy - 11, 14, 1, "g");
-      const bob = Math.round(Math.sin(t * 1.6));
-      k.spr(SPR.ring, cx - 4, gy - 21 + bob);
-      for (let i = 0; i < 4; i++){ const a = t * 0.9 + i * 1.57; k.spark(Math.round(cx + Math.cos(a) * 10), Math.round(gy - 17 + Math.sin(a) * 5), 0.5 + 0.5 * Math.sin(t * 3 + i)); }
-      k.P(cx - 25, gy - 15, 1, 15, "g"); k.P(cx - 25, gy - 15, 7, 1, "g"); k.P(cx - 27, gy - 1, 5, 1, "s");
-      k.spr(SPR.amulet, cx - 23, gy - 14 + (Math.sin(t * 1.2) > 0.6 ? 1 : 0));
-      k.P(cx + 15, gy - 4, 13, 3, "q"); k.P(cx + 15, gy - 4, 13, 1, "p"); k.P(cx + 16, gy - 1, 11, 1, "d");
-      k.spr(SPR.crown, cx + 17, gy - 9);
-      k.spark(cx + 21, gy - 11, 0.5 + 0.5 * Math.sin(t * 2.4));
-    },
-    heirlooms(it, t){
-      sky(it, t, true);
-      const {W, H} = it, k = kit(it), cx = W >> 1, gy = H - 4;
-      const pulse = 0.5 + 0.5 * Math.sin(t * 2);
-      k.glow(cx + 5, gy - 22, 8 + pulse * 2, `rgba(139,92,246,${(0.14 + pulse * 0.1).toFixed(2)})`);
-      for (let i = 0; i < 19; i++){ const x = cx - 6 + Math.round(i * 11 / 19), y = gy - 1 - i; k.P(x, y, 1, 1, "z"); k.P(x + 1, y, 1, 1, "T"); }
-      k.P(cx + 2, gy - 18, 6, 1, "y"); k.P(cx + 1, gy - 19, 1, 2, "y"); k.P(cx + 8, gy - 19, 1, 2, "y");
-      k.disc(cx + 5, gy - 22, 3, "p"); k.P(cx + 4, gy - 24, 2, 1, "l"); k.P(cx + 3, gy - 23, 1, 1, "w");
-      for (let i = 0; i < 4; i++){ const a = ((t * 0.6 + i / 4) % 1); k.P(cx + 4 + (i % 3) - 1, gy - 26 - a * 6, 1, 1, a < 0.5 ? "l" : "q"); }
-      k.spr(SPR.chest, cx - 27, gy - 7);
-      k.P(cx - 25, gy - 8, 2, 1, "y"); k.P(cx - 22, gy - 9, 2, 1, "h"); k.P(cx - 20, gy - 8, 3, 1, "z");
-      k.spark(cx - 21, gy - 11, 0.5 + 0.5 * Math.sin(t * 2.7));
-      k.spr(SPR.sword, cx + 17, gy - 11);
-      k.spark(cx + 19, gy - 12, 0.5 + 0.5 * Math.sin(t * 2.1 + 1));
-    },
-    aetheria(it, t){
-      sky(it, t, false);
-      const {W, H} = it, k = kit(it), cx = W >> 1, cy = Math.round(H * 0.5) + Math.round(Math.sin(t * 0.7));
-      clouds(it, t, H - 7);
-      k.glow(cx, cy - 4, 18, "rgba(167,139,250,0.08)");
-      [30, 28, 24, 19, 14, 9, 5, 2].forEach((w, i) => k.P(cx - (w >> 1), cy + 1 + i, w, 1, i < 2 ? "#2a1f4a" : "#1a1230"));
-      k.P(cx - 15, cy, 30, 1, "p"); k.P(cx - 13, cy - 1, 4, 1, "q"); k.P(cx + 9, cy - 1, 4, 1, "q");
-      k.P(cx - 12, cy - 12, 3, 12, "d"); k.P(cx - 11, cy - 15, 1, 3, "p"); k.P(cx - 12, cy - 13, 3, 1, "p");
-      k.P(cx - 11, cy - 9, 1, 1, Math.sin(t * 1.7) > -0.4 ? "y" : "s"); k.P(cx - 11, cy - 5, 1, 1, "y");
-      k.P(cx - 6, cy - 8, 12, 8, "d"); k.P(cx - 6, cy - 8, 1, 8, "s");
-      [12, 10, 8, 6, 3].forEach((w, i) => k.P(cx - (w >> 1), cy - 9 - i, w, 1, i > 2 ? "l" : "p"));
-      k.P(cx, cy - 15, 1, 2, "y");
-      [-4, -1, 2].forEach(x => k.P(cx + x, cy - 6, 1, 2, "y"));
-      k.P(cx - 1, cy - 3, 3, 3, "h");
-      k.P(cx + 8, cy - 5, 5, 5, "d"); k.P(cx + 7, cy - 6, 7, 1, "p"); k.P(cx + 10, cy - 3, 1, 1, "y");
-      for (let i = 0; i < 6; i++){ const a = ((t * 0.5 + i / 6) % 1); k.P(cx - 1 + (i % 2), cy + 9 + a * 8, 1, 1, a < 0.5 ? "l" : "q"); }
-      for (let i = 0; i < 3; i++){ const a = t * 0.8 + i * 2.09; k.spark(Math.round(cx + Math.cos(a) * 21), Math.round(cy - 4 + Math.sin(a) * 7), 0.4 + 0.6 * Math.sin(t * 3 + i)); }
-      const bx = ((t * 9) % (W + 20)) - 10, by = 5 + Math.round(Math.sin(t * 1.3) * 2);
-      k.spr(Math.sin(t * 8) > 0 ? SPR.birdA : SPR.birdB, bx, by);
-    },
-    gymtowns(it, t){
-      sky(it, t, false);
-      const {W, H} = it, k = kit(it), cx = W >> 1, top = H - 9;
-      sea(it, t, top);
-      const isle = (x, w) => { k.P(x, top - 2, w, 3, "#1a1230"); k.P(x, top - 2, w, 1, "q"); k.P(x + 1, top + 1, w - 2, 1, "#120c22"); };
-      isle(cx - 34, 16); house(k, cx - 30, top - 6, "r", Math.sin(t * 1.3) > -0.5);
-      k.P(cx - 21, top - 9, 1, 7, "T"); k.P(cx - 23, top - 10, 5, 1, "p"); k.P(cx - 24, top - 9, 2, 1, "p"); k.P(cx - 19, top - 9, 2, 1, "p");
-      isle(cx - 11, 22);
-      k.P(cx - 8, top - 8, 12, 6, "#cfc6f5"); k.P(cx - 8, top - 8, 1, 6, "l");
-      k.P(cx - 9, top - 10, 14, 2, "R"); k.P(cx - 9, top - 10, 14, 1, "#f07a7e");
-      k.P(cx - 3, top - 5, 3, 3, "y"); k.P(cx - 6, top - 7, 2, 1, "y"); k.P(cx + 1, top - 7, 2, 1, "y");
-      k.disc(cx - 2, top - 13, 2, "R"); k.P(cx - 4, top - 13, 5, 1, "o"); k.P(cx - 2, top - 13, 1, 1, "w");
-      house(k, cx + 6, top - 6, "y", true);
-      for (let x = cx + 11; x < cx + 20; x += 2) k.P(x, top - 1, 1, 1, "z");
-      isle(cx + 20, 16); house(k, cx + 22, top - 6, "p", Math.sin(t * 1.9) > -0.3); house(k, cx + 29, top - 5, "l", true);
-      [cx - 28, cx - 3, cx + 8, cx + 24].forEach((x, i) => { if (Math.sin(t * 2 + i) > -0.4) k.P(x + Math.round(Math.sin(t * 2.5 + i)), top + 3 + (i % 3), 2, 1, "#5c4813"); });
-    },
-    playergyms(it, t){
-      sky(it, t, true);
-      const {W, H} = it, k = kit(it), cx = W >> 1, gy = H - 4, x0 = cx - 17, top = gy - 15;
-      k.P(cx - 4, gy, 8, 1, "s"); k.P(cx - 6, gy + 1, 12, 1, "s"); k.P(cx - 8, gy + 2, 16, 2, "#1a1230");
-      k.P(x0, top, 34, 15, "d"); k.P(x0, top, 2, 15, "s"); k.P(x0 + 32, top, 2, 15, "o");
-      k.P(x0 - 1, top - 2, 36, 2, "p"); k.P(x0 - 1, top - 2, 36, 1, "l");
-      for (let i = 0; i < 5; i++) k.P(cx - 9 + i * 2, top - 3 - i, 18 - i * 4, 1, i % 2 ? "q" : "p");
-      k.P(cx - 4, gy - 8, 8, 8, "y"); k.P(cx - 3, gy - 7, 6, 7, "o"); k.P(cx - 1, gy - 7, 2, 7, "#2a1f4a");
-      k.spr(SPR.badge, cx - 3, top + 1);
-      [x0 + 4, x0 + 9, x0 + 23, x0 + 28].forEach((x, i) => { k.P(x, top + 4, 2, 3, Math.sin(t * 1.1 + i * 1.7) > -0.5 ? "y" : "s"); k.P(x, top + 9, 2, 2, "y"); });
-      const flap = Math.sin(t * 5) > 0;
-      [[x0 + 1, "y"], [x0 + 32, "r"]].forEach(([x, c], i) => {
-        k.P(x, top - 10, 1, 8, "g");
-        k.P(x + 1, top - 10, 4, 1, c); k.P(x + 1, top - 9, flap ^ i ? 5 : 4, 1, c); k.P(x + 1, top - 8, 3, 1, c);
-      });
-      k.spark(cx, top - 9, 0.5 + 0.5 * Math.sin(t * 2.2));
-    },
-    skyarena(it, t){
-      sky(it, t, false);
-      const {W, H} = it, k = kit(it), cx = W >> 1, py = H - 11;
-      clouds(it, t, H - 6);
-      [44, 48, 48, 44, 36, 26, 14].forEach((w, i) => k.P(cx - (w >> 1), py + i, w, 1, i === 0 ? "g" : i < 3 ? "s" : "#1a1230"));
-      k.P(cx, py, 1, 3, "w"); k.P(cx - 4, py + 1, 9, 1, "#8f86a8");
-      k.P(cx - 20, py, 1, 1, "w"); k.P(cx + 20, py, 1, 1, "w");
-      const b = Math.round(Math.sin(t * 2.2));
-      k.spr(SPR.ball, cx - 17, py - 8 + b); k.spr(SPR.ball, cx + 11, py - 8 - b);
-      const f = Math.floor(t * 6) % 3;
-      if (f === 0){ k.P(cx - 1, py - 6, 3, 1, "h"); k.P(cx, py - 7, 1, 3, "h"); }
-      else if (f === 1){ k.spark(cx, py - 6, 1); k.P(cx - 3, py - 9, 1, 1, "y"); k.P(cx + 3, py - 3, 1, 1, "y"); }
-      else { k.P(cx - 2, py - 6, 5, 1, "y"); k.P(cx, py - 8, 1, 5, "y"); k.P(cx - 4, py - 4, 1, 1, "z"); k.P(cx + 4, py - 8, 1, 1, "z"); }
-      k.glow(cx, py - 6, 5 + f, "rgba(255,201,40,0.12)");
-    },
-    expeditions(it, t){
-      sky(it, t, false);
-      const {W, H} = it, k = kit(it), cx = W >> 1, x0 = cx - 26, y0 = 3, w = 52, h = H - 7;
-      k.P(x0, y0, w, h, "t"); k.P(x0, y0 + h - 1, w, 1, "T"); k.P(x0, y0, w, 1, "#e6d6a2");
-      k.P(x0 - 2, y0 - 1, 3, h + 2, "T"); k.P(x0 - 1, y0 - 1, 1, h + 2, "t"); k.P(x0 + w - 1, y0 - 1, 3, h + 2, "T"); k.P(x0 + w, y0 - 1, 1, h + 2, "t");
-      [[x0 + 31, 9], [x0 + 37, 7], [x0 + 43, 10]].forEach(([mx, mh]) => { for (let i = 0; i < mh; i++) k.P(mx - i, y0 + 3 + i, i * 2 + 1, 1, i < 2 ? "#f2ead0" : "#8a7748"); });
-      k.P(x0 + 4, y0 + h - 8, 9, 4, "#7f9bb0"); k.P(x0 + 6, y0 + h - 9, 5, 1, "#7f9bb0"); k.P(x0 + 5, y0 + h - 6, 2, 1, "#a9c0cf");
-      for (let i = 0; i < 3; i++){ k.P(x0 + 16 + i * 4, y0 + 5 + (i % 2), 2, 2, "#6f7f45"); }
-      const path = []; for (let i = 0; i <= 30; i++){ const u = i / 30; path.push([x0 + 8 + u * 34, y0 + h - 4 - u * (h - 12) + Math.sin(u * 7) * 3]); }
-      const shown = Math.floor(((t * 0.25) % 1.4) / 1.2 * path.length);
-      path.forEach(([px, py], i) => { if (i % 3 === 0 && i <= shown) k.P(px, py, 2, 1, "R"); });
-      const [ex, ey] = path[path.length - 1];
-      k.P(ex - 1, ey - 1, 1, 1, "R"); k.P(ex + 1, ey - 1, 1, 1, "R"); k.P(ex, ey, 1, 1, "R"); k.P(ex - 1, ey + 1, 1, 1, "R"); k.P(ex + 1, ey + 1, 1, 1, "R");
-      const ccx = x0 + w - 5, ccy = y0 + h - 4;
-      k.disc(ccx, ccy, 4, "z"); k.disc(ccx, ccy, 3, "#f2ead0");
-      const a = Math.sin(t * 1.4) * 0.5 - 0.8;
-      k.P(ccx + Math.round(Math.cos(a) * 2), ccy + Math.round(Math.sin(a) * 2), 1, 1, "R"); k.P(ccx, ccy, 1, 1, "o"); k.P(ccx - Math.round(Math.cos(a) * 2), ccy - Math.round(Math.sin(a) * 2), 1, 1, "g");
-    },
-    leaguelevel(it, t){
-      sky(it, t, true);
-      const {W, H} = it, k = kit(it), cx = W >> 1, gy = H - 4;
-      const hs = [4, 7, 10, 14, 18];
-      hs.forEach((h, i) => { const x = cx - 30 + i * 6, last = i === 4; k.P(x, gy - h, 4, h, last ? "y" : "q"); k.P(x, gy - h, 4, 1, last ? "h" : "l"); k.P(x + 3, gy - h + 1, 1, h - 1, last ? "z" : "s"); });
-      const ay = gy - 25 + Math.round(Math.sin(t * 2.4));
-      [[0, 1], [-1, 3], [-2, 5]].forEach(([dx, w], i) => k.P(cx - 6 + dx, ay + i, w, 1, "y")); k.P(cx - 6, ay + 3, 1, 3, "y");
-      k.spr(SPR.L, cx + 2, gy - 17); k.spr(SPR.V, cx + 6, gy - 17);
-      const dig = (rows, x, y) => rows.forEach((row, j) => { for (let i = 0; i < 3; i++) if (row[i] !== "."){ k.P(x + i * 2 + 1, y + j * 2 + 1, 2, 2, "q"); k.P(x + i * 2, y + j * 2, 2, 2, "y"); } });
-      dig(SPR.d6, cx + 11, gy - 19); dig(SPR.d0, cx + 19, gy - 19); dig(SPR.d0, cx + 27, gy - 19);
-      const fill = (t * 0.2) % 1;
-      k.P(cx + 2, gy - 6, 32, 3, "o"); k.P(cx + 3, gy - 5, Math.round(30 * fill), 1, "p"); k.P(cx + 3, gy - 5, Math.max(0, Math.round(30 * fill) - 1), 1, "l");
-      if (fill > 0.9) k.spark(cx + 33, gy - 5, 1);
-    },
-    newlook(it, t){
-      sky(it, t, false);
-      const {W, H} = it, k = kit(it), cx = W >> 1, x0 = cx - 30, y0 = 3, w = 38, h = H - 7;
-      k.P(x0, y0, w, h, "p"); k.P(x0 + 1, y0 + 1, w - 2, h - 2, "#0c0a13"); k.P(x0 + 1, y0 + 1, w - 2, 2, "q");
-      k.P(x0 + 2, y0 + 1, 1, 1, "y"); k.P(x0 + 4, y0 + 1, 1, 1, "p"); k.P(x0 + 6, y0 + 1, 1, 1, "w");
-      const icons = ["y", "", "R", "p", "", "l", "z", "w", "", "r"];
-      for (let i = 0; i < 10; i++){ const sx = x0 + 3 + (i % 5) * 7, sy = y0 + 5 + Math.floor(i / 5) * 7; k.P(sx, sy, 6, 6, "s"); k.P(sx + 1, sy + 1, 4, 4, "d"); if (icons[i]){ k.P(sx + 2, sy + 2, 2, 2, icons[i]); k.P(sx + 2, sy + 2, 1, 1, "w"); } }
-      const sel = Math.floor(t * 1.2) % 9;
-      for (let i = 0; i < 9; i++){ const sx = x0 + 3 + i * 4, sy = y0 + h - 6; k.P(sx, sy, 3, 3, i === sel ? "y" : "s"); if (i !== sel) k.P(sx + 1, sy + 1, 1, 1, i % 3 ? "q" : "l"); }
-      const wx = cx + 20, wy = Math.round(H / 2) - 1, seg = Math.floor(t * 1.5) % 6;
-      for (let a = 0; a < 6.28; a += 0.18){ const s = Math.floor(a / (6.28 / 6)); k.P(wx + Math.round(Math.cos(a) * 9), wy + Math.round(Math.sin(a) * 9), 1, 1, s === seg ? "y" : "p"); k.P(wx + Math.round(Math.cos(a) * 7), wy + Math.round(Math.sin(a) * 7), 1, 1, s === seg ? "z" : "s"); }
-      k.disc(wx, wy, 2, "y"); k.P(wx, wy, 1, 1, "h");
-      [0, 1, 2].forEach(i => { const bx = wx - 6 + i * 5, by = wy + 12, f = ((t * 0.4 + i * 0.33) % 1); if (by + 3 < H){ k.P(bx, by, 4, 3, "s"); k.P(bx, by + 3 - Math.round(f * 3), 4, Math.round(f * 3), "p"); } });
-    },
-    ultraspace(it, t){
-      const {ctx, W, H} = it, k = kit(it), cx = W >> 1, cy = H >> 1;
-      ctx.fillStyle = "#05040a"; ctx.fillRect(0, 0, W, H);
-      it.stars.forEach((s, i) => { const u = ((t * 0.15 * s.f + s.p) % 1), x = cx + (s.x - cx) * (1 - u), y = cy + (s.y - cy) * (1 - u); ctx.fillStyle = `rgba(236,232,255,${(0.2 + 0.6 * (1 - u)).toFixed(2)})`; ctx.fillRect(Math.round(x), Math.round(y), 1, 1); });
-      const cols = ["p", "r", "y", "q"];
-      for (let r = 12; r >= 1; r--){ const c = cols[(r + Math.floor(t * 4)) % 4]; for (let a = 0; a < 6.28; a += 0.5 / r){ k.P(cx + Math.round(Math.cos(a + t * 0.6) * r * 1.6), cy + Math.round(Math.sin(a + t * 0.6) * r * 0.9), 1, 1, c); } }
-      k.disc(cx, cy, 1, "w");
-      k.glow(cx, cy, 6, "rgba(255,240,180,0.25)");
-    },
-    newseries(it, t){
-      sky(it, t, false);
-      const {W, H} = it, k = kit(it), cx = W >> 1;
-      for (let x = 0; x < W; x++){ const m = Math.round(H * 0.45 + Math.sin(x * 0.11) * 4 + Math.sin(x * 0.27) * 2); k.P(x, m, 1, H - m, "#1c1433"); const hl = Math.round(H * 0.68 + Math.sin(x * 0.07 + 1) * 3); k.P(x, hl, 1, H - hl, "#2a1f4a"); k.P(x, hl, 1, 1, "s"); }
-      for (let y = Math.round(H * 0.62); y < H; y++){ const u = (y - H * 0.62) / (H * 0.38), w = 1 + Math.round(u * 9), off = Math.round(Math.sin(u * 3.2) * 6 * (1 - u)); k.P(cx - (w >> 1) + off, y, w, 1, u > 0.5 ? "g" : "#4b4470"); }
-      k.spr(SPR.badge, cx - 22, 4 + Math.round(Math.sin(t * 1.6)));
-      k.spr(SPR.badge, cx + 15, 6 + Math.round(Math.sin(t * 1.6 + 2)));
-      k.spark(cx - 19, 3 + Math.round(Math.sin(t * 1.6)), 0.5 + 0.5 * Math.sin(t * 2.6));
-      k.spr(SPR.trainer, cx - 2 + Math.round(Math.sin(t * 0.5) * 1), H - 8);
-    },
-    locked(it, t){
-      const {ctx, W, H} = it, k = kit(it), cx = W >> 1, cy = H >> 1;
-      ctx.fillStyle = "#07060c"; ctx.fillRect(0, 0, W, H);
-      it.cols.forEach((c, i) => { const y = ((t * c.v + c.o) % (H + 10)) - 5; for (let j = 0; j < 5; j++){ const yy = Math.round(y - j * 2); if (yy >= 0 && yy < H) k.P(i * 3 + 1, yy, 1, 1, j === 0 ? "q" : "#2a1f4a"); } });
-      k.glow(cx, cy + 1, 11, "rgba(255,201,40,0.07)");
-      k.spr(SPR.lock, cx - 5, cy - 5);
-    }
-  };
-
-  function draw(it, t){ if (it.W && SCENES[it.name]) SCENES[it.name](it, t); }
-  function sizeAll(){ items.forEach(it => { if (fit(it)) draw(it, performance.now() / 1000 + 10); }); }
-  sizeAll();
-  if ("ResizeObserver" in window){ const sceneRO = new ResizeObserver(sizeAll); items.forEach(it => sceneRO.observe(it.el)); }
-  else window.addEventListener("resize", sizeAll);
-  if (RM) return;
-  const sceneIO = new IntersectionObserver(es => es.forEach(e => { const it = items.find(x => x.el === e.target); if (it) it.vis = e.isIntersecting; }));
-  items.forEach(it => sceneIO.observe(it.el));
-  let lastScene = 0;
-  (function sceneLoop(now){
-    if (!document.hidden && now - lastScene > 90){ lastScene = now; items.forEach(it => { if (it.vis) draw(it, now / 1000 + 10); }); }
-    requestAnimationFrame(sceneLoop);
-  })(0);
-})();
-
-})();
+  });
+}
 </script>
 </body>
 </html>
