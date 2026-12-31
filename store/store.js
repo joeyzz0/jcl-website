@@ -58,7 +58,8 @@
   /** Tebex's own products, matched to ours by their name. What Tebex doesn't sell isn't shown, unless it's announced for an update (soon): then it can be looked at, not bought. */
   async function connect() {
     const sold = new Map(); for (const c of await ask(`/accounts/${TOKEN}/categories?includePackages=1`)) for (const p of c.packages ?? []) sold.set(same(p.name), p);
-    for (const p of ALL) { const t = sold.get(same(p.name)); if (t) { p.pack = t.ident ?? t.id; p.price = t.base_price; currency = t.currency; } else if (!p.soon) p.gone = true; }
+    for (const p of ALL) { if (p.next && sold.has(same(p.next.name))) Object.assign(p, p.next); const t = sold.get(same(p.name));          // a bundle that was renamed in Tebex
+      if (t) { p.pack = t.ident ?? t.id; p.price = t.base_price; currency = t.currency; } else if (!p.soon) p.gone = true; }
     cart = cart.filter(id => BY[id].pack); open = ALL.some(p => p.pack); if (!open) for (const p of ALL) delete p.gone;
   }
   async function checkout(name) {
