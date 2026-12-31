@@ -11,19 +11,26 @@
   const ALL = window.PRODUCTS, BY = Object.fromEntries(ALL.map(p => [p.id, p]));
   let open = false, currency = "USD";
   const money = n => new Intl.NumberFormat("en-US", {style: "currency", currency}).format(n);
-  const kind = p => p.id.startsWith("nickname") ? "names" : p.id.split("_")[0].replace(/^(badge|plate)$/, "$1s");
+  const kind = p => p.id.startsWith("nickname") ? "names" : p.id.split("_")[0].replace(/^(badge|plate|hat|trail|aura|effect)$/, "$1s").replace("back", "wings").replace("shoulder", "buddies");
 
   const SHELVES = [
     ["emotes", "Emote packs", "Wave, dance, sit down or celebrate. Everyone near you sees it. Use them with /emotes."],
     ["emojis", "Emoji packs", "Eight or twelve emojis in every pack, for chat. Type them like :gg: or pick them from the button beside the chat line."],
     ["names", "Nickname and name style", "Pick another name, give your own name some color, or do both."],
     ["badges", "Type badges", "A small round badge in front of your name, in chat too. Wear one at a time."],
-    ["plates", "Name plates", "A plate sits behind your name, over your head and in the player list. Wear one at a time."]];
-  const SETS = ["Dances and Shows", "Greetings and Feelings", "Battle and Sports", "Everyday and Adventure"];
+    ["plates", "Name plates", "A plate sits behind your name, over your head and in the player list. Wear one at a time."],
+    ["hats", "Hats", "Crowns, horns, ears and headphones, in 3D on your head. Wear one at a time."],
+    ["wings", "Wings and back pieces", "Wings that move with you, and other things to carry on your back. They don’t make you fly."],
+    ["buddies", "Shoulder buddies", "A small friend sits on your shoulder wherever you go."],
+    ["trails", "Trails", "They follow you as you walk."],
+    ["auras", "Auras", "They show around your battle partner while it’s out."],
+    ["effects", "Effects", "For throwing a ball, a catch, a teleport and a win. You can wear one of each."]];
+  const SETS = ["Dances and Shows", "Greetings and Feelings", "Battle and Sports", "Everyday and Adventure", "When You Catch", "When You Throw", "When You Teleport", "When You Win"];
+  const SQUARE = new Set(["hats", "wings", "buddies", "trails", "auras", "effects"]);
   const PICS = {emotes_all: ["emotes_dance_floor.webp", "emotes", 720, 150]};
   const pic = p => {
     const k = kind(p), [f, cls, w, h] = PICS[p.id] ?? (k === "emotes" ? [p.id + ".webp", "emotes", 720, 150] : k === "emojis" ? p.soon && !p.holds ? [p.id + ".webp", "emojis", 224, 56 * Math.ceil((/(\d+) emojis for/.exec(p.text)?.[1] ?? 12) / 4)] : [p.id + ".png", "emojis", 224, 112]
-      : k === "plates" && p.id !== "plate_all" ? [p.id + ".png", "plate", 252, 57] : [p.id + ".png", "badge", 64, 64]);
+      : k === "plates" && p.soon && !p.holds ? [p.id + ".webp", "plate", 252, 57] : SQUARE.has(k) || p.soon ? [p.id + ".webp", "square", 400, 400] : k === "plates" && p.id !== "plate_all" ? [p.id + ".png", "plate", 252, 57] : [p.id + ".png", "badge", 64, 64]);
     return `<img class="${cls}" src="../img/store/${f}" width="${w}" height="${h}" loading="lazy" alt="${esc(p.name)}">`;
   };
   const card = p => `<li class="item frame${p.holds ? " all" : ""}"><div class="shot">${pic(p)}</div><div class="body"><h3>${esc(p.name)}</h3><p>${esc(p.text)}</p><p class="price">${money(p.price)}</p><button class="btn gold" type="button" data-add="${p.id}" aria-label="Add ${esc(p.name)} to cart"></button></div></li>`;
@@ -48,7 +55,7 @@
 
   function shelves() {
     $("#shelves").innerHTML = SHELVES.map(([k, name, text], i) => { const l = ALL.filter(p => kind(p) === k && !p.gone); l.sort((a, b) => !!b.holds - !!a.holds || !!a.soon - !!b.soon);
-      const list = q => q.length ? `<ul class="items${k === "badges" ? " small" : ""}">${q.map(card).join("")}</ul>` : "", sets = [...new Set(ALL.filter(p => kind(p) === k && p.set).map(p => p.set))].sort((a, b) => SETS.indexOf(a) - SETS.indexOf(b));          // the emote packs stand in sets
+      const list = q => q.length ? `<ul class="items${k === "badges" ? " small" : SQUARE.has(k) ? " pics" : ""}">${q.map(card).join("")}</ul>` : "", sets = [...new Set(ALL.filter(p => kind(p) === k && p.set).map(p => p.set))].sort((a, b) => SETS.indexOf(a) - SETS.indexOf(b));          // the emote packs stand in sets
       return l.length ? `<section class="band${i % 2 ? "" : " dark"}" id="${k}"><div class="in"><p class="path">store/${k}/</p><h2>${name}</h2><p class="intro">${esc(text)}</p>${list(l.filter(p => !p.set))}${sets.map(n => { const q = list(l.filter(p => p.set === n)); return q && `<h3 class="set">${esc(n)}</h3>${q}`; }).join("")}</div></section>` : ""; }).join("");
   }
 
