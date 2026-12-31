@@ -564,7 +564,7 @@ footer p{max-width:80ch}
     <h2>Every change in 2.3</h2>
     <p class="intro">The full patch notes for Update 2.3, with 2.2 and 2.1 below.</p>
     <div class="log">
-<details open><summary>Update 2.3<small>124 changes</small></summary>
+<details open><summary>Update 2.3<small>125 changes</small></summary>
 <h4>Find Your Way</h4>
 <ul><li><code>/discover</code>: everything big in the League on one page, with a check mark on what you've tried. Every 5 things pay a key</li>
 <li>One thing you haven't tried shows at the top of your screen once a day</li>
@@ -695,7 +695,8 @@ footer p{max-width:80ch}
 <h4>Store</h4>
 <ul><li>8 new emote packs with 56 emotes: Gym Day, Stage Show, Silly Business, Acrobat, Adventurer, Royal Court, Party Time and Everyday Life</li>
 <li>4 new emoji packs with 48 emojis: Snack Bar, Party On, Weather Report and Little Critters</li>
-<li>Try these on already. They aren't in the store yet: 14 name plates, 16 hats, 16 wings and back pieces, 10 shoulder buddies, 8 trails, 8 auras and 24 effects</li></ul>
+<li><b>Emote Wheel:</b> hold the key left of 1, point at an emote and let go. Pick your eight in <code>/emotes wheel</code></li>
+<li>Also new: 14 name plates, 16 hats, 16 wings and back pieces, 10 shoulder buddies, 8 trails, 8 auras and 24 effects. You can try on all of them in <code>/store</code></li></ul>
 <h4>Big Fixes</h4>
 <ul><li>Jumping while stunned doesn't throw you into the sky anymore</li>
 <li>Splash potions brewed with the Mismagius Witch Hat don't freeze the server</li>
@@ -1354,7 +1355,7 @@ footer p{max-width:80ch}
 <script>
 {
   // The pack every download button serves. For a new release, change these three values.
-  const PACK = {version: "2.3", zip: 296, mrpack: 338}; // sizes in MB
+  const PACK = {version: "2.3.1", zip: 296, mrpack: 338}; // sizes in MB
   const OPENS = Date.UTC(2026, 11, 26, 20); // December 26, 3 PM EST
 
   const $$ = s => document.querySelectorAll(s), $ = s => document.querySelector(s);
