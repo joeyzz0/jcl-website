@@ -31,7 +31,7 @@
   const pic = p => {
     const k = kind(p), [f, cls, w, h] = PICS[p.id] ?? (k === "emotes" ? [p.id + ".webp", "emotes", 720, 150] : k === "emojis" ? p.soon && !p.holds ? [p.id + ".webp", "emojis", 224, 56 * Math.ceil((/(\d+) emojis for/.exec(p.text)?.[1] ?? 12) / 4)] : [p.id + ".png", "emojis", 224, 112]
       : k === "plates" && p.soon && !p.holds ? [p.id + ".webp", "plate", 252, 57] : SQUARE.has(k) || p.soon ? [p.id + ".webp", "square", 400, 400] : k === "plates" && p.id !== "plate_all" ? [p.id + ".png", "plate", 252, 57] : [p.id + ".png", "badge", 64, 64]);
-    return `<img class="${cls}" src="../img/store/${f}" width="${w}" height="${h}" loading="lazy" alt="${esc(p.name)}">`;
+    return `<img class="${cls}" src="../img/store/${f}?v=2" width="${w}" height="${h}" loading="lazy" alt="${esc(p.name)}">`;
   };
   const card = p => `<li class="item frame${p.holds ? " all" : ""}"><div class="shot">${pic(p)}</div><div class="body"><h3>${esc(p.name)}</h3><p>${esc(p.text)}</p><p class="price">${money(p.price)}</p><button class="btn gold" type="button" data-add="${p.id}" aria-label="Add ${esc(p.name)} to cart"></button></div></li>`;
 
