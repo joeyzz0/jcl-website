@@ -70,9 +70,11 @@
     for (const p of ALL) { const t = sold.get(same(p.name)); if (t) { p.pack = t.ident ?? t.id; p.price = t.base_price; currency = t.currency; } else if (!p.soon) p.gone = true; }
     cart = cart.filter(id => BY[id].pack); open = ALL.some(p => p.pack); if (!open) for (const p of ALL) delete p.gone;
   }
-  async function checkout(name) {
+  async function checkout(name, code) {
     const here = location.origin + location.pathname, basket = await ask(`/accounts/${TOKEN}/baskets`, {username: name, complete_url: here + "?done=1", cancel_url: here + "#cart", complete_auto_redirect: true});
     let last = basket; for (const id of cart) last = await ask(`/baskets/${basket.ident}/packages`, {package_id: BY[id].pack, quantity: 1});
+    if (code) try { await ask(`/accounts/${TOKEN}/baskets/${basket.ident}/coupons`, {coupon_code: code}); }          // Tebex knows which codes work and until when
+      catch (x) { if (x instanceof TypeError || x.status >= 500) throw x; throw Object.assign(new Error("That promo code doesn’t work. Check the spelling, or leave the box empty."), {code: true}); }
     const to = last.links?.checkout ?? basket.links?.checkout; if (!to?.startsWith("https://")) throw new Error("Tebex gave no checkout page. Please try again."); location.href = to;
   }
 
@@ -82,7 +84,7 @@
     if (!/^[A-Za-z0-9_]{3,16}$/.test(name)) { err.textContent = "Type your Minecraft: Java Edition name."; $("#name").focus(); return; }
     if (!$("#ok").checked) { err.textContent = "Tick the box to go on."; $("#ok").focus(); return; }
     go.disabled = true; go.textContent = "One moment...";
-    try { await checkout(name); } catch (x) { err.textContent = x instanceof TypeError ? "Tebex can’t be reached right now. Nothing was charged." : x.message; go.disabled = false; go.textContent = "Check out"; }
+    try { await checkout(name, $("#code").value.trim().toUpperCase()); } catch (x) { if (x.code) $("#code").focus(); err.textContent = x instanceof TypeError ? "Tebex can’t be reached right now. Nothing was charged." : x.message; go.disabled = false; go.textContent = "Check out"; }
   });
   addEventListener("pageshow", () => { $("#go").disabled = false; $("#go").textContent = "Check out"; });          // back from Tebex with the back button
 

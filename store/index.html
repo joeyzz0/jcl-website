@@ -14,7 +14,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Silkscreen:wght@400;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="site.css"><link rel="stylesheet" href="store.css?v=2">
+<link rel="stylesheet" href="site.css"><link rel="stylesheet" href="store.css?v=3">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -69,6 +69,9 @@
       <label for="name">Your Minecraft name</label>
       <input id="name" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="16">
       <p class="fine">Check the spelling. Everything in this order goes to this player.</p>
+      <label for="code">Promo code <span class="opt">(optional)</span></label>
+      <input id="code" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="40">
+      <p class="fine">Your discount shows on the next page, before you pay.</p>
       <label class="check"><input type="checkbox" id="ok"> <span>I’m 18 or older, or my parent or guardian said yes to this purchase. I’ve read the <a href="#rules">store rules</a>.</span></label>
       <p class="err" id="err" role="alert"></p>
       <button class="btn gold wide" id="go">Check out</button>
@@ -98,6 +101,6 @@
   <p>NOT AN OFFICIAL MINECRAFT PRODUCT. NOT APPROVED BY OR ASSOCIATED WITH MOJANG OR MICROSOFT. Not affiliated with Nintendo, Game Freak, The Pokémon Company or the Cobblemon team.</p>
 </div></footer>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
-<script src="products.js?v=2"></script><script src="store.js?v=2"></script>
+<script src="products.js?v=3"></script><script src="store.js?v=3"></script>
 </body>
 </html>

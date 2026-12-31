@@ -58,3 +58,6 @@ form .check{display:flex;gap:12px;align-items:flex-start;padding:14px 0 6px;colo
 }
 @media (max-width:1060px){.items.pics{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media (max-width:720px){.items.pics{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.items.pics .item.all .shot{max-height:300px}}
+.opt{color:var(--muted);font-weight:400}
+#code{text-transform:uppercase}
+#pay label[for=code]{display:block;margin-top:18px}
