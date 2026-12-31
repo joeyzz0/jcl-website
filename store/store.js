@@ -2,7 +2,8 @@
 {
   // The store's PUBLIC token from creator.tebex.io > Developers > API Keys. It's meant to be seen by everybody. Never put the private key here.
   // While it's empty, the page says the store opens soon and nothing can be bought.
-  const TOKEN = "";
+  // A product with soon: "2.3" needs that update in the game. Add it in Tebex once the update is out, and its button works by itself.
+  const TOKEN = "15pf9-d9fdff5fcb0fd96b261887da5cdb304931b8b383";
   const API = "https://headless.tebex.io/api";
 
   const $ = s => document.querySelector(s), esc = s => String(s).replace(/[&<>"']/g, c => ({"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"})[c]);
@@ -14,13 +15,13 @@
 
   const SHELVES = [
     ["emotes", "Emote packs", "Wave, dance, sit down or celebrate. Everyone near you sees it. Use them with /emotes."],
-    ["emojis", "Emoji packs", "Eight emojis in every pack, for chat. Type them like :gg: or pick them from the button beside the chat line."],
+    ["emojis", "Emoji packs", "Eight or twelve emojis in every pack, for chat. Type them like :gg: or pick them from the button beside the chat line."],
     ["names", "Nickname and name style", "Pick another name, give your own name some color, or do both."],
     ["badges", "Type badges", "A small round badge in front of your name, in chat too. Wear one at a time."],
     ["plates", "Name plates", "A plate sits behind your name, over your head and in the player list. Wear one at a time."]];
   const PICS = {emotes_all: ["emotes_dance_floor.webp", "emotes", 720, 150]};
   const pic = p => {
-    const k = kind(p), [f, cls, w, h] = PICS[p.id] ?? (k === "emotes" ? [p.id + ".webp", "emotes", 720, 150] : k === "emojis" ? [p.id + ".png", "emojis", 224, 112]
+    const k = kind(p), [f, cls, w, h] = PICS[p.id] ?? (k === "emotes" ? [p.id + ".webp", "emotes", 720, 150] : k === "emojis" ? p.soon ? [p.id + ".webp", "emojis", 224, 56 * Math.ceil((/(\d+) emojis for/.exec(p.text)?.[1] ?? 12) / 4)] : [p.id + ".png", "emojis", 224, 112]
       : k === "plates" && p.id !== "plate_all" ? [p.id + ".png", "plate", 252, 57] : [p.id + ".png", "badge", 64, 64]);
     return `<img class="${cls}" src="../img/store/${f}" width="${w}" height="${h}" loading="lazy" alt="${esc(p.name)}">`;
   };
@@ -37,7 +38,7 @@
   }
   function show() {
     $("#n").textContent = cart.length;
-    for (const b of document.querySelectorAll("[data-add]")) { const id = b.dataset.add; b.disabled = !open; b.textContent = !open ? "Opens soon" : cart.includes(id) ? "In your cart" : covered(id) ? "Part of your bundle" : "Add to cart"; }
+    for (const b of document.querySelectorAll("[data-add]")) { const id = b.dataset.add; const later = BY[id].soon && !BY[id].pack; b.disabled = !open || later; b.textContent = later ? "Coming in " + BY[id].soon : !open ? "Opens soon" : cart.includes(id) ? "In your cart" : covered(id) ? "Part of your bundle" : "Add to cart"; }
     const on = open && cart.length > 0; $("#empty").hidden = on; $("#full").hidden = !on; $("#empty").textContent = open ? "Your cart is empty." : "You can fill it once the store is open.";
     $("#lines").innerHTML = cart.map(id => `<li><span>${esc(BY[id].name)}</span><b>${money(BY[id].price)}</b><button class="btn" type="button" data-drop="${id}" aria-label="Remove ${esc(BY[id].name)}">Remove</button></li>`).join("");
     $("#total").textContent = money(cart.reduce((n, id) => n + BY[id].price, 0));
@@ -45,7 +46,7 @@
   let timer; function toast(s) { const t = $("#toast"); t.textContent = s; t.classList.add("on"); clearTimeout(timer); timer = setTimeout(() => t.classList.remove("on"), 2500); }
 
   function shelves() {
-    $("#shelves").innerHTML = SHELVES.map(([k, name, text], i) => { const l = ALL.filter(p => kind(p) === k && !p.gone); l.sort((a, b) => !!b.holds - !!a.holds);
+    $("#shelves").innerHTML = SHELVES.map(([k, name, text], i) => { const l = ALL.filter(p => kind(p) === k && !p.gone); l.sort((a, b) => !!b.holds - !!a.holds || !!a.soon - !!b.soon);
       return l.length ? `<section class="band${i % 2 ? "" : " dark"}" id="${k}"><div class="in"><p class="path">store/${k}/</p><h2>${name}</h2><p class="intro">${esc(text)}</p><ul class="items${k === "badges" ? " small" : ""}">${l.map(card).join("")}</ul></div></section>` : ""; }).join("");
   }
 
@@ -54,11 +55,11 @@
     const r = await fetch(API + path, body ? {method: "POST", headers: {"Content-Type": "application/json"}, body: JSON.stringify(body)} : {}), v = await r.json().catch(() => ({}));
     if (!r.ok) throw Object.assign(new Error(v.detail || v.title || "Tebex answered with error " + r.status), {status: r.status}); return v.data ?? v;
   }
-  /** Tebex's own products, matched to ours by their name. What Tebex doesn't sell isn't shown. */
+  /** Tebex's own products, matched to ours by their name. What Tebex doesn't sell isn't shown, unless it's announced for an update (soon): then it can be looked at, not bought. */
   async function connect() {
     const sold = new Map(); for (const c of await ask(`/accounts/${TOKEN}/categories?includePackages=1`)) for (const p of c.packages ?? []) sold.set(same(p.name), p);
-    for (const p of ALL) { const t = sold.get(same(p.name)); if (t) { p.pack = t.ident ?? t.id; p.price = t.base_price; currency = t.currency; } else p.gone = true; }
-    cart = cart.filter(id => !BY[id].gone); open = ALL.some(p => !p.gone); if (!open) for (const p of ALL) delete p.gone;
+    for (const p of ALL) { const t = sold.get(same(p.name)); if (t) { p.pack = t.ident ?? t.id; p.price = t.base_price; currency = t.currency; } else if (!p.soon) p.gone = true; }
+    cart = cart.filter(id => BY[id].pack); open = ALL.some(p => p.pack); if (!open) for (const p of ALL) delete p.gone;
   }
   async function checkout(name) {
     const here = location.origin + location.pathname, basket = await ask(`/accounts/${TOKEN}/baskets`, {username: name, complete_url: here + "?done=1", cancel_url: here + "#cart", complete_auto_redirect: true});

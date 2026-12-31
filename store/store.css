@@ -15,7 +15,7 @@ h1{font-size:clamp(26px,4.4vw,54px);line-height:1.08;text-shadow:3px 3px 0 var(-
 .shot img{image-rendering:pixelated;max-width:none}
 .shot .badge{width:64px;height:64px}
 .shot .plate{width:252px;height:57px}
-.shot .emojis{width:224px;height:112px;margin:18px 0}
+.shot .emojis{width:224px;height:auto;margin:18px 0}
 .shot .emotes{width:100%;height:auto;image-rendering:auto}
 .item .body{display:flex;flex-direction:column;flex:1;padding:18px 20px 20px}
 .item.all .body{padding:24px 28px}
