@@ -53,5 +53,5 @@ window.PRODUCTS = [
   {"id": "emojis_trainer", "name": "Trainer Life Emojis", "text": "For everything that happens in a battle. 8 emojis for chat.", "price": 3.0},
   {"id": "emojis_pond", "name": "Pond Friends Emojis", "text": "A frog and a duck with a lot of feelings. 8 emojis for chat.", "price": 3.0},
   {"id": "emojis_snacks", "name": "Snack Time Emojis", "text": "Something warm, something sweet. 8 emojis for chat.", "price": 3.0},
-  {"id": "emojis_all", "name": "All 5 Emoji Packs", "text": "Every emoji pack.", "price": 11.99, "holds": ["emojis_possum", "emojis_classics", "emojis_trainer", "emojis_pond", "emojis_snacks"]}
+  {"id": "emojis_all", "name": "All 5 Emoji Packs", "text": "Every emoji pack, 40 emojis in all.", "price": 11.99, "holds": ["emojis_possum", "emojis_classics", "emojis_trainer", "emojis_pond", "emojis_snacks"]}
 ];
