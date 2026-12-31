@@ -1,0 +1,20 @@
+name: Release 2.2 pack
+on:
+  push:
+    branches: [tmp-release-2.2]
+permissions:
+  contents: write
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Join, verify, publish
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          test -f parts/ready
+          mkdir out
+          python3 join.py
+          gh release create v2.2 out/* --repo "$GITHUB_REPOSITORY" --target main --title "Joey's Cobblemon League 2.2" --notes "Get the installer at https://joeyscobblemonleague.com. It installs the pack and keeps it up to date. By hand: ZIP for the CurseForge app, MRPACK for the Modrinth App or Prism."
