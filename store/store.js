@@ -38,7 +38,7 @@
   }
   function show() {
     $("#n").textContent = cart.length;
-    for (const b of document.querySelectorAll("[data-add]")) { const id = b.dataset.add; const later = BY[id].soon && !BY[id].pack; b.disabled = !open || later; b.textContent = later ? "Coming in " + BY[id].soon : !open ? "Opens soon" : cart.includes(id) ? "In your cart" : covered(id) ? "Part of your bundle" : "Add to cart"; }
+    for (const b of document.querySelectorAll("[data-add]")) { const id = b.dataset.add; const later = BY[id].soon && !BY[id].pack; b.disabled = !open || later; b.textContent = later ? "Coming soon" : !open ? "Opens soon" : cart.includes(id) ? "In your cart" : covered(id) ? "Part of your bundle" : "Add to cart"; }
     const on = open && cart.length > 0; $("#empty").hidden = on; $("#full").hidden = !on; $("#empty").textContent = open ? "Your cart is empty." : "You can fill it once the store is open.";
     $("#lines").innerHTML = cart.map(id => `<li><span>${esc(BY[id].name)}</span><b>${money(BY[id].price)}</b><button class="btn" type="button" data-drop="${id}" aria-label="Remove ${esc(BY[id].name)}">Remove</button></li>`).join("");
     $("#total").textContent = money(cart.reduce((n, id) => n + BY[id].price, 0));
