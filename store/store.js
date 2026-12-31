@@ -19,9 +19,10 @@
     ["names", "Nickname and name style", "Pick another name, give your own name some color, or do both."],
     ["badges", "Type badges", "A small round badge in front of your name, in chat too. Wear one at a time."],
     ["plates", "Name plates", "A plate sits behind your name, over your head and in the player list. Wear one at a time."]];
+  const SETS = ["Dances and Shows", "Greetings and Feelings", "Battle and Sports", "Everyday and Adventure"];
   const PICS = {emotes_all: ["emotes_dance_floor.webp", "emotes", 720, 150]};
   const pic = p => {
-    const k = kind(p), [f, cls, w, h] = PICS[p.id] ?? (k === "emotes" ? [p.id + ".webp", "emotes", 720, 150] : k === "emojis" ? p.soon ? [p.id + ".webp", "emojis", 224, 56 * Math.ceil((/(\d+) emojis for/.exec(p.text)?.[1] ?? 12) / 4)] : [p.id + ".png", "emojis", 224, 112]
+    const k = kind(p), [f, cls, w, h] = PICS[p.id] ?? (k === "emotes" ? [p.id + ".webp", "emotes", 720, 150] : k === "emojis" ? p.soon && !p.holds ? [p.id + ".webp", "emojis", 224, 56 * Math.ceil((/(\d+) emojis for/.exec(p.text)?.[1] ?? 12) / 4)] : [p.id + ".png", "emojis", 224, 112]
       : k === "plates" && p.id !== "plate_all" ? [p.id + ".png", "plate", 252, 57] : [p.id + ".png", "badge", 64, 64]);
     return `<img class="${cls}" src="../img/store/${f}" width="${w}" height="${h}" loading="lazy" alt="${esc(p.name)}">`;
   };
@@ -47,7 +48,8 @@
 
   function shelves() {
     $("#shelves").innerHTML = SHELVES.map(([k, name, text], i) => { const l = ALL.filter(p => kind(p) === k && !p.gone); l.sort((a, b) => !!b.holds - !!a.holds || !!a.soon - !!b.soon);
-      return l.length ? `<section class="band${i % 2 ? "" : " dark"}" id="${k}"><div class="in"><p class="path">store/${k}/</p><h2>${name}</h2><p class="intro">${esc(text)}</p><ul class="items${k === "badges" ? " small" : ""}">${l.map(card).join("")}</ul></div></section>` : ""; }).join("");
+      const list = q => q.length ? `<ul class="items${k === "badges" ? " small" : ""}">${q.map(card).join("")}</ul>` : "", sets = [...new Set(ALL.filter(p => kind(p) === k && p.set).map(p => p.set))].sort((a, b) => SETS.indexOf(a) - SETS.indexOf(b));          // the emote packs stand in sets
+      return l.length ? `<section class="band${i % 2 ? "" : " dark"}" id="${k}"><div class="in"><p class="path">store/${k}/</p><h2>${name}</h2><p class="intro">${esc(text)}</p>${list(l.filter(p => !p.set))}${sets.map(n => { const q = list(l.filter(p => p.set === n)); return q && `<h3 class="set">${esc(n)}</h3>${q}`; }).join("")}</div></section>` : ""; }).join("");
   }
 
   // ---- Tebex
@@ -58,8 +60,7 @@
   /** Tebex's own products, matched to ours by their name. What Tebex doesn't sell isn't shown, unless it's announced for an update (soon): then it can be looked at, not bought. */
   async function connect() {
     const sold = new Map(); for (const c of await ask(`/accounts/${TOKEN}/categories?includePackages=1`)) for (const p of c.packages ?? []) sold.set(same(p.name), p);
-    for (const p of ALL) { if (p.next && sold.has(same(p.next.name))) Object.assign(p, p.next); const t = sold.get(same(p.name));          // a bundle that was renamed in Tebex
-      if (t) { p.pack = t.ident ?? t.id; p.price = t.base_price; currency = t.currency; } else if (!p.soon) p.gone = true; }
+    for (const p of ALL) { const t = sold.get(same(p.name)); if (t) { p.pack = t.ident ?? t.id; p.price = t.base_price; currency = t.currency; } else if (!p.soon) p.gone = true; }
     cart = cart.filter(id => BY[id].pack); open = ALL.some(p => p.pack); if (!open) for (const p of ALL) delete p.gone;
   }
   async function checkout(name) {
