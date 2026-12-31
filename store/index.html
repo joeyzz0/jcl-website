@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Store | Joey’s Cobblemon League</title>
+<meta name="description" content="Emotes, emojis, badges, name plates and nicknames for Joey’s Cobblemon League. Looks only, never pay-to-win.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#ece7f8" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#09070e" media="(prefers-color-scheme: dark)">
+<meta property="og:title" content="Store | Joey’s Cobblemon League">
+<meta property="og:description" content="Emotes, emojis, badges, name plates and nicknames. Looks only, never pay-to-win.">
+<meta property="og:image" content="https://joeyscobblemonleague.com/img/share.jpg">
+<meta property="og:url" content="https://joeyscobblemonleague.com/store/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Silkscreen:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="site.css"><link rel="stylesheet" href="store.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <div class="titlebar">
+    <div class="dots" aria-hidden="true"><i></i><i></i><i></i></div>
+    <a class="crumbs" href="../">jcl / <b>store</b></a>
+    <a class="btn gold cartbtn" href="#cart">Cart (<span id="n">0</span>)</a>
+  </div>
+  <nav class="tabs" aria-label="Store">
+    <a href="../"><span class="fi o"></span>back to the site</a>
+    <a href="#emotes"><span class="fi y"></span>emotes/</a>
+    <a href="#emojis"><span class="fi y"></span>emojis/</a>
+    <a href="#names"><span class="fi"></span>names/</a>
+    <a href="#badges"><span class="fi"></span>badges/</a>
+    <a href="#plates"><span class="fi"></span>plates/</a>
+    <a href="#cart"><span class="fi o"></span>cart.json</a>
+    <a href="#rules"><span class="fi"></span>rules.md</a>
+  </nav>
+</header>
+
+<main id="main">
+<section class="band first"><div class="in">
+  <p class="path">src/store/</p>
+  <div id="thanks" hidden>
+    <h1>Thank you!</h1>
+    <p class="intro">Your order arrives in game within a few minutes, or the next time you join. Open <code>/store</code> in game to use what you bought, <code>/emotes</code> for emotes and <code>/nickname</code> for your name.</p>
+    <p class="intro">Tebex sends you a receipt by email. Keep it: it has your order number.</p>
+  </div>
+  <div id="hello">
+    <h1>The League Store</h1>
+    <p class="intro">Emotes, emojis, badges, name plates and nicknames. Everything here only changes how you look. Nothing gives an advantage, and you can look at all of it in game first with <code>/store</code>.</p>
+    <p class="intro">You buy each thing once and keep it, even when the world resets.</p>
+  </div>
+  <div class="soon" id="soon" role="status"><b>The store opens soon</b>You can look around already. Watch the <a href="https://discord.gg/QgD4WfJ9t6" target="_blank" rel="noopener">Discord</a> for the opening.</div>
+  <noscript><p class="soon">The store needs JavaScript. Turn it on and reload the page.</p></noscript>
+</div></section>
+<div id="shelves"></div>
+
+<section class="band dark" id="cart"><div class="in">
+  <p class="path">store/cart.json</p><h2>Your cart</h2>
+  <p class="intro" id="empty">Your cart is empty.</p>
+  <div class="cart" id="full" hidden>
+    <div><ul class="lines" id="lines"></ul><p class="total">Total <b id="total"></b></p><p class="fine">Tebex adds sales tax at checkout where the law asks for it.</p></div>
+    <form class="panel frame" id="pay" novalidate>
+      <label for="name">Your Minecraft name</label>
+      <input id="name" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="16">
+      <p class="fine">Check the spelling. Everything in this order goes to this player.</p>
+      <label class="check"><input type="checkbox" id="ok"> <span>I’m 18 or older, or my parent or guardian said yes to this purchase. I’ve read the <a href="#rules">store rules</a>.</span></label>
+      <p class="err" id="err" role="alert"></p>
+      <button class="btn gold wide" id="go">Check out</button>
+      <p class="fine">You pay on Tebex’s own page. We never see your card.</p>
+    </form>
+  </div>
+</div></section>
+
+<section class="band legal" id="rules"><div class="in">
+  <p class="path">store/rules.md</p><h2>Store rules</h2>
+  <ul>
+    <li>Tebex runs the checkout. It’s the seller of record, handles your payment and tax, and sends your receipt.</li>
+    <li>What you buy belongs to one Minecraft account on this server. It can’t be traded, sold or moved to another player, and it has no value in money.</li>
+    <li>It stays yours when the world resets.</li>
+    <li>Something wrong with an order, or bought by mistake? Message staff on <a href="https://discord.gg/QgD4WfJ9t6" target="_blank" rel="noopener">Discord</a> with your order number. When an order is refunded or its payment is disputed, its items are taken back.</li>
+    <li>Buying something doesn’t change the server rules for you. A ban still counts, and it isn’t a reason for a refund.</li>
+    <li>Nicknames can’t insult anyone, pretend to be somebody else or look like staff. Your real name still shows when someone hovers over the nickname. Staff can take the nickname away from anyone who breaks this.</li>
+    <li>If you’re under 18, ask a parent or guardian before you buy.</li>
+  </ul>
+  <h3>Privacy</h3>
+  <p>Your cart stays in your own browser. The Minecraft name you type goes to Tebex with your order. Tebex gets your payment details and email (<a href="https://www.tebex.io/legal/privacy" target="_blank" rel="noopener">Tebex’s privacy policy</a>). The game server gets your name, your Minecraft account ID, your order number and what you bought.</p>
+</div></section>
+</main>
+
+<footer><div class="in">
+  <p class="big">Thank you for keeping the server running.</p>
+  <nav aria-label="Links"><a href="../">Back to the site</a><a href="https://discord.gg/QgD4WfJ9t6" target="_blank" rel="noopener">Discord</a><a href="../#legal">Privacy, terms and credits</a></nav>
+  <p>NOT AN OFFICIAL MINECRAFT PRODUCT. NOT APPROVED BY OR ASSOCIATED WITH MOJANG OR MICROSOFT. Not affiliated with Nintendo, Game Freak, The Pokémon Company or the Cobblemon team.</p>
+</div></footer>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script src="products.js"></script><script src="store.js"></script>
+</body>
+</html>
