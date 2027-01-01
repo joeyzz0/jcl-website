@@ -564,7 +564,7 @@ footer p{max-width:80ch}
     <h2>Every change in 2.3</h2>
     <p class="intro">The full patch notes for Update 2.3, with 2.2 and 2.1 below.</p>
     <div class="log">
-<details open><summary>Update 2.3<small>125 changes</small></summary>
+<details open><summary>Update 2.3<small>138 changes</small></summary>
 <h4>Find Your Way</h4>
 <ul><li><code>/discover</code>: everything big in the League on one page, with a check mark on what you've tried. Every 5 things pay a key</li>
 <li>One thing you haven't tried shows at the top of your screen once a day</li>
@@ -586,17 +586,22 @@ footer p{max-width:80ch}
 <li><strong>Ranged:</strong> Greninja's Water Shuriken, Dragapult's Dragon Darts, Leavanny's Threadbow, Vikavolt's Rail Cannon</li></ul>
 <h4>Z-A Combat</h4>
 <ul><li>New menu, on <code>/za</code> or Alt+J: who to lock on to first, Hunt Mode, the camera, damage numbers, and whether wild Pokémon may attack first. It remembers your choices</li>
+<li><strong>Mega Evolution:</strong> press J when the bar is full. While it drains, your Pokémon has its Mega stats and every move is a plus move</li>
+<li><strong>Dash</strong> (it was a roll) works everywhere now: tap Ctrl twice</li>
 <li><strong>Hunt Mode</strong>, on Shift+Z: your Pokémon fights what's near by itself. It leaves shinies, Alphas and species you still need</li>
 <li>You can target players anywhere PvP is on, towns too, even if they're busy with a wild Pokémon. Outside arenas and Battle Towers nobody dies or loses anything</li>
 <li>If you can't target someone, Z says why</li>
-<li>The lock-on filter picks who comes first now. It no longer hides everyone else</li>
-<li>Wild Pokémon leave you alone while you're AFK, and their hits can't kill you on Hard</li></ul>
+<li>The lock-on filter picks who comes first now. It doesn't hide everyone else</li>
+<li>Wild Pokémon leave you alone while you're AFK, and their hits can't kill you on Hard</li>
+<li>Sleeping Pokémon wake up for a fight</li></ul>
 <h4>PvP and Fighting</h4>
 <ul><li>Tasks, quests and trinkets that ask for wins against players count Pokémon battles, Z-A Combat and regular PvP</li>
-<li>A Z-A win pays League XP like a battle win</li>
+<li>A Z-A win pays League XP like a battle win, and beating wild Pokémon gives Minecraft EXP</li>
+<li><strong>Minecraft EXP for more:</strong> catching, hatching, evolving, raids, bounties, jobs, treasures, Pokéstops and harvesting all give it</li>
+<li>Wild trainers come in every level and play better or worse, whatever level you are</li>
 <li>Against players: one heirloom move every 2 seconds, and ranged moves don't get melee bonuses anymore</li>
 <li>Area moves skip your guild, people standing by and everyone's pets</li>
-<li>New on your screen: a stun bar, a dodge ring, an arrow to a target behind you, a low health warning, 3-2-1-Go in duels and a siege countdown</li>
+<li>New on your screen: a stun bar, a dash ring, an arrow to a target behind you, a low health warning, 3-2-1-Go in duels and a siege countdown</li>
 <li>Stuns last 1 second at most, once every 10 seconds</li></ul>
 <h4>Weapons and Gear</h4>
 <ul><li>All 16 right-click weapon moves have their own effects and sounds, and hit harder</li>
@@ -606,21 +611,24 @@ footer p{max-width:80ch}
 <li>Faster Pokémon reach their target sooner in Z-A Combat</li>
 <li>Mending repairs items below half durability with your EXP</li>
 <li>Cosmetic Armor: hide any piece with the switch next to it. You keep the protection</li>
-<li>The Enchantment Library has its own look and shows up in JEI</li></ul>
+<li>Enchantment Library: a new look, tabs for weapons, tools and armor, and every enchantment says what it does, what it goes on and how many points it takes</li></ul>
 <h4>Battle Towers and Guilds</h4>
 <ul><li>Rivals you beat really die now, and can't come back for 15 seconds</li>
 <li>Your guild holds a tower for 8 hours, up from 6, with no limit on the bonus for holding many. It stays yours even if nobody visits it</li>
 <li>The ring is easy to see, follows the street, and shows while you protect a tower you just took</li>
 <li>New: Guild Storage, a box shared by officers and the owner. Every guild level adds a page. Open it from <code>/guild</code></li>
-<li>The Guild Bank is now the Guild Treasury</li></ul>
+<li>The Guild Bank is now the Guild Treasury</li>
+<li>Your screen shows a guild's land in that guild's color</li></ul>
 <h4>Raids and Mounts</h4>
 <ul><li>3 in 10 Tera raids have a random Tera Type, and the Pokémon you catch keeps it</li>
 <li>Recoil moves hurt you as much as in a normal battle</li>
+<li>Alolan Exeggutor fits on your screen in raids and menus</li>
 <li>Leave a raid before fighting, and you can still do it later</li>
 <li>Raid money comes by mail if you're disconnected when your raid is won</li>
 <li>Get on and off your mount anywhere, even in midair or water. High up, R brings out a flying mount right under you</li></ul>
 <h4>Story Regions</h4>
-<ul><li>You can fish, so all six jobs that need it can be finished</li>
+<ul><li>Z-A Combat works in every region once you have its first Gym Badge</li>
+<li>You can fish, so all six jobs that need it can be finished</li>
 <li>Ender Chests in Pokémon Centers work from the start. Until you're Champion they hold that region's things</li>
 <li>Shop clerks buy your items and sell backpacks, bigger ones with more badges</li>
 <li>Celadon's Department Store sells evolution stones</li>
@@ -674,10 +682,14 @@ footer p{max-width:80ch}
 <li>The training flight ends even if you miss its wormhole</li>
 <li><code>/warpride outfit</code> doesn't charge you for a set you already have</li></ul>
 <h4>Menus and Screen</h4>
-<ul><li><strong>Lock your items:</strong> point at one in your inventory and press L. It can't be dropped, moved, sorted or sold until you unlock it. A small padlock shows on it</li>
+<ul><li><strong>Lock your items:</strong> point at one in your inventory and press L. It can't be dropped, moved, sorted, stored or sold until you unlock it. A small padlock shows on it</li>
+<li><strong>Favorites in the PC:</strong> point at a Pokémon and press F. Favorites always stand first, however you sort</li>
+<li>Rain in battles is as quiet as real rain</li>
+<li><strong>Trinket presets:</strong> save five sets in <code>/trinkets</code> and change with one click</li>
 <li>A fast double click counts as two clicks, not three. Q and number keys don't press buttons</li>
 <li>The item list comes back if you're teleported out of an amount box</li>
 <li>E closes the League Menu, the Battle Frontier and the Quest Book</li>
+<li>A new look for everything around your hotbar: League XP, money, cooldowns and messages</li>
 <li><code>/sidebar reset</code> and <code>/tracker reset</code> undo the size too</li>
 <li>Heads in menus show people's real skins</li>
 <li>The League stays where you put it in your server list</li>
@@ -689,6 +701,7 @@ footer p{max-width:80ch}
 <li>About 760 floating or broken plants are gone from the towns</li>
 <li>No more lily pads on the bridge at spawn, and the west fountain has proper flower beds</li>
 <li>9 islands got missing stairs and steps</li>
+<li>Bats, wandering traders, goats and polar bears don't spawn anymore</li>
 <li>Galar Particle Ore drops Galar Particles, and Ilex Shrines are gone from the wild</li>
 <li>Builder Mason is back at his stall in Port Azure</li>
 <li>New Year's Eve: a countdown, fireworks and a gift for everyone who joins on January 1</li></ul>
@@ -711,7 +724,7 @@ footer p{max-width:80ch}
 <li>Many wrong numbers and texts in quests, menus and tips</li>
 <li>The server does a lot less work it didn't need to do</li></ul>
 </details>
-<details><summary>Update 2.2<small>134 changes</small></summary>
+<details><summary>Update 2.2<small>135 changes</small></summary>
 <h4>One Installer, for Every Launcher</h4>
 <ul><li>Download it once at joeyscobblemonleague.com and keep it. Every time you open it, it looks up the newest version by itself</li>
 <li>It works with the CurseForge app, the Modrinth App and Prism. If you have more than one, you pick which</li>
@@ -1355,7 +1368,7 @@ footer p{max-width:80ch}
 <script>
 {
   // The pack every download button serves. For a new release, change these three values.
-  const PACK = {version: "2.3.1", zip: 296, mrpack: 338}; // sizes in MB
+  const PACK = {version: "2.3.2", zip: 296, mrpack: 338}; // sizes in MB
   const OPENS = Date.UTC(2026, 11, 26, 20); // December 26, 3 PM EST
 
   const $$ = s => document.querySelectorAll(s), $ = s => document.querySelector(s);
