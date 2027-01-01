@@ -4,6 +4,11 @@
 h1{font-size:clamp(26px,4.4vw,54px);line-height:1.08;text-shadow:3px 3px 0 var(--purple);overflow-wrap:break-word}
 .legal h2+ul{margin-top:18px}
 .fine{font-size:13px;color:var(--muted);margin-top:12px}
+.goal{margin-top:28px;padding:18px 20px;border:1px solid var(--line-2);background:var(--panel);max-width:62ch}
+.goal b{font:400 18px/1.4 var(--pixel);display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 16px}
+.goal .track{height:14px;margin:12px 0;border:1px solid var(--line-2);background:var(--bg-2)}
+.goal .track i{display:block;height:100%;width:0;background:repeating-linear-gradient(90deg,var(--purple) 0 10px,transparent 10px 12px)}
+.goal p{margin:0;color:var(--muted)}
 .soon{margin-top:24px;padding:16px 20px;border:2px solid var(--yellow);background:var(--warn-bg);max-width:62ch}
 .soon b{font:400 18px/1.4 var(--pixel);display:block}
 .items{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;margin-top:36px}

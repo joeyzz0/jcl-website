@@ -109,6 +109,11 @@ code{font-family:var(--mono);font-size:.92em;background:var(--bg-2);border:1px s
 .cmt{font-size:13px;color:var(--muted);margin-bottom:14px}
 .hero h1{font-weight:700;font-size:clamp(32px,5.2vw,74px);line-height:1;text-shadow:3px 3px 0 var(--purple)}
 .hero h1 b{display:block;font-weight:700;color:var(--yellow);font-size:1.75em;line-height:.95}
+.goal{margin-top:28px;padding:18px 20px;border:1px solid var(--line-2);background:var(--panel);max-width:62ch}
+.goal b{font:400 18px/1.4 var(--pixel);display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 16px}
+.goal .track{height:14px;margin:12px 0;border:1px solid var(--line-2);background:var(--bg-2)}
+.goal .track i{display:block;height:100%;width:0;background:repeating-linear-gradient(90deg,var(--purple) 0 10px,transparent 10px 12px)}
+.goal p{margin:0;color:var(--muted)}
 .segbar{display:flex;gap:6px;margin:22px 0 18px}
 .segbar i{height:5px}
 .segbar i:nth-child(1){width:44px;background:var(--purple)}
@@ -334,6 +339,7 @@ footer p{max-width:80ch}
     <p class="path">src/v2.3.md</p>
     <h2>Play it your way</h2>
     <p class="intro">Free to play, and everything that helps you play is earned in game.</p>
+    <div class="goal" data-goal hidden><b><span>Donation goal</span><span data-sum></span></b><div class="track" role="progressbar" aria-label="Donation goal" aria-valuemin="0"><i></i></div><p data-say></p></div>
   </div>
 </section>
 
@@ -1424,6 +1430,17 @@ footer p{max-width:80ch}
     });
   });
 }
+</script>
+<script>
+/* goal.json holds the numbers: change them there */
+fetch("goal.json",{cache:"no-store"}).then(r=>r.ok?r.json():null).then(g=>{
+  if(!g||!(g.goal>0))return;const usd=n=>"$"+n.toLocaleString("en-US",{maximumFractionDigits:2}),done=g.raised>=g.goal;
+  document.querySelectorAll("[data-goal]").forEach(d=>{
+    d.querySelector("[data-sum]").textContent=usd(g.raised)+" of "+usd(g.goal);
+    const t=d.querySelector(".track");t.setAttribute("aria-valuemax",g.goal);t.setAttribute("aria-valuenow",Math.min(g.raised,g.goal));t.firstElementChild.style.width=Math.min(100,g.raised/g.goal*100)+"%";
+    d.querySelector("[data-say]").textContent=done?"Reached! Every 50 votes now start a Drop Party in game, with prizes for everyone who comes.":"At "+usd(g.goal)+", Drop Parties open for everyone: every 50 votes, prizes rain down in Port Azure.";
+    d.hidden=false;});
+}).catch(()=>{});
 </script>
 </body>
 </html>

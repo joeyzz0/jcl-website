@@ -14,7 +14,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Silkscreen:wght@400;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="site.css"><link rel="stylesheet" href="store.css?v=3">
+<link rel="stylesheet" href="site.css"><link rel="stylesheet" href="store.css?v=4">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -54,6 +54,7 @@
     <h1>The League Store</h1>
     <p class="intro">Emotes, emojis, hats, wings, name plates and more. Everything here only changes how you look. Nothing gives an advantage, and you can look at all of it in game first with <code>/store</code>.</p>
     <p class="intro">You buy each thing once and it’s yours to keep.</p>
+    <div class="goal" data-goal hidden><b><span>Donation goal</span><span data-sum></span></b><div class="track" role="progressbar" aria-label="Donation goal" aria-valuemin="0"><i></i></div><p data-say></p></div>
   </div>
   <div class="soon" id="soon" role="status"><b>The store opens soon</b>You can look around already. Watch the <a href="https://discord.gg/QgD4WfJ9t6" target="_blank" rel="noopener">Discord</a> for the opening.</div>
   <noscript><p class="soon">The store needs JavaScript. Turn it on and reload the page.</p></noscript>
@@ -101,6 +102,17 @@
   <p>NOT AN OFFICIAL MINECRAFT PRODUCT. NOT APPROVED BY OR ASSOCIATED WITH MOJANG OR MICROSOFT. Not affiliated with Nintendo, Game Freak, The Pokémon Company or the Cobblemon team.</p>
 </div></footer>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script>
+/* goal.json holds the numbers: change them there */
+fetch("../goal.json",{cache:"no-store"}).then(r=>r.ok?r.json():null).then(g=>{
+  if(!g||!(g.goal>0))return;const usd=n=>"$"+n.toLocaleString("en-US",{maximumFractionDigits:2}),done=g.raised>=g.goal;
+  document.querySelectorAll("[data-goal]").forEach(d=>{
+    d.querySelector("[data-sum]").textContent=usd(g.raised)+" of "+usd(g.goal);
+    const t=d.querySelector(".track");t.setAttribute("aria-valuemax",g.goal);t.setAttribute("aria-valuenow",Math.min(g.raised,g.goal));t.firstElementChild.style.width=Math.min(100,g.raised/g.goal*100)+"%";
+    d.querySelector("[data-say]").textContent=done?"Reached! Every 50 votes now start a Drop Party in game, with prizes for everyone who comes.":"At "+usd(g.goal)+", Drop Parties open for everyone: every 50 votes, prizes rain down in Port Azure.";
+    d.hidden=false;});
+}).catch(()=>{});
+</script>
 <script src="products.js?v=3"></script><script src="store.js?v=3"></script>
 </body>
 </html>
