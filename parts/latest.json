@@ -1,0 +1,536 @@
+{
+ "app": {
+  "id": "2fbe23d5a10bb89a",
+  "files": [
+   {
+    "name": "window.ps1",
+    "sha256": "5ad7a715777b7177c7e1a60484513a954b6a5393917559fa56e690e06cf0ca01"
+   },
+   {
+    "name": "update.ps1",
+    "sha256": "42d8a610dda967b0673c1de76eecdb3b3a69584cc18144877c4d5ae0badb539e"
+   },
+   {
+    "name": "get.ps1",
+    "sha256": "e060447584981aeea4f2a4fa1ffd3f2ecd52178974377477c86caca75640caec"
+   },
+   {
+    "name": "lib.ps1",
+    "sha256": "c6a2cdc38e1611c14f653d95fb0bfca493067de8c28f6b841fe38c27e5789dee"
+   },
+   {
+    "name": "art/b_again.png",
+    "sha256": "3f99827b90d2326ddb853b6444dc6874b352073ee91360260b835e3126079d21"
+   },
+   {
+    "name": "art/b_close.png",
+    "sha256": "bf0b553cbdae86438766c5c3673bbac363149d6d9783c39d4fd0b6a4a1afc1f1"
+   },
+   {
+    "name": "art/b_done.png",
+    "sha256": "54b99fccbe4beb2249bc74c44b481f37b69d6d3530ff50ccac8976212d940fc4"
+   },
+   {
+    "name": "art/b_down.png",
+    "sha256": "6885642383c86a3e91937885fe6b395a2bfaf56f002b9dffd763d283278ef3b1"
+   },
+   {
+    "name": "art/b_folder.png",
+    "sha256": "fee6b03a304fd70916b98fde2b9a90ca48d213abcf0d0edcca0f0b88c24990aa"
+   },
+   {
+    "name": "art/b_have.png",
+    "sha256": "45f6285c520127f293b55e463459690adde56791c9042ac28e4a5fda480d1e2c"
+   },
+   {
+    "name": "art/b_install.png",
+    "sha256": "c203cb9c8400b24a4ecb12ab472f18293281baba39c18dae55174ab56cb1444d"
+   },
+   {
+    "name": "art/b_look.png",
+    "sha256": "4da3998fac28914029ddc57baa0876d74c5f22ea6fe1516aef4abc70ad5ee6ab"
+   },
+   {
+    "name": "art/b_open.png",
+    "sha256": "982635de33cd750d1b194b62f37aa6a389debc568aa4a525df8f88d87e7df4c0"
+   },
+   {
+    "name": "art/b_other.png",
+    "sha256": "76daaaf571e8e2c8ff16a6f1152c05a441fccc4755e582e5ba48f2ce05559b70"
+   },
+   {
+    "name": "art/b_pick.png",
+    "sha256": "938084bdfdad58eff41c227af034331882ba09513b1cdb0926aae35fc59c1fb4"
+   },
+   {
+    "name": "art/b_quit.png",
+    "sha256": "6b0caa32b1a07d8b5452234c61c45335053dc95817a4ab9c3a05f52263304aff"
+   },
+   {
+    "name": "art/b_site.png",
+    "sha256": "1403c000e99516ed8563427808b73083113fe5876744fd1b8063acaa01dc5eb1"
+   },
+   {
+    "name": "art/b_update.png",
+    "sha256": "ed9f72edcc0a4f3a0804447a7802a6f1ce448028dce4e333728d93e6e5008b77"
+   },
+   {
+    "name": "art/banner.jpg",
+    "sha256": "2c05d9db18bd7824d9b3fd7d23e16e5ac4589027f30d410cb9d6d9de286042e5"
+   },
+   {
+    "name": "art/h_bad.png",
+    "sha256": "8af7d5e5b7f93ba853aa41b7a85ee1e66b69bd88542f695e0d78577c31402e04"
+   },
+   {
+    "name": "art/h_done.png",
+    "sha256": "6c95f97e19cab324f61363e4b4d98efda846b047e3c48ea276f787c41fd1fb0f"
+   },
+   {
+    "name": "art/h_down.png",
+    "sha256": "c220c6c082716b331e8f5701602ead8fa9575845e0c24f54dd2ad43f2b6a20b6"
+   },
+   {
+    "name": "art/h_find.png",
+    "sha256": "ac72cd58cb322b89d1827ced693d72af9375f1658fa6cd83b8fef88ec006214a"
+   },
+   {
+    "name": "art/h_first.png",
+    "sha256": "48fda83ca6ce57eefe7d4e81ebf34670f42fa58d6a3624d7f3f504071c665710"
+   },
+   {
+    "name": "art/h_get.png",
+    "sha256": "9b799942588ddc48a19f391c52937ff1c4df516ba923d94d26e85b7ef9794b76"
+   },
+   {
+    "name": "art/h_kept.png",
+    "sha256": "37cfaefa53debe008b9e131a3b2a67adacfc4a5d96fc4804d47f1c6375238a5b"
+   },
+   {
+    "name": "art/h_net.png",
+    "sha256": "2d17f29bfd1f520aafac515cacff5c518a1f506f4b892101ad73f0023693735a"
+   },
+   {
+    "name": "art/h_none.png",
+    "sha256": "982148f075bfcae50600cb9827caa76b94f51f05e0908c7bf3e519eb262bc2f1"
+   },
+   {
+    "name": "art/h_open.png",
+    "sha256": "3c6c4832ecf591841591f4734ffb231cf76143c5f23875119b880278de1a7abf"
+   },
+   {
+    "name": "art/h_pick.png",
+    "sha256": "5d015a10dddede8153b5569bd517036cb690a24e8c386916413c2ba1966de9f8"
+   },
+   {
+    "name": "art/h_ready.png",
+    "sha256": "3be3a4c18d15f7523e11783f753e9990ae13eabeb49283f29d1e9bf62b395ffb"
+   },
+   {
+    "name": "art/h_same.png",
+    "sha256": "f8f1affce330f2c3f0363b4755b19dd089d1e2a1fa463a56d63bb411f6f0b377"
+   },
+   {
+    "name": "art/h_step.png",
+    "sha256": "f75523bf25e532b005908b96344188ee2d0e7c6b47e91dd7890ac799b7f73927"
+   },
+   {
+    "name": "art/h_where.png",
+    "sha256": "8ee7c1d3203485c875b5e2db3bfef7799a8bc4124045b689f329b7499041716c"
+   },
+   {
+    "name": "art/h_work.png",
+    "sha256": "f8343f2f555a41c227b5fb26b7a513fdac5f16cb9bd7c39405e81ccc725858f7"
+   },
+   {
+    "name": "art/logo.png",
+    "sha256": "7273c88017d355b76754888baf810a0076dd4ea9a24737d3616063f6f1b821eb"
+   },
+   {
+    "name": "art/title.png",
+    "sha256": "36f5f555476eb5d66a70db5c4816414c890d481e61ede9b08b8bfb5cb3577407"
+   }
+  ]
+ },
+ "pack": {
+  "version": "2.3.3",
+  "cores": {
+   "89c78cd4d17026b9e1e3c626d21ccfed630b71ebd939e740c682c9fdf41e34d5": "2.3.2",
+   "914f6bb7fa68f8e88fd37fe564e0c85309188ca31377a12b296819b48f4d1c6e": "2.3",
+   "6a5ebe2807bad2180e30476fbbb3f322b94ea6dc783db6680b93db640e38ba55": "2.3.1",
+   "557db4b5084d88b11d3e0bfddcfdd007a3f9775b58bf38cec4b80864ab2bfbfd": "2.2.1",
+   "b7f42b86c0603d9d6ce4c350e053fe44730019cd0a4a4e8090e5975c6aeba1fe": "2.2",
+   "5f36c1759b84bf6ad7de7ae325020933c1c641df2bd4fe617f7546165fcb26e5": "2.1",
+   "1be85179a68facecceabcc0de0e3d2a6cb84f819e9f1755a1c8f24a6892e795d": "2.0",
+   "6224c6fb0d9d282e2ae5d8d75325a12055f300f7f47936cd4d31d9cc86df5a0f": "2.3.3"
+  },
+  "core": "mods/jcl_core-2.3.0.jar",
+  "files": [
+   {
+    "path": "config/craftpresence.json",
+    "sha256": "dc9da7aac78cd2b12675b139f676d06afec9bee167d50563d50d6caf1e806198",
+    "size": 17068,
+    "url": "https://github.com/joeyzz0/jcl-website/releases/download/v2.3.3/config.craftpresence.json",
+    "own": true,
+    "was": [
+     "4eb7160659a9b1b330b681f117c9801bad770e32b5deec110ee0d0e06061cc46",
+     "a2848d9e81132c95d85002737aea2b10cfac0b507bc756d6c2544fc6125519d2",
+     "d5b283f2110907d766c228c2ee441ac656948fd356ab949f8d955e65c7f683a9",
+     "dbd0ab9d73b995987213759269052a1b3901f8c9992f9b0d7f133ef8dd81fdc6",
+     "dc33da9a73bcb015f9dc94136804c29038528aa8fd296a26908f55d3378ee935"
+    ]
+   },
+   {
+    "path": "config/ftbchunks-client.snbt",
+    "sha256": "4fdd72e86908288d997340f88494fd0446173ba8b9c46f9d77bc3c7b52fe07cf",
+    "size": 8808,
+    "url": "https://github.com/joeyzz0/jcl-website/releases/download/v2.3.3/config.ftbchunks-client.snbt",
+    "own": true,
+    "was": [
+     "723d461d66499d66e3dcc6da01375c494b1f1ad4ca0c870b563b4c6bc2538aca",
+     "ecca1732b43b51b9f87dc4dd7a418966ca2bfaa37fbf5d1438d3ed87e30950b3"
+    ]
+   },
+   {
+    "path": "config/immediatelyfast.json",
+    "sha256": "753127d67ff1cdecf9f0515ac7ece913f8c0506539c116288e392f27086c5d34",
+    "size": 1113,
+    "url": "https://github.com/joeyzz0/jcl-website/releases/download/v2.3.3/config.immediatelyfast.json",
+    "own": true,
+    "was": [
+     "b99c41ebf283dfe0658ec4b21496cd458cdc6738c3fa59e54c529a9fbff7e351",
+     "efa682db080223c89d8ee0670d778d7bf391910084dac3abfdaac63e0ab7d704"
+    ]
+   },
+   {
+    "path": "config/modernfix-mixins.properties",
+    "sha256": "8841e4b8cf8b20d15db480c68b47d8532abae3258902d82c73b1e6448b628657",
+    "size": 5900,
+    "url": "https://github.com/joeyzz0/jcl-website/releases/download/v2.3.3/config.modernfix-mixins.properties",
+    "own": true,
+    "was": [
+     "3c5317882a50941e2384b9739ec3aa688f297105691c9d8d577936ad29c1d575",
+     "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    ]
+   },
+   {
+    "path": "config/defaultoptions/options.txt",
+    "sha256": "e99e2e1afff4328b1d5294f025b00f6c3b720d5407b80c7456d73eee89ddc256",
+    "size": 2436,
+    "url": "https://github.com/joeyzz0/jcl-website/releases/download/v2.3.3/config.defaultoptions.options.txt",
+    "own": true,
+    "was": [
+     "d9bd42e792896a76c6dc1fd4bbe79014c8bca6ba2821985c1130fdc44b1c8b5d",
+     "fc8291f97db6e6fdd62d17c2d468675ee31577cafd16b70a490a6c1c08c8b4e3"
+    ]
+   },
+   {
+    "path": "config/defaultoptions/extra/config/ambientsounds-client.json",
+    "sha256": "c98f572839ace55b0792042fa4b984311e7d876abdaccfc8a4694f5bebad766c",
+    "size": 4198,
+    "url": "https://github.com/joeyzz0/jcl-website/releases/download/v2.3.3/config.defaultoptions.extra.config.ambientsounds-client.json",
+    "own": true,
+    "was": [
+     "b6483d315f57998726b17c449ccfa62e02fdfbe6f9e15f7dde104fe25e3fafd6"
+    ]
+   },
+   {
+    "path": "config/defaultoptions/extra/config/dynamic_fps.json",
+    "sha256": "28299ab843f2c4e71a91782b77af387054c7ba7105dd3e13b0d0e8668fa71c3e",
+    "size": 77,
+    "url": "https://github.com/joeyzz0/jcl-website/releases/download/v2.3.3/config.defaultoptions.extra.config.dynamic_fps.json",
+    "own": true,
+    "was": [
+     "1c213aa866ab27372422178a888424c81157a0cbcee3d19ede007d3dc35b7ee7"
+    ]
+   },
+   {
+    "path": "config/defaultoptions/extra/config/entityculling.json",
+    "sha256": "210dac4f095a64568e45ae48f5cf39a806ac7a89c85e3458e13e8538be670c83",
+    "size": 2248,
+    "url": "https://github.com/joeyzz0/jcl-website/releases/download/v2.3.3/config.defaultoptions.extra.config.entityculling.json",
+    "own": true,
+    "was": [
+     "9f0f38ab47ed28382edfb310330bc340ac03fb593c1a74656ed6d22e833cb9c1"
+    ]
+   },
+   {
+    "path": "config/defaultoptions/extra/config/fallingleaves-client.toml",
+    "sha256": "6035430d2bebfaeaf7d3e04c3086b1f012a228a4f8c2b497445791dabfe30bf2",
+    "size": 1853,
+    "url": "https://github.com/joeyzz0/jcl-website/releases/download/v2.3.3/config.defaultoptions.extra.config.fallingleaves-client.toml",
+    "own": true,
+    "was": [
+     "795d5e0473d16a967e76446c279a834b4eed42e2d93650de41eae7049644ae95"
+    ]
+   },
+   {
+    "path": "config/defaultoptions/extra/config/iris.properties",
+    "sha256": "2f7e2aadb0563353868d1b4a684900f373ffb70ca517c5b5d12e380e2cd6ebcc",
+    "size": 282,
+    "url": "https://github.com/joeyzz0/jcl-website/releases/download/v2.3.3/config.defaultoptions.extra.config.iris.properties",
+    "own": true,
+    "was": [
+     "b7a144bed9ae1467283d23c0a3962ce1b1a08e78ac28d4f34431a9aca64e7015"
+    ]
+   },
+   {
+    "path": "config/defaultoptions/extra/config/lambdynlights.toml",
+    "sha256": "8f9319aa975944dc3dea9d83f1b82a4f833fc738f7b96ef7aa7f232516d48eef",
+    "size": 5693,
+    "url": "https://github.com/joeyzz0/jcl-website/releases/download/v2.3.3/config.defaultoptions.extra.config.lambdynlights.toml",
+    "own": true,
+    "was": [
+     "b99e61207808dd92b6f3c0e2a842066a919a66faee79a010f6b59b1c156b74a9"
+    ]
+   },
+   {
+    "path": "config/defaultoptions/extra/config/particular-common.toml",
+    "sha256": "68963dc066b013ebae2c66cb389d2395e1967dd67ebaa3fe84c37f4e0790e483",
+    "size": 12259,
+    "url": "https://github.com/joeyzz0/jcl-website/releases/download/v2.3.3/config.defaultoptions.extra.config.particular-common.toml",
+    "own": true,
+    "was": [
+     "8834f63f5c7549c81b7ca188eceb390057dba90c1245cbc6601a7f02911f8689"
+    ]
+   },
+   {
+    "path": "config/defaultoptions/extra/config/sodium-extra-options.json",
+    "sha256": "91e33ee4abd9285641985370218e76c5002f3e75d323fac6250750c3638eed18",
+    "size": 2247,
+    "url": "https://github.com/joeyzz0/jcl-website/releases/download/v2.3.3/config.defaultoptions.extra.config.sodium-extra-options.json",
+    "own": true,
+    "was": [
+     "16abc5cffab3f48598c77f0c86a37ce04ebd124e9431c36fc0270cf0fef83452"
+    ]
+   },
+   {
+    "path": "config/defaultoptions/extra/config/sodium-options.json",
+    "sha256": "2f94e851963c73ff945c26d2e4072ab38c23d66ca68c06b09a761cad7323faf5",
+    "size": 755,
+    "url": "https://github.com/joeyzz0/jcl-website/releases/download/v2.3.3/config.defaultoptions.extra.config.sodium-options.json",
+    "own": true,
+    "was": [
+     "2aa1b6d228ddef333630eb3ffeec2f99fbcc392970f76f5fce64f8a729f8a70b"
+    ]
+   },
+   {
+    "path": "config/defaultoptions/extra/config/wakes-client.toml",
+    "sha256": "51eec1b8d7545fdf3c9837bd579f76b5eb6559c1a19da4c39714a38d8fc38d39",
+    "size": 3056,
+    "url": "https://github.com/joeyzz0/jcl-website/releases/download/v2.3.3/config.defaultoptions.extra.config.wakes-client.toml",
+    "own": true,
+    "was": [
+     "db5073273d3fd2e2f6e58688fd128e71792041fa2daf3be8f9fb083815e7e652"
+    ]
+   },
+   {
+    "path": "config/defaultoptions/extra/config/visuality/config.toml",
+    "sha256": "9ff887e0cb4c3edfdc343d38c75ff769eefa31c9a457e6b717ac8931fc11a381",
+    "size": 389,
+    "url": "https://github.com/joeyzz0/jcl-website/releases/download/v2.3.3/config.defaultoptions.extra.config.visuality.config.toml",
+    "own": true,
+    "was": [
+     "569355662217a26d71720e912468d008595e442cbd255c9e6d76348d17dd95ff"
+    ]
+   },
+   {
+    "path": "config/fancymenu/assets/jcl_v2/frame.png",
+    "sha256": "9bed2c269e8f2eec0569c8001fd091bd8cbf24297b866e92a3c5c6f50e3531b0",
+    "size": 2138,
+    "url": "https://github.com/joeyzz0/jcl-website/releases/download/v2.3.3/config.fancymenu.assets.jcl_v2.frame.png"
+   },
+   {
+    "path": "config/fancymenu/assets/jcl_v2/menu.png",
+    "sha256": "e7f2fe69bc5eff3e42e66d333c1390f43ce951507c5b5f49c81855330068c9e0",
+    "size": 1832,
+    "url": "https://github.com/joeyzz0/jcl-website/releases/download/v2.3.3/config.fancymenu.assets.jcl_v2.menu.png"
+   },
+   {
+    "path": "config/fancymenu/assets/jcl_v2/title.png",
+    "sha256": "05cfee120240352946ff6360cdf9872564c7303b41c4a29b52f45856e4c0d79b",
+    "size": 60229,
+    "url": "https://github.com/joeyzz0/jcl-website/releases/download/v2.3.3/config.fancymenu.assets.jcl_v2.title.png"
+   },
+   {
+    "path": "config/fancymenu/customization/cm_title.txt",
+    "sha256": "92da0bb04bfb6585b3bc608099cbadda04de71f4f6881bd9e0bea560c75f89b7",
+    "size": 80530,
+    "url": "https://github.com/joeyzz0/jcl-website/releases/download/v2.3.3/config.fancymenu.customization.cm_title.txt",
+    "own": true,
+    "was": [
+     "0548bcf7b0b8217893621d9f213cb2c3227ebbed921fd80d8c493c9a88864a3f",
+     "9b0d317774e0357f091e506521a62dd3b4b58766d08bc21b119af7778717fb0e"
+    ]
+   },
+   {
+    "path": "config/fancymenu/slideshows/jcl_v2/images/01_regions.png",
+    "sha256": "59890edc450c27e50ae7698784fd0ee558991dae6c167b37fe0c8db00ba3fd7b",
+    "size": 17660,
+    "url": "https://github.com/joeyzz0/jcl-website/releases/download/v2.3.3/config.fancymenu.slideshows.jcl_v2.images.01_regions.png"
+   },
+   {
+    "path": "config/fancymenu/slideshows/jcl_v2/images/02_ultra-warp.png",
+    "sha256": "47c348193eccd2145ec308534f04bc83d19f0b7f92d2b83f65a65aa721fe6a06",
+    "size": 18446,
+    "url": "https://github.com/joeyzz0/jcl-website/releases/download/v2.3.3/config.fancymenu.slideshows.jcl_v2.images.02_ultra-warp.png"
+   },
+   {
+    "path": "config/fancymenu/slideshows/jcl_v2/images/03_workers.png",
+    "sha256": "81e92cb4497e20d695105bfca0776671c92161448d5b1426b5c160fa709a3b39",
+    "size": 15613,
+    "url": "https://github.com/joeyzz0/jcl-website/releases/download/v2.3.3/config.fancymenu.slideshows.jcl_v2.images.03_workers.png"
+   },
+   {
+    "path": "config/fancymenu/slideshows/jcl_v2/images/04_raids.png",
+    "sha256": "10c63332b9f92af23407f36df5e2bef11834a4bdbbce0aed6d7dcdfccb9782f8",
+    "size": 15428,
+    "url": "https://github.com/joeyzz0/jcl-website/releases/download/v2.3.3/config.fancymenu.slideshows.jcl_v2.images.04_raids.png"
+   },
+   {
+    "path": "config/fancymenu/slideshows/jcl_v2/images/05_guilds.png",
+    "sha256": "5e2a22cb263e3e83b00015d7c5d66e8872dbc35553a998c2261b4c25b133ef6d",
+    "size": 15308,
+    "url": "https://github.com/joeyzz0/jcl-website/releases/download/v2.3.3/config.fancymenu.slideshows.jcl_v2.images.05_guilds.png"
+   },
+   {
+    "path": "config/fancymenu/slideshows/jcl_v2/images/06_battle-towers.png",
+    "sha256": "f819fde3f12419e89afdb96600af005b5109204b08cf8421e4a94bf23db7fccf",
+    "size": 15878,
+    "url": "https://github.com/joeyzz0/jcl-website/releases/download/v2.3.3/config.fancymenu.slideshows.jcl_v2.images.06_battle-towers.png"
+   },
+   {
+    "path": "config/fancymenu/slideshows/jcl_v2/images/07_safari.png",
+    "sha256": "f350493e65e06c94fbfeed105071e7cc18297ad5e40d2b633546940b44718929",
+    "size": 19935,
+    "url": "https://github.com/joeyzz0/jcl-website/releases/download/v2.3.3/config.fancymenu.slideshows.jcl_v2.images.07_safari.png"
+   },
+   {
+    "path": "config/fancymenu/slideshows/jcl_v2/images/08_skills.png",
+    "sha256": "c79af27067fa6e57d3d64b954498f8c974e070e981efc180c6ebe7b010c4e745",
+    "size": 17484,
+    "url": "https://github.com/joeyzz0/jcl-website/releases/download/v2.3.3/config.fancymenu.slideshows.jcl_v2.images.08_skills.png"
+   },
+   {
+    "path": "config/fancymenu/slideshows/jcl_v2/images/09_battle-frontier.png",
+    "sha256": "76646f1cb1e3b6119f5e0328923be5d5251e25d633e20c890e5f134fca744936",
+    "size": 15920,
+    "url": "https://github.com/joeyzz0/jcl-website/releases/download/v2.3.3/config.fancymenu.slideshows.jcl_v2.images.09_battle-frontier.png"
+   },
+   {
+    "path": "config/fancymenu/slideshows/jcl_v2/images/10_crates.png",
+    "sha256": "fc7cebc1f1f3cfb5b807fce15b4424b2e323e5874d719caace0aad74082c5e22",
+    "size": 15773,
+    "url": "https://github.com/joeyzz0/jcl-website/releases/download/v2.3.3/config.fancymenu.slideshows.jcl_v2.images.10_crates.png"
+   },
+   {
+    "path": "config/fancymenu/slideshows/jcl_v2/images/11_bounties.png",
+    "sha256": "d16df15b5a733c9cd6dea3388db9c44a4ab324212a8bcf87d3faa6b56d513bf6",
+    "size": 15868,
+    "url": "https://github.com/joeyzz0/jcl-website/releases/download/v2.3.3/config.fancymenu.slideshows.jcl_v2.images.11_bounties.png"
+   },
+   {
+    "path": "config/fancymenu/slideshows/jcl_v2/images/12_trade.png",
+    "sha256": "32ef965b9795a4045f1e7cc3fcc38cb909e4675372c879114cbdd1f5e047d69f",
+    "size": 15730,
+    "url": "https://github.com/joeyzz0/jcl-website/releases/download/v2.3.3/config.fancymenu.slideshows.jcl_v2.images.12_trade.png"
+   },
+   {
+    "path": "config/fancymenu/slideshows/jcl_v2/images/13_quick-craft.png",
+    "sha256": "868a9300d592dd76aa5abb5aab768ad3bff51a36be7021c9c769c869d4cf9e0d",
+    "size": 14329,
+    "url": "https://github.com/joeyzz0/jcl-website/releases/download/v2.3.3/config.fancymenu.slideshows.jcl_v2.images.13_quick-craft.png"
+   },
+   {
+    "path": "mods/jcl_core-2.3.0.jar",
+    "sha256": "6224c6fb0d9d282e2ae5d8d75325a12055f300f7f47936cd4d31d9cc86df5a0f",
+    "size": 299738109,
+    "url": "https://github.com/joeyzz0/jcl-website/releases/download/v2.3.3/jcl_core-2.3.0.jar"
+   },
+   {
+    "path": "resourcepacks/JCL-Kalos.zip",
+    "sha256": "ba90dcbbb9962e2d749daaad6eef0b468796e832de46ef5a553dd2cff0890a12",
+    "size": 1307506,
+    "url": "https://github.com/joeyzz0/jcl-website/releases/download/v2.3.3/JCL-Kalos.zip"
+   },
+   {
+    "path": "resourcepacks/JCL-Resources.zip",
+    "sha256": "f9cba024e1f1d7c48fcacbea62313dc07f02aa865ef03bd54fd73d421b5d9203",
+    "size": 15289882,
+    "url": "https://github.com/joeyzz0/jcl-website/releases/download/v2.3.3/JCL-Resources.zip"
+   },
+   {
+    "path": "mods/BadOptimizations-3.0.3-1.20.6-1.21.8.jar",
+    "sha256": "2fc4e2b34a1fd4386cbda0b6f324961063db8a4b0e6bd4c5ca6ae226d1230e9c",
+    "size": 122628,
+    "url": "https://cdn.modrinth.com/data/g96Z4WVZ/versions/W4WjnUi6/BadOptimizations-3.0.3-1.20.6-1.21.8.jar"
+   },
+   {
+    "path": "mods/entity_model_features-3.3.17-1.21-neoforge.jar",
+    "sha256": "98575172d7344b88f7937e9fe7b7ab7e3d407af60b5a5e48b7c60ef0836f2f9a",
+    "size": 678933,
+    "url": "https://cdn.modrinth.com/data/4I1XuqiY/versions/u8G9bycc/entity_model_features-3.3.17-1.21-neoforge.jar"
+   },
+   {
+    "path": "mods/entity_texture_features-7.2.11-1.21-neoforge.jar",
+    "sha256": "3fd1006be1b25f2d604f2bc4fba8defb3dfa2f40944503be719cd024d8d00553",
+    "size": 837144,
+    "url": "https://cdn.modrinth.com/data/BVzZfTc1/versions/B3V6gc0V/entity_texture_features-7.2.11-1.21-neoforge.jar"
+   },
+   {
+    "path": "mods/entityculling-neoforge-1.12.3-mc1.21.1.jar",
+    "sha256": "a56939ac00f863e561c6e366561ccab75c30456ec35d15ecf754e5a6fa9571c4",
+    "size": 1526850,
+    "url": "https://cdn.modrinth.com/data/NNAgCjsB/versions/pp9lpd91/entityculling-neoforge-1.12.3-mc1.21.1.jar"
+   },
+   {
+    "path": "mods/notenoughanimations-neoforge-1.12.8-mc1.21.1.jar",
+    "sha256": "6fc7541451bb539d89eccc0cc33422182ab7955863af743230744293be73b738",
+    "size": 1870785,
+    "url": "https://cdn.modrinth.com/data/MPCX6s5C/versions/wu7rqD9A/notenoughanimations-neoforge-1.12.8-mc1.21.1.jar"
+   },
+   {
+    "path": "mods/particular-1.21.1-NeoForge-1.6.3.jar",
+    "sha256": "81b8c38e53eb22ac179eca1d4537009e80f51466e7bc17d12b7f62fff5359d0f",
+    "size": 408066,
+    "url": "https://cdn.modrinth.com/data/pYFUU6cq/versions/uxteaTuj/particular-1.21.1-NeoForge-1.6.3.jar"
+   },
+   {
+    "path": "mods/simplyswords-neoforge-1.70.2-1.21.1.jar",
+    "sha256": "5e75bd66ea489079d60c9c1ed98762550fbc0bee88cd7af399f17bbeb56608c3",
+    "size": 16282660,
+    "url": "https://cdn.modrinth.com/data/bK3Ubu9p/versions/nS0Yahr5/simplyswords-neoforge-1.70.2-1.21.1.jar"
+   },
+   {
+    "path": "mods/SimplyTooltips-neoforge-0.1.5.jar",
+    "sha256": "fdac367da1c5243ac5225f00f831b786817452ee9fa6a7f4acd99ec819b0f2b7",
+    "size": 5512986,
+    "url": "https://cdn.modrinth.com/data/6avVoBVB/versions/Zb6dytvm/SimplyTooltips-neoforge-0.1.5.jar"
+   }
+  ],
+  "remove": [
+   "mods/BadOptimizations-3.0.1-1.20.6-1.21.8.jar",
+   "mods/Radical Gyms  Structures - RGS.jar",
+   "mods/citresewn-1.2.2+1.21.jar",
+   "mods/citresewn_neopatcher-1.3.0-1.2.2.jar",
+   "mods/entity_model_features-3.3.15-1.21-neoforge.jar",
+   "mods/entity_texture_features-7.2.8-1.21-neoforge.jar",
+   "mods/entityculling-neoforge-1.12.2-mc1.21.1.jar",
+   "mods/notenoughanimations-neoforge-1.12.7-mc1.21.1.jar",
+   "mods/particular-1.21.1-NeoForge-1.6.2.jar",
+   "mods/sound-physics-aeronautics-2.0.1.jar"
+  ],
+  "zip": {
+   "url": "https://github.com/joeyzz0/jcl-website/releases/download/v2.3.3/Joeys-Cobblemon-League-2.3.3.zip",
+   "save": "Joeys Cobblemon League.zip",
+   "sha256": "290ed7ae3a510f85c4e13550a92cea105b1aebcb271faeede35d805ffaf5c5e6",
+   "size": 310319980
+  },
+  "mrpack": {
+   "url": "https://github.com/joeyzz0/jcl-website/releases/download/v2.3.3/Joeys-Cobblemon-League-2.3.3.mrpack",
+   "save": "Joeys Cobblemon League.mrpack",
+   "sha256": "3da98873efd9bd89d37458f9df8a1a1a91a5a3d98898658725a6a4768727836c",
+   "size": 354941470
+  }
+ }
+}
