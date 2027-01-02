@@ -570,7 +570,63 @@ footer p{max-width:80ch}
     <h2>Every change in 2.3</h2>
     <p class="intro">The full patch notes for Update 2.3, with 2.2 and 2.1 below.</p>
     <div class="log">
-<details open><summary>Update 2.3<small>138 changes</small></summary>
+<details open><summary>Update 2.3.3<small>44 changes</small></summary>
+<h4>Donation Goal</h4>
+<ul><li>The League's goal is <strong>$100</strong>, and we're at $62. It shows in the top bar and on the website</li>
+<li>Reaching it opens <strong>Drop Parties</strong>: every 50 votes, prizes rain down in Port Azure, from Poké Balls to Raid Keys</li>
+<li>A button in chat takes you there. Trinkets, heirlooms and magnets don't work at a party</li></ul>
+<h4>Z-A Combat</h4>
+<ul><li><strong>Trainers walk the wild now.</strong> Right-click one with a ⚔ over their head for a Z-A battle. They pay money, XP and extra Exp.</li>
+<li><strong>Dash in midair</strong>, once per jump, and every dash goes 25% further</li>
+<li>Nothing can hurt you or your Pokémon while it Mega Evolves. The bar waits, and so do the moves</li>
+<li>Fights and Hunt Mode give 4 times the Minecraft XP</li>
+<li><code>/za</code> opens in story regions, too</li></ul>
+<h4>Shops</h4>
+<ul><li><strong>Every TM is for sale</strong> in the League Shop, sorted by type, with a search. <code>/shop tms</code> opens them</li>
+<li><strong>Every town's Poké Mart in the story regions sells its own TMs</strong>, and more badges unlock stronger ones</li>
+<li><strong>14 new name colors</strong>, like orange, lavender and mint</li>
+<li>EVs, training and team building share one section, and so do all held items</li>
+<li>Corvin the Fence sells Raid Keys for a third of the price</li></ul>
+<h4>Compacting</h4>
+<ul><li>One compacted item now holds <strong>160</strong>: put 32 in each of any five slots of a crafting table</li>
+<li>Right-click one to take it apart. Your old ones still hold 8</li>
+<li><strong>Auto-Compact</strong> in <code>/mail</code> packs the materials that arrive there</li></ul>
+<h4>Gear and Rides</h4>
+<ul><li><strong>Every ride has 30% more stamina</strong></li>
+<li><strong>Skills level up much faster</strong>, above all from level 20 on. Level 50 takes about a third of the XP, and the XP you have counts</li>
+<li><strong>Every skill gives more</strong>, and the most at level 50</li>
+<li>Backpacks have their own accessory slot</li>
+<li>The Magnet enchantment fills a backpack that has a Pickup Upgrade</li>
+<li>New enchantment: <strong>Prospector</strong>, up to 150% more XP from mining</li>
+<li>The Snow Rifle's stars cost fewer ice shards. St. Oak makes them</li></ul>
+<h4>Story Regions</h4>
+<ul><li><strong>Kanto:</strong> Koga comes before Silph Co. and Sabrina, as in the games. If you're already in Silph Co. or past it, the story takes you to Koga next, and nothing you did is lost</li>
+<li>Wild Pokémon only drop Cobblemon items there. Crafting tables, paintings and armor stands can't be used</li>
+<li>A battle no longer gets you past water without Surf</li>
+<li>After the Kalos story, the townswoman in Geosenge takes you back to Xerneas</li>
+<li>The Mirebound Infusion has 7 steps, down from 13. If you're in the middle of it, you keep your place</li>
+<li>The acolytes wait until you talk to them, and your objective hides during battles</li></ul>
+<h4>Guilds</h4>
+<ul><li>The Name Style from the store also works on your guild's tag: colors, a fade, bold or italic. Owners and officers find it in <code>/guild tagstyle</code></li></ul>
+<h4>Raids, Sieges and Field Card</h4>
+<ul><li>The game tells you when a Pokémon for your Field Card is nearby. You can turn it off in <code>/fieldcard</code></li>
+<li>Dynamax raids can drop Wishing Stars</li>
+<li>A button in chat takes you to the Workshop Siege when it starts</li></ul>
+<h4>Fixed</h4>
+<ul><li>Pidgey's Satchel doesn't deliver into story regions anymore. It goes to the mailbox, and the chat question closes when you've sent something</li>
+<li>The Fence's treasure maps always lead to open sea</li>
+<li>Your Rotom Phone keeps its settings when you die: scan display, theme, notes and quick actions</li>
+<li>Evolution stone ores count toward Hiker Keys, and skills and trinkets work on them, too</li>
+<li>Vein Miner takes ore blocks and gem blocks, like iron or Fire Gem</li>
+<li>Forge Touch keeps the extra drops from Fortune</li>
+<li>The Wayfinder's Pith Helmet looks again by itself after a teleport</li>
+<li>Rare skins are named in chat, not only the Pokémon</li>
+<li>Enchanted Cobblemon Armory gear doesn't fill your log or slow your game anymore</li></ul>
+<h4>With the new pack</h4>
+<ul><li>Backpacks in your hotbar don't vanish anymore when you look in certain directions</li>
+<li>Every enchanted book has a page in JEI and EMI: what it does, what it goes on and where to get it</li></ul>
+</details>
+<details><summary>Update 2.3<small>138 changes</small></summary>
 <h4>Find Your Way</h4>
 <ul><li><code>/discover</code>: everything big in the League on one page, with a check mark on what you've tried. Every 5 things pay a key</li>
 <li>One thing you haven't tried shows at the top of your screen once a day</li>
@@ -1374,7 +1430,7 @@ footer p{max-width:80ch}
 <script>
 {
   // The pack every download button serves. For a new release, change these three values.
-  const PACK = {version: "2.3.2", zip: 296, mrpack: 338}; // sizes in MB
+  const PACK = {version: "2.3.3", zip: 296, mrpack: 338}; // sizes in MB
   const OPENS = Date.UTC(2026, 11, 26, 20); // December 26, 3 PM EST
 
   const $$ = s => document.querySelectorAll(s), $ = s => document.querySelector(s);

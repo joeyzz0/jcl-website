@@ -1,75 +1,76 @@
 script	12033f01ce4aa7b69a42132e555ec637ecb6a96da74807fc3422d1fbd04d202a
-version	2.3.2
+version	2.3.3
 core	mods/jcl_core-2.3.0.jar
+core_was	89c78cd4d17026b9e1e3c626d21ccfed630b71ebd939e740c682c9fdf41e34d5	2.3.2
 core_was	914f6bb7fa68f8e88fd37fe564e0c85309188ca31377a12b296819b48f4d1c6e	2.3
 core_was	6a5ebe2807bad2180e30476fbbb3f322b94ea6dc783db6680b93db640e38ba55	2.3.1
 core_was	557db4b5084d88b11d3e0bfddcfdd007a3f9775b58bf38cec4b80864ab2bfbfd	2.2.1
 core_was	b7f42b86c0603d9d6ce4c350e053fe44730019cd0a4a4e8090e5975c6aeba1fe	2.2
 core_was	5f36c1759b84bf6ad7de7ae325020933c1c641df2bd4fe617f7546165fcb26e5	2.1
 core_was	1be85179a68facecceabcc0de0e3d2a6cb84f819e9f1755a1c8f24a6892e795d	2.0
-core_was	89c78cd4d17026b9e1e3c626d21ccfed630b71ebd939e740c682c9fdf41e34d5	2.3.2
-file	dc9da7aac78cd2b12675b139f676d06afec9bee167d50563d50d6caf1e806198	17068	1	https://github.com/joeyzz0/jcl-website/releases/download/v2.3.2/config.craftpresence.json	config/craftpresence.json
+core_was	6224c6fb0d9d282e2ae5d8d75325a12055f300f7f47936cd4d31d9cc86df5a0f	2.3.3
+file	dc9da7aac78cd2b12675b139f676d06afec9bee167d50563d50d6caf1e806198	17068	1	https://github.com/joeyzz0/jcl-website/releases/download/v2.3.3/config.craftpresence.json	config/craftpresence.json
 was	4eb7160659a9b1b330b681f117c9801bad770e32b5deec110ee0d0e06061cc46	config/craftpresence.json
 was	a2848d9e81132c95d85002737aea2b10cfac0b507bc756d6c2544fc6125519d2	config/craftpresence.json
 was	d5b283f2110907d766c228c2ee441ac656948fd356ab949f8d955e65c7f683a9	config/craftpresence.json
 was	dbd0ab9d73b995987213759269052a1b3901f8c9992f9b0d7f133ef8dd81fdc6	config/craftpresence.json
 was	dc33da9a73bcb015f9dc94136804c29038528aa8fd296a26908f55d3378ee935	config/craftpresence.json
-file	4fdd72e86908288d997340f88494fd0446173ba8b9c46f9d77bc3c7b52fe07cf	8808	1	https://github.com/joeyzz0/jcl-website/releases/download/v2.3.2/config.ftbchunks-client.snbt	config/ftbchunks-client.snbt
+file	4fdd72e86908288d997340f88494fd0446173ba8b9c46f9d77bc3c7b52fe07cf	8808	1	https://github.com/joeyzz0/jcl-website/releases/download/v2.3.3/config.ftbchunks-client.snbt	config/ftbchunks-client.snbt
 was	723d461d66499d66e3dcc6da01375c494b1f1ad4ca0c870b563b4c6bc2538aca	config/ftbchunks-client.snbt
 was	ecca1732b43b51b9f87dc4dd7a418966ca2bfaa37fbf5d1438d3ed87e30950b3	config/ftbchunks-client.snbt
-file	753127d67ff1cdecf9f0515ac7ece913f8c0506539c116288e392f27086c5d34	1113	1	https://github.com/joeyzz0/jcl-website/releases/download/v2.3.2/config.immediatelyfast.json	config/immediatelyfast.json
+file	753127d67ff1cdecf9f0515ac7ece913f8c0506539c116288e392f27086c5d34	1113	1	https://github.com/joeyzz0/jcl-website/releases/download/v2.3.3/config.immediatelyfast.json	config/immediatelyfast.json
 was	b99c41ebf283dfe0658ec4b21496cd458cdc6738c3fa59e54c529a9fbff7e351	config/immediatelyfast.json
 was	efa682db080223c89d8ee0670d778d7bf391910084dac3abfdaac63e0ab7d704	config/immediatelyfast.json
-file	8841e4b8cf8b20d15db480c68b47d8532abae3258902d82c73b1e6448b628657	5900	1	https://github.com/joeyzz0/jcl-website/releases/download/v2.3.2/config.modernfix-mixins.properties	config/modernfix-mixins.properties
+file	8841e4b8cf8b20d15db480c68b47d8532abae3258902d82c73b1e6448b628657	5900	1	https://github.com/joeyzz0/jcl-website/releases/download/v2.3.3/config.modernfix-mixins.properties	config/modernfix-mixins.properties
 was	3c5317882a50941e2384b9739ec3aa688f297105691c9d8d577936ad29c1d575	config/modernfix-mixins.properties
 was	e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855	config/modernfix-mixins.properties
-file	e99e2e1afff4328b1d5294f025b00f6c3b720d5407b80c7456d73eee89ddc256	2436	1	https://github.com/joeyzz0/jcl-website/releases/download/v2.3.2/config.defaultoptions.options.txt	config/defaultoptions/options.txt
+file	e99e2e1afff4328b1d5294f025b00f6c3b720d5407b80c7456d73eee89ddc256	2436	1	https://github.com/joeyzz0/jcl-website/releases/download/v2.3.3/config.defaultoptions.options.txt	config/defaultoptions/options.txt
 was	d9bd42e792896a76c6dc1fd4bbe79014c8bca6ba2821985c1130fdc44b1c8b5d	config/defaultoptions/options.txt
 was	fc8291f97db6e6fdd62d17c2d468675ee31577cafd16b70a490a6c1c08c8b4e3	config/defaultoptions/options.txt
-file	c98f572839ace55b0792042fa4b984311e7d876abdaccfc8a4694f5bebad766c	4198	1	https://github.com/joeyzz0/jcl-website/releases/download/v2.3.2/config.defaultoptions.extra.config.ambientsounds-client.json	config/defaultoptions/extra/config/ambientsounds-client.json
+file	c98f572839ace55b0792042fa4b984311e7d876abdaccfc8a4694f5bebad766c	4198	1	https://github.com/joeyzz0/jcl-website/releases/download/v2.3.3/config.defaultoptions.extra.config.ambientsounds-client.json	config/defaultoptions/extra/config/ambientsounds-client.json
 was	b6483d315f57998726b17c449ccfa62e02fdfbe6f9e15f7dde104fe25e3fafd6	config/defaultoptions/extra/config/ambientsounds-client.json
-file	28299ab843f2c4e71a91782b77af387054c7ba7105dd3e13b0d0e8668fa71c3e	77	1	https://github.com/joeyzz0/jcl-website/releases/download/v2.3.2/config.defaultoptions.extra.config.dynamic_fps.json	config/defaultoptions/extra/config/dynamic_fps.json
+file	28299ab843f2c4e71a91782b77af387054c7ba7105dd3e13b0d0e8668fa71c3e	77	1	https://github.com/joeyzz0/jcl-website/releases/download/v2.3.3/config.defaultoptions.extra.config.dynamic_fps.json	config/defaultoptions/extra/config/dynamic_fps.json
 was	1c213aa866ab27372422178a888424c81157a0cbcee3d19ede007d3dc35b7ee7	config/defaultoptions/extra/config/dynamic_fps.json
-file	210dac4f095a64568e45ae48f5cf39a806ac7a89c85e3458e13e8538be670c83	2248	1	https://github.com/joeyzz0/jcl-website/releases/download/v2.3.2/config.defaultoptions.extra.config.entityculling.json	config/defaultoptions/extra/config/entityculling.json
+file	210dac4f095a64568e45ae48f5cf39a806ac7a89c85e3458e13e8538be670c83	2248	1	https://github.com/joeyzz0/jcl-website/releases/download/v2.3.3/config.defaultoptions.extra.config.entityculling.json	config/defaultoptions/extra/config/entityculling.json
 was	9f0f38ab47ed28382edfb310330bc340ac03fb593c1a74656ed6d22e833cb9c1	config/defaultoptions/extra/config/entityculling.json
-file	6035430d2bebfaeaf7d3e04c3086b1f012a228a4f8c2b497445791dabfe30bf2	1853	1	https://github.com/joeyzz0/jcl-website/releases/download/v2.3.2/config.defaultoptions.extra.config.fallingleaves-client.toml	config/defaultoptions/extra/config/fallingleaves-client.toml
+file	6035430d2bebfaeaf7d3e04c3086b1f012a228a4f8c2b497445791dabfe30bf2	1853	1	https://github.com/joeyzz0/jcl-website/releases/download/v2.3.3/config.defaultoptions.extra.config.fallingleaves-client.toml	config/defaultoptions/extra/config/fallingleaves-client.toml
 was	795d5e0473d16a967e76446c279a834b4eed42e2d93650de41eae7049644ae95	config/defaultoptions/extra/config/fallingleaves-client.toml
-file	2f7e2aadb0563353868d1b4a684900f373ffb70ca517c5b5d12e380e2cd6ebcc	282	1	https://github.com/joeyzz0/jcl-website/releases/download/v2.3.2/config.defaultoptions.extra.config.iris.properties	config/defaultoptions/extra/config/iris.properties
+file	2f7e2aadb0563353868d1b4a684900f373ffb70ca517c5b5d12e380e2cd6ebcc	282	1	https://github.com/joeyzz0/jcl-website/releases/download/v2.3.3/config.defaultoptions.extra.config.iris.properties	config/defaultoptions/extra/config/iris.properties
 was	b7a144bed9ae1467283d23c0a3962ce1b1a08e78ac28d4f34431a9aca64e7015	config/defaultoptions/extra/config/iris.properties
-file	8f9319aa975944dc3dea9d83f1b82a4f833fc738f7b96ef7aa7f232516d48eef	5693	1	https://github.com/joeyzz0/jcl-website/releases/download/v2.3.2/config.defaultoptions.extra.config.lambdynlights.toml	config/defaultoptions/extra/config/lambdynlights.toml
+file	8f9319aa975944dc3dea9d83f1b82a4f833fc738f7b96ef7aa7f232516d48eef	5693	1	https://github.com/joeyzz0/jcl-website/releases/download/v2.3.3/config.defaultoptions.extra.config.lambdynlights.toml	config/defaultoptions/extra/config/lambdynlights.toml
 was	b99e61207808dd92b6f3c0e2a842066a919a66faee79a010f6b59b1c156b74a9	config/defaultoptions/extra/config/lambdynlights.toml
-file	68963dc066b013ebae2c66cb389d2395e1967dd67ebaa3fe84c37f4e0790e483	12259	1	https://github.com/joeyzz0/jcl-website/releases/download/v2.3.2/config.defaultoptions.extra.config.particular-common.toml	config/defaultoptions/extra/config/particular-common.toml
+file	68963dc066b013ebae2c66cb389d2395e1967dd67ebaa3fe84c37f4e0790e483	12259	1	https://github.com/joeyzz0/jcl-website/releases/download/v2.3.3/config.defaultoptions.extra.config.particular-common.toml	config/defaultoptions/extra/config/particular-common.toml
 was	8834f63f5c7549c81b7ca188eceb390057dba90c1245cbc6601a7f02911f8689	config/defaultoptions/extra/config/particular-common.toml
-file	91e33ee4abd9285641985370218e76c5002f3e75d323fac6250750c3638eed18	2247	1	https://github.com/joeyzz0/jcl-website/releases/download/v2.3.2/config.defaultoptions.extra.config.sodium-extra-options.json	config/defaultoptions/extra/config/sodium-extra-options.json
+file	91e33ee4abd9285641985370218e76c5002f3e75d323fac6250750c3638eed18	2247	1	https://github.com/joeyzz0/jcl-website/releases/download/v2.3.3/config.defaultoptions.extra.config.sodium-extra-options.json	config/defaultoptions/extra/config/sodium-extra-options.json
 was	16abc5cffab3f48598c77f0c86a37ce04ebd124e9431c36fc0270cf0fef83452	config/defaultoptions/extra/config/sodium-extra-options.json
-file	2f94e851963c73ff945c26d2e4072ab38c23d66ca68c06b09a761cad7323faf5	755	1	https://github.com/joeyzz0/jcl-website/releases/download/v2.3.2/config.defaultoptions.extra.config.sodium-options.json	config/defaultoptions/extra/config/sodium-options.json
+file	2f94e851963c73ff945c26d2e4072ab38c23d66ca68c06b09a761cad7323faf5	755	1	https://github.com/joeyzz0/jcl-website/releases/download/v2.3.3/config.defaultoptions.extra.config.sodium-options.json	config/defaultoptions/extra/config/sodium-options.json
 was	2aa1b6d228ddef333630eb3ffeec2f99fbcc392970f76f5fce64f8a729f8a70b	config/defaultoptions/extra/config/sodium-options.json
-file	51eec1b8d7545fdf3c9837bd579f76b5eb6559c1a19da4c39714a38d8fc38d39	3056	1	https://github.com/joeyzz0/jcl-website/releases/download/v2.3.2/config.defaultoptions.extra.config.wakes-client.toml	config/defaultoptions/extra/config/wakes-client.toml
+file	51eec1b8d7545fdf3c9837bd579f76b5eb6559c1a19da4c39714a38d8fc38d39	3056	1	https://github.com/joeyzz0/jcl-website/releases/download/v2.3.3/config.defaultoptions.extra.config.wakes-client.toml	config/defaultoptions/extra/config/wakes-client.toml
 was	db5073273d3fd2e2f6e58688fd128e71792041fa2daf3be8f9fb083815e7e652	config/defaultoptions/extra/config/wakes-client.toml
-file	9ff887e0cb4c3edfdc343d38c75ff769eefa31c9a457e6b717ac8931fc11a381	389	1	https://github.com/joeyzz0/jcl-website/releases/download/v2.3.2/config.defaultoptions.extra.config.visuality.config.toml	config/defaultoptions/extra/config/visuality/config.toml
+file	9ff887e0cb4c3edfdc343d38c75ff769eefa31c9a457e6b717ac8931fc11a381	389	1	https://github.com/joeyzz0/jcl-website/releases/download/v2.3.3/config.defaultoptions.extra.config.visuality.config.toml	config/defaultoptions/extra/config/visuality/config.toml
 was	569355662217a26d71720e912468d008595e442cbd255c9e6d76348d17dd95ff	config/defaultoptions/extra/config/visuality/config.toml
-file	9bed2c269e8f2eec0569c8001fd091bd8cbf24297b866e92a3c5c6f50e3531b0	2138	0	https://github.com/joeyzz0/jcl-website/releases/download/v2.3.2/config.fancymenu.assets.jcl_v2.frame.png	config/fancymenu/assets/jcl_v2/frame.png
-file	e7f2fe69bc5eff3e42e66d333c1390f43ce951507c5b5f49c81855330068c9e0	1832	0	https://github.com/joeyzz0/jcl-website/releases/download/v2.3.2/config.fancymenu.assets.jcl_v2.menu.png	config/fancymenu/assets/jcl_v2/menu.png
-file	05cfee120240352946ff6360cdf9872564c7303b41c4a29b52f45856e4c0d79b	60229	0	https://github.com/joeyzz0/jcl-website/releases/download/v2.3.2/config.fancymenu.assets.jcl_v2.title.png	config/fancymenu/assets/jcl_v2/title.png
-file	92da0bb04bfb6585b3bc608099cbadda04de71f4f6881bd9e0bea560c75f89b7	80530	1	https://github.com/joeyzz0/jcl-website/releases/download/v2.3.2/config.fancymenu.customization.cm_title.txt	config/fancymenu/customization/cm_title.txt
+file	9bed2c269e8f2eec0569c8001fd091bd8cbf24297b866e92a3c5c6f50e3531b0	2138	0	https://github.com/joeyzz0/jcl-website/releases/download/v2.3.3/config.fancymenu.assets.jcl_v2.frame.png	config/fancymenu/assets/jcl_v2/frame.png
+file	e7f2fe69bc5eff3e42e66d333c1390f43ce951507c5b5f49c81855330068c9e0	1832	0	https://github.com/joeyzz0/jcl-website/releases/download/v2.3.3/config.fancymenu.assets.jcl_v2.menu.png	config/fancymenu/assets/jcl_v2/menu.png
+file	05cfee120240352946ff6360cdf9872564c7303b41c4a29b52f45856e4c0d79b	60229	0	https://github.com/joeyzz0/jcl-website/releases/download/v2.3.3/config.fancymenu.assets.jcl_v2.title.png	config/fancymenu/assets/jcl_v2/title.png
+file	92da0bb04bfb6585b3bc608099cbadda04de71f4f6881bd9e0bea560c75f89b7	80530	1	https://github.com/joeyzz0/jcl-website/releases/download/v2.3.3/config.fancymenu.customization.cm_title.txt	config/fancymenu/customization/cm_title.txt
 was	0548bcf7b0b8217893621d9f213cb2c3227ebbed921fd80d8c493c9a88864a3f	config/fancymenu/customization/cm_title.txt
 was	9b0d317774e0357f091e506521a62dd3b4b58766d08bc21b119af7778717fb0e	config/fancymenu/customization/cm_title.txt
-file	59890edc450c27e50ae7698784fd0ee558991dae6c167b37fe0c8db00ba3fd7b	17660	0	https://github.com/joeyzz0/jcl-website/releases/download/v2.3.2/config.fancymenu.slideshows.jcl_v2.images.01_regions.png	config/fancymenu/slideshows/jcl_v2/images/01_regions.png
-file	47c348193eccd2145ec308534f04bc83d19f0b7f92d2b83f65a65aa721fe6a06	18446	0	https://github.com/joeyzz0/jcl-website/releases/download/v2.3.2/config.fancymenu.slideshows.jcl_v2.images.02_ultra-warp.png	config/fancymenu/slideshows/jcl_v2/images/02_ultra-warp.png
-file	81e92cb4497e20d695105bfca0776671c92161448d5b1426b5c160fa709a3b39	15613	0	https://github.com/joeyzz0/jcl-website/releases/download/v2.3.2/config.fancymenu.slideshows.jcl_v2.images.03_workers.png	config/fancymenu/slideshows/jcl_v2/images/03_workers.png
-file	10c63332b9f92af23407f36df5e2bef11834a4bdbbce0aed6d7dcdfccb9782f8	15428	0	https://github.com/joeyzz0/jcl-website/releases/download/v2.3.2/config.fancymenu.slideshows.jcl_v2.images.04_raids.png	config/fancymenu/slideshows/jcl_v2/images/04_raids.png
-file	5e2a22cb263e3e83b00015d7c5d66e8872dbc35553a998c2261b4c25b133ef6d	15308	0	https://github.com/joeyzz0/jcl-website/releases/download/v2.3.2/config.fancymenu.slideshows.jcl_v2.images.05_guilds.png	config/fancymenu/slideshows/jcl_v2/images/05_guilds.png
-file	f819fde3f12419e89afdb96600af005b5109204b08cf8421e4a94bf23db7fccf	15878	0	https://github.com/joeyzz0/jcl-website/releases/download/v2.3.2/config.fancymenu.slideshows.jcl_v2.images.06_battle-towers.png	config/fancymenu/slideshows/jcl_v2/images/06_battle-towers.png
-file	f350493e65e06c94fbfeed105071e7cc18297ad5e40d2b633546940b44718929	19935	0	https://github.com/joeyzz0/jcl-website/releases/download/v2.3.2/config.fancymenu.slideshows.jcl_v2.images.07_safari.png	config/fancymenu/slideshows/jcl_v2/images/07_safari.png
-file	c79af27067fa6e57d3d64b954498f8c974e070e981efc180c6ebe7b010c4e745	17484	0	https://github.com/joeyzz0/jcl-website/releases/download/v2.3.2/config.fancymenu.slideshows.jcl_v2.images.08_skills.png	config/fancymenu/slideshows/jcl_v2/images/08_skills.png
-file	76646f1cb1e3b6119f5e0328923be5d5251e25d633e20c890e5f134fca744936	15920	0	https://github.com/joeyzz0/jcl-website/releases/download/v2.3.2/config.fancymenu.slideshows.jcl_v2.images.09_battle-frontier.png	config/fancymenu/slideshows/jcl_v2/images/09_battle-frontier.png
-file	fc7cebc1f1f3cfb5b807fce15b4424b2e323e5874d719caace0aad74082c5e22	15773	0	https://github.com/joeyzz0/jcl-website/releases/download/v2.3.2/config.fancymenu.slideshows.jcl_v2.images.10_crates.png	config/fancymenu/slideshows/jcl_v2/images/10_crates.png
-file	d16df15b5a733c9cd6dea3388db9c44a4ab324212a8bcf87d3faa6b56d513bf6	15868	0	https://github.com/joeyzz0/jcl-website/releases/download/v2.3.2/config.fancymenu.slideshows.jcl_v2.images.11_bounties.png	config/fancymenu/slideshows/jcl_v2/images/11_bounties.png
-file	32ef965b9795a4045f1e7cc3fcc38cb909e4675372c879114cbdd1f5e047d69f	15730	0	https://github.com/joeyzz0/jcl-website/releases/download/v2.3.2/config.fancymenu.slideshows.jcl_v2.images.12_trade.png	config/fancymenu/slideshows/jcl_v2/images/12_trade.png
-file	868a9300d592dd76aa5abb5aab768ad3bff51a36be7021c9c769c869d4cf9e0d	14329	0	https://github.com/joeyzz0/jcl-website/releases/download/v2.3.2/config.fancymenu.slideshows.jcl_v2.images.13_quick-craft.png	config/fancymenu/slideshows/jcl_v2/images/13_quick-craft.png
-file	89c78cd4d17026b9e1e3c626d21ccfed630b71ebd939e740c682c9fdf41e34d5	299607491	0	https://github.com/joeyzz0/jcl-website/releases/download/v2.3.2/jcl_core-2.3.0.jar	mods/jcl_core-2.3.0.jar
-file	ba90dcbbb9962e2d749daaad6eef0b468796e832de46ef5a553dd2cff0890a12	1307506	0	https://github.com/joeyzz0/jcl-website/releases/download/v2.3.2/JCL-Kalos.zip	resourcepacks/JCL-Kalos.zip
-file	f9cba024e1f1d7c48fcacbea62313dc07f02aa865ef03bd54fd73d421b5d9203	15289882	0	https://github.com/joeyzz0/jcl-website/releases/download/v2.3.2/JCL-Resources.zip	resourcepacks/JCL-Resources.zip
+file	59890edc450c27e50ae7698784fd0ee558991dae6c167b37fe0c8db00ba3fd7b	17660	0	https://github.com/joeyzz0/jcl-website/releases/download/v2.3.3/config.fancymenu.slideshows.jcl_v2.images.01_regions.png	config/fancymenu/slideshows/jcl_v2/images/01_regions.png
+file	47c348193eccd2145ec308534f04bc83d19f0b7f92d2b83f65a65aa721fe6a06	18446	0	https://github.com/joeyzz0/jcl-website/releases/download/v2.3.3/config.fancymenu.slideshows.jcl_v2.images.02_ultra-warp.png	config/fancymenu/slideshows/jcl_v2/images/02_ultra-warp.png
+file	81e92cb4497e20d695105bfca0776671c92161448d5b1426b5c160fa709a3b39	15613	0	https://github.com/joeyzz0/jcl-website/releases/download/v2.3.3/config.fancymenu.slideshows.jcl_v2.images.03_workers.png	config/fancymenu/slideshows/jcl_v2/images/03_workers.png
+file	10c63332b9f92af23407f36df5e2bef11834a4bdbbce0aed6d7dcdfccb9782f8	15428	0	https://github.com/joeyzz0/jcl-website/releases/download/v2.3.3/config.fancymenu.slideshows.jcl_v2.images.04_raids.png	config/fancymenu/slideshows/jcl_v2/images/04_raids.png
+file	5e2a22cb263e3e83b00015d7c5d66e8872dbc35553a998c2261b4c25b133ef6d	15308	0	https://github.com/joeyzz0/jcl-website/releases/download/v2.3.3/config.fancymenu.slideshows.jcl_v2.images.05_guilds.png	config/fancymenu/slideshows/jcl_v2/images/05_guilds.png
+file	f819fde3f12419e89afdb96600af005b5109204b08cf8421e4a94bf23db7fccf	15878	0	https://github.com/joeyzz0/jcl-website/releases/download/v2.3.3/config.fancymenu.slideshows.jcl_v2.images.06_battle-towers.png	config/fancymenu/slideshows/jcl_v2/images/06_battle-towers.png
+file	f350493e65e06c94fbfeed105071e7cc18297ad5e40d2b633546940b44718929	19935	0	https://github.com/joeyzz0/jcl-website/releases/download/v2.3.3/config.fancymenu.slideshows.jcl_v2.images.07_safari.png	config/fancymenu/slideshows/jcl_v2/images/07_safari.png
+file	c79af27067fa6e57d3d64b954498f8c974e070e981efc180c6ebe7b010c4e745	17484	0	https://github.com/joeyzz0/jcl-website/releases/download/v2.3.3/config.fancymenu.slideshows.jcl_v2.images.08_skills.png	config/fancymenu/slideshows/jcl_v2/images/08_skills.png
+file	76646f1cb1e3b6119f5e0328923be5d5251e25d633e20c890e5f134fca744936	15920	0	https://github.com/joeyzz0/jcl-website/releases/download/v2.3.3/config.fancymenu.slideshows.jcl_v2.images.09_battle-frontier.png	config/fancymenu/slideshows/jcl_v2/images/09_battle-frontier.png
+file	fc7cebc1f1f3cfb5b807fce15b4424b2e323e5874d719caace0aad74082c5e22	15773	0	https://github.com/joeyzz0/jcl-website/releases/download/v2.3.3/config.fancymenu.slideshows.jcl_v2.images.10_crates.png	config/fancymenu/slideshows/jcl_v2/images/10_crates.png
+file	d16df15b5a733c9cd6dea3388db9c44a4ab324212a8bcf87d3faa6b56d513bf6	15868	0	https://github.com/joeyzz0/jcl-website/releases/download/v2.3.3/config.fancymenu.slideshows.jcl_v2.images.11_bounties.png	config/fancymenu/slideshows/jcl_v2/images/11_bounties.png
+file	32ef965b9795a4045f1e7cc3fcc38cb909e4675372c879114cbdd1f5e047d69f	15730	0	https://github.com/joeyzz0/jcl-website/releases/download/v2.3.3/config.fancymenu.slideshows.jcl_v2.images.12_trade.png	config/fancymenu/slideshows/jcl_v2/images/12_trade.png
+file	868a9300d592dd76aa5abb5aab768ad3bff51a36be7021c9c769c869d4cf9e0d	14329	0	https://github.com/joeyzz0/jcl-website/releases/download/v2.3.3/config.fancymenu.slideshows.jcl_v2.images.13_quick-craft.png	config/fancymenu/slideshows/jcl_v2/images/13_quick-craft.png
+file	6224c6fb0d9d282e2ae5d8d75325a12055f300f7f47936cd4d31d9cc86df5a0f	299738109	0	https://github.com/joeyzz0/jcl-website/releases/download/v2.3.3/jcl_core-2.3.0.jar	mods/jcl_core-2.3.0.jar
+file	ba90dcbbb9962e2d749daaad6eef0b468796e832de46ef5a553dd2cff0890a12	1307506	0	https://github.com/joeyzz0/jcl-website/releases/download/v2.3.3/JCL-Kalos.zip	resourcepacks/JCL-Kalos.zip
+file	f9cba024e1f1d7c48fcacbea62313dc07f02aa865ef03bd54fd73d421b5d9203	15289882	0	https://github.com/joeyzz0/jcl-website/releases/download/v2.3.3/JCL-Resources.zip	resourcepacks/JCL-Resources.zip
 file	2fc4e2b34a1fd4386cbda0b6f324961063db8a4b0e6bd4c5ca6ae226d1230e9c	122628	0	https://cdn.modrinth.com/data/g96Z4WVZ/versions/W4WjnUi6/BadOptimizations-3.0.3-1.20.6-1.21.8.jar	mods/BadOptimizations-3.0.3-1.20.6-1.21.8.jar
 file	98575172d7344b88f7937e9fe7b7ab7e3d407af60b5a5e48b7c60ef0836f2f9a	678933	0	https://cdn.modrinth.com/data/4I1XuqiY/versions/u8G9bycc/entity_model_features-3.3.17-1.21-neoforge.jar	mods/entity_model_features-3.3.17-1.21-neoforge.jar
 file	3fd1006be1b25f2d604f2bc4fba8defb3dfa2f40944503be719cd024d8d00553	837144	0	https://cdn.modrinth.com/data/BVzZfTc1/versions/B3V6gc0V/entity_texture_features-7.2.11-1.21-neoforge.jar	mods/entity_texture_features-7.2.11-1.21-neoforge.jar
@@ -88,5 +89,5 @@ remove	mods/entityculling-neoforge-1.12.2-mc1.21.1.jar
 remove	mods/notenoughanimations-neoforge-1.12.7-mc1.21.1.jar
 remove	mods/particular-1.21.1-NeoForge-1.6.2.jar
 remove	mods/sound-physics-aeronautics-2.0.1.jar
-zip	https://github.com/joeyzz0/jcl-website/releases/download/v2.3.2/Joeys-Cobblemon-League-2.3.2.zip	85acef71245e2f6fdc865f80547799ce690226e879186f40f9ac6da9f258e1c3	310223355	Joeys Cobblemon League.zip
-mrpack	https://github.com/joeyzz0/jcl-website/releases/download/v2.3.2/Joeys-Cobblemon-League-2.3.2.mrpack	e5a98479c47b4837ea3118cf6a8eacf1febe7eb0ed8eb397645b1f75e7ecac4e	354810851	Joeys Cobblemon League.mrpack
+zip	https://github.com/joeyzz0/jcl-website/releases/download/v2.3.3/Joeys-Cobblemon-League-2.3.3.zip	290ed7ae3a510f85c4e13550a92cea105b1aebcb271faeede35d805ffaf5c5e6	310319980	Joeys Cobblemon League.zip
+mrpack	https://github.com/joeyzz0/jcl-website/releases/download/v2.3.3/Joeys-Cobblemon-League-2.3.3.mrpack	3da98873efd9bd89d37458f9df8a1a1a91a5a3d98898658725a6a4768727836c	354941470	Joeys Cobblemon League.mrpack

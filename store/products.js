@@ -1,7 +1,7 @@
 // Made from the game's own list (/jcl store export). The prices here only show until the store is connected: after that Tebex's prices count.
 window.PRODUCTS = [
   {"id": "nickname", "name": "Nickname", "text": "Pick the name others see in chat, in the player list and over your head. Your real name still shows when someone hovers over it.", "price": 4.99},
-  {"id": "nickname_style", "name": "Name Style", "text": "Color your name, or fade it between two or three colors, and make it bold or italic. Works on your own name and on a nickname.", "price": 3.99},
+  {"id": "nickname_style", "name": "Name Style", "text": "Color your name, or fade it between two or three colors, and make it bold or italic. Works on your own name, on a nickname, and on the tag of a guild you lead or help run.", "price": 3.99},
   {"id": "badge_normal", "name": "Normal Badge", "text": "A small round Normal badge next to your name.", "price": 1.99},
   {"id": "badge_fire", "name": "Fire Badge", "text": "A small round Fire badge next to your name.", "price": 1.99},
   {"id": "badge_water", "name": "Water Badge", "text": "A small round Water badge next to your name.", "price": 1.99},
